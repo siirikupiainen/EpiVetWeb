@@ -1,0 +1,33 @@
+.about-team-section {
+    background:
+        var(--background-deep);
+}
+
+.about-team-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 100px;
+
+    align-items: center;
+}
+
+.about-team-text p {
+    margin-bottom: 22px;
+
+    color: var(--sage-light);
+
+    font-size: 0.98rem;
+
+    line-height: 1.65;
+}
+
+@media (max-width: 950px) {
+    .about-team-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+}

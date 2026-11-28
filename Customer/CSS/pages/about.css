@@ -1,0 +1,59 @@
+.container {
+    width: min(
+        var(--max-width),
+        calc(100% - 60px)
+    );
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-section {
+    padding:
+        95px 0;
+}
+
+.about-section h2,
+.about-cta h2 {
+    color: var(--off-white);
+
+    font-size: 3rem;
+    font-weight: 800;
+
+    line-height: 1.08;
+
+    letter-spacing: -0.035em;
+}
+
+.about-section-header {
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+
+    color: var(--camel);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+@media (max-width: 650px) {
+    .container {
+        width:
+            calc(100% - 40px);
+    }
+
+    .about-section {
+        padding:
+            65px 0;
+    }
+
+    .about-section h2,
+    .about-cta h2 {
+        font-size: 2.35rem;
+    }
+}

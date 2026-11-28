@@ -1,0 +1,49 @@
+.about-section {
+    background:
+        var(--background-deep);
+}
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 100px;
+
+    align-items: center;
+}
+
+.section-intro h2 {
+    max-width: 420px;
+}
+
+.about-text {
+    max-width: 470px;
+}
+
+.about-text .lead {
+    margin-bottom: 22px;
+
+    color: var(--white);
+
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.about-text p {
+    margin-bottom: 22px;
+
+    color: var(--sage-light);
+
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 950px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+}

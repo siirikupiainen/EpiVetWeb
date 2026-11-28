@@ -1,0 +1,68 @@
+:root {
+    --background: #14170f;
+    --background-deep: #0d100b;
+
+    --green-dark: #343d2a;
+    --green: #414834;
+    --olive: #676c4b;
+
+    --sage: #a3ac85;
+    --sage-light: #c2c5aa;
+
+    --brown-dark: #572e0e;
+    --brown: #7e4f23;
+    --brown-light: #926639;
+
+    --camel: #a68a64;
+    --sand: #b6ad90;
+
+    --white: #ffffff;
+    --off-white: #f4f2e9;
+
+    --border: rgba(194, 197, 170, 0.18);
+
+    --max-width: 1040px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 17px;
+
+    background: var(--background);
+    color: var(--off-white);
+
+    line-height: 1.6;
+
+    cursor: url("../../images/paw.png") 4 4, auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+a,
+button {
+    cursor: url("../../images/paw.png") 4 4, pointer;
+}

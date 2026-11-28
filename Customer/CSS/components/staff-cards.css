@@ -1,0 +1,75 @@
+.staff-card {
+    overflow: hidden;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        rgba(31, 36, 28, 0.9);
+}
+
+.staff-image {
+    height: 310px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--olive),
+            var(--green),
+            var(--brown)
+        );
+
+    color: var(--white);
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.staff-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center 30%;
+}
+
+.staff-image span {
+    color: var(--off-white);
+}
+
+.staff-body {
+    padding:
+        20px;
+}
+
+.staff-body h3 {
+    margin-bottom: 4px;
+
+    color: var(--white);
+
+    font-size: 1.4rem;
+}
+
+.staff-body p {
+    color: var(--sage-light);
+
+    font-size: 0.95rem;
+}
+
+@media (max-width: 650px) {
+    .staff-image {
+        height: 340px;
+    }
+}

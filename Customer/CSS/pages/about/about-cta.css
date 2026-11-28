@@ -1,0 +1,49 @@
+.about-cta {
+    padding:
+        75px 0;
+
+    background:
+        var(--brown-dark);
+}
+
+.about-cta .eyebrow {
+    color:
+        var(--sand);
+}
+
+.about-cta-inner {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 50px;
+}
+
+.about-cta-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.about-cta-actions .button {
+    min-width: 130px;
+
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .about-cta-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .about-cta-actions {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}

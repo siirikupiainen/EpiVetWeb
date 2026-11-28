@@ -1,0 +1,17 @@
+.contact-block strong {
+    color: var(--white);
+
+    font-size: 0.98rem;
+    line-height: 1.55;
+
+    white-space: pre-line;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    border: 0;
+}

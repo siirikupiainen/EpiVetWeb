@@ -1,0 +1,151 @@
+.hero {
+    position: relative;
+
+    min-height: 655px;
+
+    background-image:
+        url("../../../../images/banner.png");
+
+    background-size: cover;
+    background-position: center center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 12, 8, 0.96) 0%,
+            rgba(9, 12, 8, 0.84) 25%,
+            rgba(9, 12, 8, 0.52) 48%,
+            rgba(9, 12, 8, 0.12) 76%,
+            rgba(9, 12, 8, 0.02) 100%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    padding-top: 85px;
+    padding-bottom: 125px;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+
+    color: var(--camel);
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+.hero h1 {
+    max-width: 610px;
+
+    margin-bottom: 22px;
+
+    color: var(--white);
+
+    font-size: 4.15rem;
+    font-weight: 800;
+
+    line-height: 1.03;
+
+    letter-spacing: -0.045em;
+}
+
+.hero-text {
+    margin-bottom: 27px;
+
+    color: var(--white);
+
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.hero-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 29px;
+}
+
+.hero-meta {
+    display: flex;
+
+    gap: 42px;
+}
+
+.hero-meta-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.hero-meta-item span {
+    color: var(--sage);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+}
+
+.hero-meta-item strong {
+    color: var(--white);
+
+    font-size: 0.98rem;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+@media (max-width: 950px) {
+    .hero h1 {
+        font-size: 3.7rem;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: auto;
+
+        background-position:
+            62% center;
+    }
+
+    .hero-content {
+        padding:
+            50px 0 100px;
+    }
+
+    .hero h1 {
+        max-width: 430px;
+
+        font-size: 2.7rem;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .hero-buttons,
+    .hero-meta {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .hero-meta {
+        gap: 16px;
+    }
+}

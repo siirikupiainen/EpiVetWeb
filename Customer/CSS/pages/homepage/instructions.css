@@ -1,0 +1,40 @@
+.instructions-section {
+    background:
+        var(--brown-dark);
+}
+
+.instructions-section .eyebrow {
+    color: var(--sand);
+}
+
+.instructions-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    align-items: center;
+
+    gap: 80px;
+}
+
+.instructions-section h2 {
+    max-width: 420px;
+}
+
+.instructions-text p {
+    margin-bottom: 25px;
+
+    color: var(--off-white);
+
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 950px) {
+    .instructions-grid {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+    }
+}
