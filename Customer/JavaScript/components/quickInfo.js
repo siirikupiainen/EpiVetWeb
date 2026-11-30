@@ -10,19 +10,19 @@ const quickInfoItems = [
         label: "Ajanvaraus",
         title: "Varaa aika",
         description: "Siirry ajanvaraukseen tai ota yhteyttä puhelimitse.",
-        href: "#",
+        href: "../Booking/booking.html",
     },
     {
         label: "Reseptit",
         title: "Reseptipyyntö",
         description: "Uusintapyynnöt ja reseptiasiat kätevästi yhdestä paikasta.",
-        href: "#",
+        href: "../Prescription/prescription.html",
     },
     {
         label: "Ohjeet",
         title: "Toimenpideohjeet",
         description: "Valmistautuminen vastaanotolle, hammashoitoon ja leikkaukseen.",
-        href: "#",
+        href: "../Instructions/instructions.html",
     },
     {
         label: "Sijainti",

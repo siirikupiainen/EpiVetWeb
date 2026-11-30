@@ -1,0 +1,305 @@
+/*
+    BOOKING FORM CSS
+
+    Ajanvaraussivun lomakealue.
+    Sisältää lomakekortin, kentät, kenttäryhmät,
+    suostumuksen ja lähetyspainikkeen.
+*/
+
+
+.booking-section {
+    padding: 105px 0;
+
+    background:
+        var(--green-dark);
+}
+
+
+/* GRID */
+
+.booking-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(280px, 0.55fr);
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+
+/* FORM CARD */
+
+.booking-form-card {
+    padding: 45px;
+
+    background:
+        var(--bg);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+}
+
+
+.booking-form-heading {
+    margin-bottom: 40px;
+}
+
+
+.booking-form-heading h2 {
+    margin-bottom: 12px;
+
+    font-size:
+        clamp(
+            2rem,
+            3vw,
+            2.8rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -1.5px;
+}
+
+
+.booking-form-heading > p:last-child {
+    color:
+        var(--sage-light);
+}
+
+
+/* FIELDSET */
+
+.booking-form fieldset {
+    margin-bottom: 38px;
+
+    padding: 0;
+
+    border: 0;
+}
+
+
+.booking-form legend {
+    width: 100%;
+
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    color:
+        var(--off-white);
+}
+
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.form-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.form-field-full {
+    grid-column:
+        1 / -1;
+}
+
+
+/* LABEL */
+
+.form-field label {
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* INPUTS */
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--off-white);
+
+    font:
+        inherit;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-field textarea {
+    resize: vertical;
+}
+
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    background:
+        #252b21;
+
+    border-color:
+        var(--sage);
+}
+
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color:
+        rgba(194, 197, 170, 0.48);
+}
+
+
+.form-field select option {
+    background:
+        var(--surface);
+
+    color:
+        var(--off-white);
+}
+
+
+/* CONSENT */
+
+.booking-consent {
+    margin-bottom: 26px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+
+.booking-consent input {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+
+.booking-consent label {
+    font-size: 0.9rem;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* SUBMIT */
+
+.booking-submit {
+    border: 0;
+
+    font:
+        inherit;
+}
+
+
+.booking-form-note {
+    margin-top: 16px;
+
+    font-size: 0.85rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* FORM STATUS */
+
+.booking-form-status {
+    min-height: 1.5rem;
+
+    margin-top: 14px;
+
+    font-size: 0.9rem;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .booking-grid {
+        grid-template-columns:
+            1fr;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .booking-section {
+        padding: 80px 0;
+    }
+
+
+    .booking-form-card {
+        padding: 30px 22px;
+    }
+
+
+    .form-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .form-field-full {
+        grid-column:
+            auto;
+    }
+}

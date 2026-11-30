@@ -1,0 +1,96 @@
+/*
+    INSTRUCTIONS INTRO CSS
+
+    Määrittää Ohjeet-sivun esittelyosion.
+    Osio käyttää kaksipalstaista rakennetta, jossa otsikko
+    ja ohjetekstit näkyvät rinnakkain.
+
+    Pienemmillä näytöillä sisältö muuttuu yhteen sarakkeeseen.
+*/
+
+
+.instructions-intro-section {
+    background:
+        var(--background);
+}
+
+
+/* INTRO LAYOUT */
+
+.instructions-intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    gap: 70px;
+
+    align-items: start;
+}
+
+
+/* HEADING */
+
+.instructions-intro-section h2 {
+    max-width: 560px;
+}
+
+
+/* TEXT */
+
+.instructions-intro-text {
+    max-width: 680px;
+}
+
+.instructions-intro-text .lead {
+    margin-bottom: 20px;
+
+    color:
+        var(--off-white);
+
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    line-height: 1.6;
+}
+
+.instructions-intro-text > p:not(.lead) {
+    margin-bottom: 20px;
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.7;
+}
+
+.instructions-intro-text .text-link {
+    display: inline-block;
+
+    margin-top: 6px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .instructions-intro-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .instructions-intro-text .lead {
+        font-size: 1.05rem;
+    }
+
+    .instructions-intro-text > p:not(.lead) {
+        font-size: 1rem;
+    }
+}

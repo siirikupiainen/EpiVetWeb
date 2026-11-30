@@ -1,0 +1,275 @@
+/*
+    INSTRUCTIONS LIST CSS
+
+    Määrittää Ohjeet-sivun avattavien ohjeiden ulkoasun.
+    Jokainen ohje käyttää details/summary-rakennetta,
+    jossa näkyvät numero, otsikko, kuvaus ja avausikoni.
+
+    Sisällössä voidaan käyttää tavallisia ohjetekstejä
+    sekä erillisiä notice- ja warning-laatikoita.
+*/
+
+
+.instructions-list-section {
+    padding:
+        95px 0;
+
+    background:
+        var(--green-dark);
+}
+
+
+/* INSTRUCTIONS LIST */
+
+.instructions-list {
+    border-top:
+        1px solid var(--border);
+}
+
+
+/* INSTRUCTION ITEM */
+
+.instruction-item {
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+/* SUMMARY */
+
+.instruction-item summary {
+    min-height: 92px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding:
+        22px 0;
+
+    list-style: none;
+
+    cursor:
+        url("../../../images/paw.png") 4 4,
+        pointer;
+}
+
+.instruction-item summary::-webkit-details-marker {
+    display: none;
+}
+
+
+/* SUMMARY CONTENT */
+
+.instruction-summary-text {
+    display: flex;
+
+    align-items: center;
+
+    gap: 24px;
+}
+
+.instruction-number {
+    flex-shrink: 0;
+
+    color:
+        var(--camel);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+}
+
+.instruction-summary-text h3 {
+    margin-bottom: 4px;
+
+    color:
+        var(--off-white);
+
+    font-size: 1.2rem;
+}
+
+.instruction-summary-text p {
+    color:
+        var(--sage-light);
+
+    font-size: 0.95rem;
+
+    line-height: 1.5;
+}
+
+
+/* ICON */
+
+.instruction-icon {
+    flex-shrink: 0;
+
+    color:
+        var(--camel);
+
+    font-size: 1.8rem;
+    font-weight: 400;
+
+    line-height: 1;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.instruction-item[open] .instruction-icon {
+    transform:
+        rotate(45deg);
+}
+
+
+/* CONTENT */
+
+.instruction-content {
+    max-width: 820px;
+
+    padding:
+        0 0 36px 62px;
+}
+
+.instruction-content h4 {
+    margin-top: 28px;
+    margin-bottom: 12px;
+
+    color:
+        var(--off-white);
+
+    font-size: 1.1rem;
+}
+
+.instruction-content h4:first-child {
+    margin-top: 0;
+}
+
+.instruction-content p {
+    margin-bottom: 18px;
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.7;
+}
+
+.instruction-content p:last-child {
+    margin-bottom: 0;
+}
+
+.instruction-content .text-link {
+    display: inline-block;
+
+    margin-top: 4px;
+}
+
+
+/* NOTICE */
+
+.instruction-notice {
+    margin-top: 24px;
+
+    padding:
+        20px 22px;
+
+    border-left:
+        3px solid var(--camel);
+
+    background:
+        rgba(166, 138, 100, 0.08);
+}
+
+.instruction-notice strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color:
+        var(--off-white);
+}
+
+.instruction-notice p {
+    margin: 0;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* WARNING */
+
+.instruction-warning {
+    margin-top: 24px;
+
+    padding:
+        20px 22px;
+
+    border-left:
+        3px solid var(--brown-light);
+
+    background:
+        rgba(146, 102, 57, 0.12);
+}
+
+.instruction-warning strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color:
+        var(--white);
+}
+
+.instruction-warning p {
+    margin: 0;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .instructions-list-section {
+        padding:
+            65px 0;
+    }
+
+    .instruction-item summary {
+        min-height: 82px;
+
+        gap: 18px;
+
+        padding:
+            20px 0;
+    }
+
+    .instruction-summary-text {
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .instruction-summary-text h3 {
+        font-size: 1.08rem;
+    }
+
+    .instruction-summary-text p {
+        font-size: 0.9rem;
+    }
+
+    .instruction-content {
+        padding:
+            0 0 30px;
+    }
+
+    .instruction-number {
+        margin-top: 3px;
+    }
+}

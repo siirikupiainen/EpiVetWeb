@@ -1,0 +1,116 @@
+/*
+    CONTACT HERO CSS
+
+    Määrittää Yhteystiedot-sivun hero-osion.
+    Hero sisältää taustakuvan, tumman overlayn
+    sekä sivun otsikko- ja esittelytekstit.
+*/
+
+
+.contact-hero {
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(13, 16, 11, 0.35),
+            rgba(13, 16, 11, 0.72)
+        ),
+        url("../../../images/hero.png");
+
+    background-size: cover;
+
+    background-position:
+        center;
+}
+
+
+/* OVERLAY */
+
+.contact-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(13, 16, 11, 0.78),
+            rgba(13, 16, 11, 0.12)
+        );
+}
+
+
+/* CONTENT */
+
+.contact-hero-content {
+    position: relative;
+
+    z-index: 1;
+
+    padding-top: 120px;
+    padding-bottom: 70px;
+}
+
+.contact-hero-content h1 {
+    max-width: 800px;
+
+    margin-bottom: 24px;
+
+    color:
+        var(--white);
+
+    font-size:
+        clamp(
+            3rem,
+            6vw,
+            5.4rem
+        );
+
+    line-height: 0.98;
+
+    letter-spacing: -0.045em;
+}
+
+
+/* INTRO TEXT */
+
+.contact-hero-text {
+    max-width: 650px;
+
+    color:
+        var(--sage-light);
+
+    font-size: 1.15rem;
+
+    line-height: 1.65;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .contact-hero {
+        min-height: 430px;
+    }
+
+    .contact-hero-content {
+        padding-top: 100px;
+        padding-bottom: 55px;
+    }
+
+    .contact-hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .contact-hero-text {
+        font-size: 1.05rem;
+    }
+}

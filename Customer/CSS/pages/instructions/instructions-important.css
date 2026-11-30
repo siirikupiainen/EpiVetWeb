@@ -1,0 +1,102 @@
+/*
+    INSTRUCTIONS IMPORTANT CSS
+
+    Määrittää Ohjeet-sivun tärkeän huomio-osion.
+    Osio korostaa, että eläinlääkärin antamat
+    yksilölliset hoito-ohjeet ovat aina ensisijaisia.
+
+    Pienemmillä näytöillä sisältö muuttuu
+    yhteen sarakkeeseen.
+*/
+
+
+.instruction-important-section {
+    padding:
+        80px 0;
+
+    background:
+        var(--olive);
+}
+
+
+/* LAYOUT */
+
+.instruction-important-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 60px;
+
+    align-items: center;
+}
+
+
+/* HEADING */
+
+.instruction-important-section h2 {
+    max-width: 680px;
+
+    color:
+        var(--white);
+
+    font-size:
+        clamp(
+            2.4rem,
+            4vw,
+            3.8rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -0.035em;
+}
+
+.instruction-important-section .eyebrow {
+    color:
+        var(--sand);
+}
+
+
+/* CONTENT */
+
+.instruction-important-grid > div:last-child {
+    max-width: 620px;
+}
+
+.instruction-important-grid > div:last-child p {
+    margin-bottom: 24px;
+
+    color:
+        var(--off-white);
+
+    line-height: 1.7;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .instruction-important-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .instruction-important-section {
+        padding:
+            60px 0;
+    }
+
+    .instruction-important-section h2 {
+        font-size: 2.35rem;
+    }
+}

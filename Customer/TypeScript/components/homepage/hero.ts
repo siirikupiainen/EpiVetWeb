@@ -172,7 +172,7 @@ export const renderHero = (): void => {
         "button button-primary";
 
     bookingButton.href =
-        "#";
+        "../Booking/booking.html";
 
     bookingButton.textContent =
         "Varaa aika";

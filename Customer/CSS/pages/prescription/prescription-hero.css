@@ -1,0 +1,109 @@
+/*
+    PRESCRIPTION HERO CSS
+
+    Reseptipyyntösivun hero-osio.
+    Sisältää taustakuvan, tumman overlayn
+    sekä sivun otsikko- ja esittelytekstit.
+*/
+
+
+.prescription-hero {
+    position: relative;
+
+    min-height: 450px;
+
+    display: flex;
+    align-items: flex-end;
+
+    background-image:
+        url("../../../images/banner.png");
+
+    background-size: cover;
+    background-position: center 48%;
+}
+
+
+/* OVERLAY */
+
+.prescription-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 10, 8, 0.94) 0%,
+            rgba(8, 10, 8, 0.78) 42%,
+            rgba(8, 10, 8, 0.30) 75%,
+            rgba(8, 10, 8, 0.10) 100%
+        );
+}
+
+
+/* CONTENT */
+
+.prescription-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    padding-top: 100px;
+    padding-bottom: 70px;
+}
+
+
+.prescription-hero-content h1 {
+    max-width: 760px;
+
+    margin-bottom: 20px;
+
+    font-size:
+        clamp(
+            3rem,
+            5.5vw,
+            5rem
+        );
+
+    line-height: 0.98;
+
+    letter-spacing: -3px;
+
+    color:
+        var(--off-white);
+}
+
+
+.prescription-hero-content > p:last-child {
+    max-width: 650px;
+
+    font-size: 1.1rem;
+
+    color:
+        var(--off-white);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .prescription-hero {
+        min-height: 390px;
+
+        background-position:
+            62% center;
+    }
+
+
+    .prescription-hero-content {
+        padding-top: 70px;
+        padding-bottom: 50px;
+    }
+
+
+    .prescription-hero-content h1 {
+        font-size: 3rem;
+
+        letter-spacing: -2px;
+    }
+}

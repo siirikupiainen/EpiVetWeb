@@ -1,10 +1,9 @@
 /*
     HEADER COMPONENT
 
-    Luo sivuston yhteisen headerin, EpiVet-brändin,
-    navigaation ja Varaa aika -painikkeen.
+    Luo sivuston yhteisen headerin ja navigaation.
     Nykyinen sivu tunnistetaan URL-polusta ja
-    aktiivinen navigaatiolinkki korostetaan.
+    aktiivinen navigaatiolinkki merkitään automaattisesti.
 */
 
 
@@ -47,7 +46,7 @@ const navigationItems: NavigationItem[] = [
     },
     {
         label: "Ohjeet",
-        href: "#",
+        href: "../Instructions/instructions.html",
         page: "instructions",
     },
     {
@@ -103,14 +102,18 @@ const createNavigationLink = (
     link.textContent =
         item.label;
 
+
     if (item.page === currentPage) {
-        link.classList.add("active");
+        link.classList.add(
+            "active"
+        );
 
         link.setAttribute(
             "aria-current",
             "page"
         );
     }
+
 
     return link;
 };
@@ -124,9 +127,6 @@ export const renderHeader = (): void => {
         return;
     }
 
-    const currentPage =
-        getCurrentPage();
-
 
     /* HEADER */
 
@@ -137,13 +137,13 @@ export const renderHeader = (): void => {
         "site-header";
 
 
-    /* HEADER LAYOUT */
+    /* LAYOUT */
 
-    const headerInner =
+    const container =
         document.createElement("div");
 
-    headerInner.className =
-        "header-inner";
+    container.className =
+        "container header-inner";
 
 
     /* BRAND */
@@ -157,17 +157,6 @@ export const renderHeader = (): void => {
     brand.href =
         "../Homepage/index.html";
 
-    const logo =
-        document.createElement("img");
-
-    logo.className =
-        "brand-logo";
-
-    logo.src =
-        "../../../images/logo-white.png";
-
-    logo.alt =
-        "EpiVet logo";
 
     const brandText =
         document.createElement("span");
@@ -178,8 +167,8 @@ export const renderHeader = (): void => {
     brandText.textContent =
         "EpiVet";
 
-    brand.append(
-        logo,
+
+    brand.appendChild(
         brandText
     );
 
@@ -197,6 +186,11 @@ export const renderHeader = (): void => {
         "Päänavigaatio"
     );
 
+
+    const currentPage =
+        getCurrentPage();
+
+
     navigationItems.forEach((item) => {
         navigation.appendChild(
             createNavigationLink(
@@ -207,7 +201,7 @@ export const renderHeader = (): void => {
     });
 
 
-    /* BOOKING BUTTON */
+    /* BOOKING */
 
     const bookingButton =
         document.createElement("a");
@@ -216,7 +210,7 @@ export const renderHeader = (): void => {
         "button button-primary header-cta";
 
     bookingButton.href =
-        "#";
+        "../Booking/booking.html";
 
     bookingButton.textContent =
         "Varaa aika";
@@ -224,14 +218,14 @@ export const renderHeader = (): void => {
 
     /* BUILD HEADER */
 
-    headerInner.append(
+    container.append(
         brand,
         navigation,
         bookingButton
     );
 
     header.appendChild(
-        headerInner
+        container
     );
 
     headerContainer.appendChild(

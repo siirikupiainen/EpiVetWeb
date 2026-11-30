@@ -1,0 +1,73 @@
+/*
+    BOOKING INTRO CSS
+
+    Ajanvaraussivun johdanto-osio.
+    Otsikko ja ohjeteksti näkyvät rinnakkain
+    desktopissa ja allekkain pienemmillä näytöillä.
+*/
+
+
+.booking-intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 90px;
+}
+
+
+/* TITLE */
+
+.booking-intro-grid h2 {
+    max-width: 600px;
+
+    font-size:
+        clamp(
+            2.3rem,
+            4vw,
+            3.7rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+
+/* TEXT */
+
+.booking-intro-text {
+    padding-top: 25px;
+
+    color:
+        var(--sage-light);
+}
+
+
+.booking-intro-text p {
+    margin-bottom: 18px;
+}
+
+
+.booking-intro-text strong {
+    color:
+        var(--white);
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .booking-intro-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+
+
+    .booking-intro-text {
+        padding-top: 0;
+    }
+}

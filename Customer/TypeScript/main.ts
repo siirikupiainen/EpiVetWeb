@@ -134,6 +134,90 @@ import {
 } from "./components/services/servicesCta.js";
 
 
+/* INSTRUCTIONS PAGE COMPONENTS */
+
+import {
+    renderInstructionsHero
+} from "./components/instructions/instructionsHero.js";
+
+import {
+    renderInstructionsIntro
+} from "./components/instructions/instructionsIntro.js";
+
+import {
+    renderInstructionsList
+} from "./components/instructions/instructionsList.js";
+
+import {
+    renderInstructionsImportant
+} from "./components/instructions/instructionsImportant.js";
+
+import {
+    renderInstructionsCta
+} from "./components/instructions/instructionsCta.js";
+
+
+/* CONTACT PAGE COMPONENTS */
+
+import {
+    renderContactHero
+} from "./components/contact/contactHero.js";
+
+import {
+    renderContactInfo
+} from "./components/contact/contactInfo.js";
+
+import {
+    renderContactMain
+} from "./components/contact/contactMain.js";
+
+import {
+    renderContactCta
+} from "./components/contact/contactCta.js";
+
+
+/* BOOKING PAGE COMPONENTS */
+
+import {
+    renderBookingHero
+} from "./components/booking/bookingHero.js";
+
+import {
+    renderBookingIntro
+} from "./components/booking/bookingIntro.js";
+
+import {
+    renderBookingForm
+} from "./components/booking/bookingForm.js";
+
+import {
+    renderBookingSidebar
+} from "./components/booking/bookingSidebar.js";
+
+
+/* PRESCRIPTION PAGE COMPONENTS */
+
+import {
+    renderPrescriptionHero
+} from "./components/prescription/prescriptionHero.js";
+
+import {
+    renderPrescriptionIntro
+} from "./components/prescription/prescriptionIntro.js";
+
+import {
+    renderPrescriptionForm
+} from "./components/prescription/prescriptionForm.js";
+
+import {
+    renderPrescriptionSidebar
+} from "./components/prescription/prescriptionSidebar.js";
+
+import {
+    renderPrescriptionCta
+} from "./components/prescription/prescriptionCta.js";
+
+
 /* HOMEPAGE */
 
 const renderHomepage = (): void => {
@@ -219,6 +303,93 @@ const renderServicesPage = (): void => {
 };
 
 
+/* INSTRUCTIONS PAGE */
+
+const renderInstructionsPage = (): void => {
+    const instructionsPage =
+        document.getElementById("instructionsPage");
+
+    if (!instructionsPage) {
+        return;
+    }
+
+    renderInstructionsHero();
+    renderInstructionsIntro();
+    renderInstructionsList();
+    renderInstructionsImportant();
+    renderInstructionsCta();
+};
+
+
+/* CONTACT PAGE */
+
+const renderContactPage = (): void => {
+    const contactPage =
+        document.getElementById("contactPage");
+
+    if (!contactPage) {
+        return;
+    }
+
+    renderContactHero();
+    renderContactInfo();
+    renderContactMain();
+    renderContactCta();
+};
+
+
+/* BOOKING PAGE */
+
+const renderBookingPage = (): void => {
+    const bookingPage =
+        document.getElementById("bookingPage");
+
+    if (!bookingPage) {
+        return;
+    }
+
+    renderBookingHero();
+    renderBookingIntro();
+
+    /*
+        Lomake renderöidään ennen sidebaaria,
+        koska bookingSidebar.ts etsii bookingGrid-elementin,
+        jonka bookingForm.ts luo.
+    */
+
+    renderBookingForm();
+    renderBookingSidebar();
+};
+
+
+/* PRESCRIPTION PAGE */
+
+const renderPrescriptionPage = (): void => {
+    const prescriptionPage =
+        document.getElementById(
+            "prescriptionPage"
+        );
+
+    if (!prescriptionPage) {
+        return;
+    }
+
+    renderPrescriptionHero();
+    renderPrescriptionIntro();
+
+    /*
+        Lomake renderöidään ennen sidebaaria,
+        koska prescriptionSidebar.ts etsii
+        prescriptionGrid-elementin,
+        jonka prescriptionForm.ts luo.
+    */
+
+    renderPrescriptionForm();
+    renderPrescriptionSidebar();
+    renderPrescriptionCta();
+};
+
+
 /* APPLICATION */
 
 const initializeApp = (): void => {
@@ -228,6 +399,10 @@ const initializeApp = (): void => {
     renderAboutPage();
     renderStaffPage();
     renderServicesPage();
+    renderInstructionsPage();
+    renderContactPage();
+    renderBookingPage();
+    renderPrescriptionPage();
 
     renderFooter();
 };

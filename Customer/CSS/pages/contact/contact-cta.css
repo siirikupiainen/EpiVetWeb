@@ -1,0 +1,117 @@
+/*
+    CONTACT CTA CSS
+
+    Määrittää Yhteystiedot-sivun toimintakehotusosion ulkoasun.
+    Osio sisältää otsikon, lyhyen ohjetekstin sekä
+    painikkeet soittamiseen ja ajanvaraukseen.
+*/
+
+
+.contact-cta {
+    padding:
+        80px 0;
+
+    background:
+        var(--brown);
+}
+
+
+/* LAYOUT */
+
+.contact-cta-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+
+/* CONTENT */
+
+.contact-cta h2 {
+    max-width: 760px;
+
+    margin-bottom: 18px;
+
+    color:
+        var(--white);
+
+    font-size:
+        clamp(
+            2.4rem,
+            4vw,
+            3.8rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -0.035em;
+}
+
+.contact-cta .eyebrow {
+    color:
+        var(--sand);
+}
+
+.contact-cta p {
+    max-width: 650px;
+
+    color:
+        var(--off-white);
+
+    line-height: 1.7;
+}
+
+
+/* ACTIONS */
+
+.contact-cta-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    flex-shrink: 0;
+}
+
+.contact-cta-actions .button {
+    white-space: nowrap;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .contact-cta-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .contact-cta {
+        padding:
+            60px 0;
+    }
+
+    .contact-cta-actions {
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .contact-cta-actions .button {
+        width: 100%;
+
+        justify-content: center;
+    }
+}

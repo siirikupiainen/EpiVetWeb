@@ -77,7 +77,7 @@ export const renderHero = () => {
     bookingButton.className =
         "button button-primary";
     bookingButton.href =
-        "#";
+        "../Booking/booking.html";
     bookingButton.textContent =
         "Varaa aika";
     const servicesButton = document.createElement("a");

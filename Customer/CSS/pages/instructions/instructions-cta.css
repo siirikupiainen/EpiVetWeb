@@ -1,0 +1,106 @@
+/*
+    INSTRUCTIONS CTA CSS
+
+    Määrittää Ohjeet-sivun toimintakehotusosion ulkoasun.
+    Osio sisältää otsikon sekä painikkeet
+    ajanvaraukseen ja Palvelut & Hinnasto -sivulle.
+*/
+
+
+.instructions-cta {
+    padding:
+        80px 0;
+
+    background:
+        var(--brown);
+}
+
+
+/* LAYOUT */
+
+.instructions-cta-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+
+/* HEADING */
+
+.instructions-cta h2 {
+    max-width: 700px;
+
+    color:
+        var(--white);
+
+    font-size:
+        clamp(
+            2.4rem,
+            4vw,
+            3.8rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -0.035em;
+}
+
+.instructions-cta .eyebrow {
+    color:
+        var(--sand);
+}
+
+
+/* ACTIONS */
+
+.instructions-cta-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    flex-shrink: 0;
+}
+
+.instructions-cta-actions .button {
+    white-space: nowrap;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .instructions-cta-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .instructions-cta {
+        padding:
+            60px 0;
+    }
+
+    .instructions-cta-actions {
+        width: 100%;
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .instructions-cta-actions .button {
+        width: 100%;
+
+        justify-content: center;
+    }
+}

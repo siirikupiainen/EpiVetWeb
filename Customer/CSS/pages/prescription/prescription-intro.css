@@ -1,0 +1,77 @@
+/*
+    PRESCRIPTION INTRO CSS
+
+    Reseptipyyntösivun johdanto-osio.
+    Otsikko ja ohjeteksti näkyvät rinnakkain
+    desktopissa ja allekkain pienemmillä näytöillä.
+*/
+
+
+.prescription-intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 90px;
+}
+
+
+/* TITLE */
+
+.prescription-intro-grid h2 {
+    max-width: 600px;
+
+    font-size:
+        clamp(
+            2.3rem,
+            4vw,
+            3.7rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+
+/* TEXT */
+
+.prescription-intro-text {
+    padding-top: 25px;
+
+    color:
+        var(--sage-light);
+}
+
+
+.prescription-intro-text p {
+    margin-bottom: 18px;
+}
+
+
+.prescription-intro-text .lead {
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    color:
+        var(--off-white);
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .prescription-intro-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+
+
+    .prescription-intro-text {
+        padding-top: 0;
+    }
+}

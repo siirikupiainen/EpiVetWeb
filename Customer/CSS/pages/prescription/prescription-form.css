@@ -1,0 +1,314 @@
+/*
+    PRESCRIPTION FORM CSS
+
+    Reseptipyyntösivun lomakealue.
+    Sisältää lomakekortin, kentät, reseptityypin,
+    lähetyspainikkeen ja hinnan huomautuksen.
+*/
+
+
+.prescription-section {
+    padding: 105px 0;
+
+    background:
+        var(--green-dark);
+}
+
+
+/* GRID */
+
+.prescription-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(280px, 0.55fr);
+
+    gap: 30px;
+
+    align-items: start;
+}
+
+
+/* FORM CARD */
+
+.prescription-form-card {
+    padding: 45px;
+
+    background:
+        var(--bg);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+}
+
+
+.prescription-form-heading {
+    margin-bottom: 40px;
+}
+
+
+.prescription-form-heading h2 {
+    margin-bottom: 12px;
+
+    font-size:
+        clamp(
+            2rem,
+            3vw,
+            2.8rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -1.5px;
+}
+
+
+.prescription-form-heading > p:last-child {
+    color:
+        var(--sage-light);
+}
+
+
+/* FIELDSETS */
+
+.prescription-form fieldset {
+    margin-bottom: 40px;
+
+    padding: 0;
+
+    border: 0;
+}
+
+
+.prescription-form legend {
+    width: 100%;
+
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    color:
+        var(--off-white);
+}
+
+
+/* FORM GRID */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 22px;
+}
+
+
+.form-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.form-field label {
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* INPUTS */
+
+.form-field input {
+    width: 100%;
+
+    padding: 14px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--off-white);
+
+    font:
+        inherit;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-field input:focus {
+    background:
+        #252b21;
+
+    border-color:
+        var(--sage);
+}
+
+
+.form-field input::placeholder {
+    color:
+        rgba(194, 197, 170, 0.45);
+}
+
+
+/* RADIO OPTIONS */
+
+.prescription-type-fieldset {
+    margin-top: 10px;
+}
+
+
+.radio-options {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.radio-option {
+    width: fit-content;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color:
+        var(--sage-light);
+}
+
+
+.radio-option input {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+
+.radio-option span {
+    font-size: 1rem;
+}
+
+
+/* SUBMIT */
+
+.prescription-submit {
+    min-width: 250px;
+
+    border: 0;
+
+    font:
+        inherit;
+}
+
+
+/* PRICE NOTICE */
+
+.prescription-price-notice {
+    margin-top: 25px;
+
+    padding: 20px 24px;
+
+    border-left:
+        3px solid var(--camel);
+
+    background:
+        rgba(166, 138, 100, 0.08);
+}
+
+
+.prescription-price-notice strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color:
+        var(--off-white);
+}
+
+
+.prescription-price-notice p {
+    color:
+        var(--sage-light);
+}
+
+
+/* FORM STATUS */
+
+.prescription-form-status {
+    min-height: 1.5rem;
+
+    margin-top: 16px;
+
+    font-size: 0.9rem;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .prescription-grid {
+        grid-template-columns:
+            1fr;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .prescription-section {
+        padding: 80px 0;
+    }
+
+
+    .prescription-form-card {
+        padding: 30px 22px;
+    }
+
+
+    .form-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .prescription-submit {
+        width: 100%;
+
+        min-width: 0;
+    }
+}
