@@ -1,0 +1,78 @@
+/*
+    SERVICES INTRO CSS
+
+    Määrittää Palvelut & Hinnasto -sivun esittelyosion.
+    Osio käyttää kaksipalstaista rakennetta, jossa otsikko
+    ja esittelytekstit näkyvät rinnakkain.
+
+    Pienemmillä näytöillä sisältö muuttuu yhteen sarakkeeseen.
+*/
+
+
+.services-intro {
+    background:
+        var(--background);
+}
+
+
+/* INTRO LAYOUT */
+
+.services-intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    gap: 70px;
+
+    align-items: start;
+}
+
+
+/* HEADING */
+
+.services-intro h2 {
+    max-width: 520px;
+}
+
+
+/* TEXT */
+
+.services-intro-text {
+    max-width: 680px;
+}
+
+.services-intro-text p {
+    margin-bottom: 20px;
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.7;
+}
+
+.services-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .services-intro-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .services-intro-text p {
+        font-size: 1rem;
+    }
+}

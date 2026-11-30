@@ -111,6 +111,29 @@ import {
 } from "./components/staff/staffCta.js";
 
 
+/* SERVICES PAGE COMPONENTS */
+
+import {
+    renderServicesHero
+} from "./components/services/servicesHero.js";
+
+import {
+    renderServicesIntro
+} from "./components/services/servicesIntro.js";
+
+import {
+    renderServicesList
+} from "./components/services/servicesList.js";
+
+import {
+    renderPriceList
+} from "./components/services/priceList.js";
+
+import {
+    renderServicesCta
+} from "./components/services/servicesCta.js";
+
+
 /* HOMEPAGE */
 
 const renderHomepage = (): void => {
@@ -178,6 +201,24 @@ const renderStaffPage = (): void => {
 };
 
 
+/* SERVICES PAGE */
+
+const renderServicesPage = (): void => {
+    const servicesPage =
+        document.getElementById("servicesPage");
+
+    if (!servicesPage) {
+        return;
+    }
+
+    renderServicesHero();
+    renderServicesIntro();
+    renderServicesList();
+    renderPriceList();
+    renderServicesCta();
+};
+
+
 /* APPLICATION */
 
 const initializeApp = (): void => {
@@ -186,6 +227,7 @@ const initializeApp = (): void => {
     renderHomepage();
     renderAboutPage();
     renderStaffPage();
+    renderServicesPage();
 
     renderFooter();
 };

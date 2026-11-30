@@ -1,0 +1,324 @@
+/*
+    PRICE LIST CSS
+
+    Määrittää Palvelut & Hinnasto -sivun hinnaston ulkoasun.
+    Osio sisältää hakukentän, avattavat hinnastokategoriat,
+    hinnastorivit, huomautukset sekä mahdollisen ulkoisen linkin.
+
+    Pienemmillä näytöillä otsikko ja hakukenttä
+    siirtyvät allekkain ja hinnastorivit tiivistyvät.
+*/
+
+
+.price-section {
+    padding:
+        95px 0;
+
+    background:
+        var(--background-deep);
+}
+
+
+/* HEADING */
+
+.price-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 50px;
+
+    margin-bottom: 45px;
+}
+
+.price-heading h2 {
+    max-width: 720px;
+}
+
+
+/* SEARCH */
+
+.price-search {
+    min-width: 320px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.price-search label {
+    color:
+        var(--sage-light);
+
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.price-search input {
+    width: 100%;
+
+    min-height: 48px;
+
+    padding:
+        11px 14px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 6px;
+
+    outline: none;
+
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    color:
+        var(--off-white);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.price-search input::placeholder {
+    color:
+        rgba(244, 242, 233, 0.5);
+}
+
+.price-search input:focus {
+    border-color:
+        var(--camel);
+
+    background:
+        rgba(255, 255, 255, 0.06);
+}
+
+
+/* PRICE LIST */
+
+.price-list {
+    border-top:
+        1px solid var(--border);
+}
+
+
+/* CATEGORY */
+
+.price-category {
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+/* CATEGORY SUMMARY */
+
+.price-category summary {
+    min-height: 78px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding:
+        20px 0;
+
+    color:
+        var(--off-white);
+
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    list-style: none;
+
+    cursor:
+        url("../../../images/paw.png") 4 4,
+        pointer;
+}
+
+.price-category summary::-webkit-details-marker {
+    display: none;
+}
+
+.price-category summary:hover {
+    color:
+        var(--white);
+}
+
+
+/* ICON */
+
+.price-category[open] .detail-icon {
+    transform:
+        rotate(45deg);
+}
+
+
+/* CATEGORY CONTENT */
+
+.price-category-content {
+    padding:
+        0 0 32px;
+}
+
+
+/* PRICE ROW */
+
+.price-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto;
+
+    gap: 30px;
+
+    align-items: start;
+
+    padding:
+        15px 0;
+
+    border-bottom:
+        1px solid rgba(194, 197, 170, 0.1);
+}
+
+.price-row:last-of-type {
+    border-bottom:
+        none;
+}
+
+.price-row span {
+    color:
+        var(--sage-light);
+
+    line-height: 1.55;
+}
+
+.price-row strong {
+    color:
+        var(--off-white);
+
+    font-size: 1rem;
+
+    white-space: nowrap;
+}
+
+
+/* PRICE NOTE */
+
+.price-note {
+    margin-top: 20px;
+
+    padding:
+        18px 20px;
+
+    border-left:
+        3px solid var(--camel);
+
+    background:
+        rgba(166, 138, 100, 0.08);
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.65;
+}
+
+
+/* EXTERNAL LINK */
+
+.external-price-link {
+    display: inline-block;
+
+    margin-top: 22px;
+
+    color:
+        var(--sand);
+
+    font-weight: 700;
+}
+
+.external-price-link:hover {
+    color:
+        var(--white);
+}
+
+
+/* NO RESULTS */
+
+.no-results {
+    margin-top: 30px;
+
+    padding:
+        22px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 6px;
+
+    background:
+        rgba(255, 255, 255, 0.03);
+
+    color:
+        var(--sage-light);
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .price-heading {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 30px;
+    }
+
+    .price-search {
+        width: 100%;
+
+        min-width: 0;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .price-section {
+        padding:
+            65px 0;
+    }
+
+    .price-category summary {
+        min-height: 68px;
+
+        gap: 20px;
+
+        font-size: 1.05rem;
+    }
+
+    .price-row {
+        grid-template-columns:
+            1fr;
+
+        gap: 6px;
+
+        padding:
+            14px 0;
+    }
+
+    .price-row strong {
+        font-size: 1.05rem;
+    }
+
+    .price-category-content {
+        padding-bottom: 26px;
+    }
+}
