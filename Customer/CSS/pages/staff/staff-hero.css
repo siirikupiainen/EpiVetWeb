@@ -1,0 +1,102 @@
+/*
+    STAFF HERO CSS
+
+    Määrittää Henkilökunta-sivun hero-osion taustakuvan,
+    tumman overlayn sekä otsikon ja esittelytekstin.
+    Mobiilissa hero pienenee ja taustakuvan kohdistusta säädetään.
+*/
+
+.staff-hero {
+    position: relative;
+
+    min-height: 460px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    background-image:
+        url("../../../../images/banner.png");
+
+    background-size: cover;
+
+    background-position:
+        center 48%;
+}
+
+.staff-hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 10, 8, 0.94) 0%,
+            rgba(8, 10, 8, 0.78) 40%,
+            rgba(8, 10, 8, 0.34) 72%,
+            rgba(8, 10, 8, 0.12) 100%
+        );
+}
+
+.staff-hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    padding-top: 100px;
+    padding-bottom: 70px;
+}
+
+.staff-hero-content h1 {
+    max-width: 800px;
+
+    margin-bottom: 20px;
+
+    font-size:
+        clamp(
+            3rem,
+            5.5vw,
+            5rem
+        );
+
+    line-height: 0.98;
+
+    letter-spacing: -3px;
+
+    color:
+        var(--off-white);
+
+    text-shadow:
+        0 8px 30px
+        rgba(0, 0, 0, 0.30);
+}
+
+.staff-hero-content > p:last-child {
+    max-width: 650px;
+
+    font-size: 1.1rem;
+
+    color:
+        var(--off-white);
+}
+
+@media (max-width: 700px) {
+    .staff-hero {
+        min-height: 390px;
+
+        background-position:
+            62% center;
+    }
+
+    .staff-hero-content {
+        padding-top: 70px;
+        padding-bottom: 50px;
+    }
+
+    .staff-hero-content h1 {
+        font-size: 3rem;
+
+        letter-spacing: -2px;
+    }
+}

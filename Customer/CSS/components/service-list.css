@@ -1,3 +1,12 @@
+/*
+    SERVICE LIST CSS
+
+    Määrittää etusivun palvelulistan rivien rakenteen ja ulkoasun.
+    Jokainen palvelu näytetään omalla rivillään numeron, tekstin ja nuolen kanssa.
+    Hover-tilassa rivi siirtyy hieman oikealle ja saa kevyen taustavärin.
+    Mobiilissa numerolle varattua tilaa pienennetään.
+*/
+
 .service-list {
     border-top:
         1px solid var(--border);

@@ -1,3 +1,11 @@
+/*
+    HOMEPAGE INSTRUCTIONS CSS
+
+    Määrittää etusivun Ohjeet-osion taustan, tekstityylit
+    ja kaksipalstaisen rakenteen.
+    Tabletilla sisältö muuttuu yhteen sarakkeeseen.
+*/
+
 .instructions-section {
     background:
         var(--brown-dark);

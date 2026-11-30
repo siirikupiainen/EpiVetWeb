@@ -1,3 +1,11 @@
+/*
+    ABOUT TEAM CSS
+
+    Määrittää Meistä-sivun tiimiosion rakenteen ja tekstityylit.
+    Desktopilla sisältö jaetaan kahteen sarakkeeseen.
+    Tabletilla sisältö muuttuu yhteen sarakkeeseen.
+*/
+
 .about-team-section {
     background:
         var(--background-deep);

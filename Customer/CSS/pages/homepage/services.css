@@ -1,3 +1,9 @@
+/*
+    HOMEPAGE SERVICES CSS
+
+    Määrittää etusivun Palvelut-osion taustavärin.
+*/
+
 .services-section {
     background:
         var(--green-dark);

@@ -1,3 +1,13 @@
+/*
+    ABOUT CTA CSS
+
+    Määrittää Meistä-sivun toimintakehotusosion rakenteen,
+    värit ja painikkeiden asettelun.
+    Desktopilla teksti ja painikkeet ovat rinnakkain.
+    Mobiilissa ne siirtyvät allekkain.
+*/
+
+
 .about-cta {
     padding:
         75px 0;
@@ -5,6 +15,9 @@
     background:
         var(--brown-dark);
 }
+
+
+/* CTA CONTENT */
 
 .about-cta .eyebrow {
     color:
@@ -20,6 +33,9 @@
     gap: 50px;
 }
 
+
+/* CTA ACTIONS */
+
 .about-cta-actions {
     display: flex;
 
@@ -33,6 +49,9 @@
 
     white-space: nowrap;
 }
+
+
+/* MOBILE */
 
 @media (max-width: 650px) {
     .about-cta-inner {

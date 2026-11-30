@@ -1,0 +1,128 @@
+/*
+    STAFF VALUES CSS
+
+    Määrittää Henkilökunta-sivun arvo-osion rakenteen,
+    otsikon ja arvokorttien ulkoasun.
+    Desktopilla kortit ovat kolmessa sarakkeessa,
+    tabletilla kahdessa ja mobiilissa yhdessä.
+*/
+
+
+.staff-values-section {
+    padding:
+        105px 0;
+
+    background:
+        var(--green-dark);
+}
+
+
+/* VALUES HEADER */
+
+.staff-values-header {
+    margin-bottom: 40px;
+}
+
+.staff-values-section h2 {
+    font-size:
+        clamp(
+            2.3rem,
+            4vw,
+            3.7rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+
+/* VALUES GRID */
+
+.staff-values-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/* VALUE CARD */
+
+.staff-value-card {
+    min-height: 260px;
+
+    padding:
+        30px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        rgba(16, 18, 14, 0.48);
+}
+
+.staff-value-card span {
+    display: block;
+
+    margin-bottom: 55px;
+
+    color:
+        var(--camel);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.staff-value-card h3 {
+    margin-bottom: 10px;
+
+    color:
+        var(--white);
+
+    font-size: 1.4rem;
+}
+
+.staff-value-card p {
+    color:
+        var(--sage-light);
+
+    line-height: 1.6;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .staff-values-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .staff-values-section {
+        padding:
+            80px 0;
+    }
+
+    .staff-values-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    .staff-value-card {
+        min-height: auto;
+    }
+
+    .staff-value-card span {
+        margin-bottom: 30px;
+    }
+}

@@ -1,3 +1,13 @@
+/*
+    BUTTON CSS
+
+    Määrittää sivuston yhteiset painiketyylit.
+    .button sisältää kaikkien painikkeiden perusrakenteen ja
+    primary-, secondary- ja light-luokat määrittävät eri ulkoasut.
+    Hover-tilassa painike liikkuu hieman ylöspäin ja värit muuttuvat.
+*/
+
+
 .button {
     display: inline-flex;
 
@@ -23,31 +33,46 @@
         transform 0.2s ease;
 }
 
+
 .button:hover {
-    transform: translateY(-2px);
+    transform:
+        translateY(-2px);
 }
 
-.button-primary {
-    background: var(--green-dark);
 
-    color: var(--white);
+/* PRIMARY */
+
+.button-primary {
+    background:
+        var(--green-dark);
+
+    color:
+        var(--white);
 
     border:
-        1px solid rgba(194, 197, 170, 0.18);
+        1px solid var(--border);
 }
 
 .button-primary:hover {
-    background: var(--brown-light);
+    background:
+        var(--brown-light);
 
-    color: var(--white);
+    color:
+        var(--white);
 
-    border-color: var(--brown-light);
+    border-color:
+        var(--brown-light);
 }
 
-.button-secondary {
-    background: transparent;
 
-    color: var(--white);
+/* SECONDARY */
+
+.button-secondary {
+    background:
+        transparent;
+
+    color:
+        var(--white);
 
     border:
         1px solid rgba(255, 255, 255, 0.5);
@@ -61,17 +86,24 @@
         rgba(255, 255, 255, 0.8);
 }
 
-.button-light {
-    background: var(--off-white);
 
-    color: var(--background-deep);
+/* LIGHT */
+
+.button-light {
+    background:
+        var(--off-white);
+
+    color:
+        var(--background-deep);
 
     border:
         1px solid var(--off-white);
 }
 
 .button-light:hover {
-    background: var(--sand);
+    background:
+        var(--sand);
 
-    border-color: var(--sand);
+    border-color:
+        var(--sand);
 }

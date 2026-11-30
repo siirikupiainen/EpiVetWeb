@@ -1,3 +1,12 @@
+/*
+    HEADER CSS
+
+    Määrittää sivuston yläpalkin, logon, navigaation ja varauspainikkeen.
+    Header pysyy näkyvissä sivua vieritettäessä.
+    Aktiivinen sivu korostetaan alleviivauksella.
+    Tabletilla ja mobiilissa päävalikko piilotetaan.
+*/
+
 .site-header {
     position: sticky;
     top: 0;

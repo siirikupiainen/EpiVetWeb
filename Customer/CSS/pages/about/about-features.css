@@ -1,3 +1,12 @@
+/*
+    ABOUT FEATURES CSS
+
+    Määrittää Meistä-sivun ominaisuuskorttien rakenteen,
+    värit ja hover-efektin.
+    Desktopilla kortit ovat neljässä sarakkeessa,
+    tabletilla kahdessa ja mobiilissa yhdessä.
+*/
+
 .about-features-section {
     background:
         var(--green-dark);

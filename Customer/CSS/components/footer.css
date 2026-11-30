@@ -1,3 +1,12 @@
+/*
+    FOOTER CSS
+
+    Määrittää sivuston footerin rakenteen, värit ja tekstityylit.
+    Footer käyttää neljän sarakkeen grid-asettelua desktopilla,
+    joka muuttuu kahteen sarakkeeseen tabletilla ja yhteen mobiilissa.
+    Linkkien väri muuttuu hover-tilassa.
+*/
+
 .site-footer {
     padding:
         65px 0;

@@ -7,7 +7,9 @@ import {
 } from "./components/footer.js";
 
 
-/* HOMEPAGE */
+/* =========================================
+   HOMEPAGE
+========================================= */
 
 import {
     renderHero
@@ -54,7 +56,9 @@ import {
 } from "./utils/openingHours.js";
 
 
-/* ABOUT PAGE */
+/* =========================================
+   ABOUT PAGE
+========================================= */
 
 import {
     renderAboutHero
@@ -77,12 +81,41 @@ import {
 } from "./components/about/aboutCta.js";
 
 
-/* SHARED */
+/* =========================================
+   STAFF PAGE
+========================================= */
+
+import {
+    renderStaffHero
+} from "./components/staff/staffHero.js";
+
+import {
+    renderStaffIntro
+} from "./components/staff/staffIntro.js";
+
+import {
+    renderStaffProfiles
+} from "./components/staff/staffProfiles.js";
+
+import {
+    renderStaffValues
+} from "./components/staff/staffValues.js";
+
+import {
+    renderStaffCta
+} from "./components/staff/staffCta.js";
+
+
+/* =========================================
+   SHARED
+========================================= */
 
 renderHeader();
 
 
-/* HOMEPAGE */
+/* =========================================
+   HOMEPAGE
+========================================= */
 
 renderHero();
 
@@ -104,15 +137,38 @@ renderContact();
 updateOpeningHours();
 
 
-/* ABOUT PAGE */
+/* =========================================
+   ABOUT PAGE
+========================================= */
 
 renderAboutHero();
+
 renderAboutIntro();
+
 renderAboutFeatures();
+
 renderAboutTeam();
+
 renderAboutCta();
 
 
-/* SHARED */
+/* =========================================
+   STAFF PAGE
+========================================= */
+
+renderStaffHero();
+
+renderStaffIntro();
+
+renderStaffProfiles();
+
+renderStaffValues();
+
+renderStaffCta();
+
+
+/* =========================================
+   SHARED
+========================================= */
 
 renderFooter();

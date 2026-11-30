@@ -1,3 +1,12 @@
+/*
+    ABOUT HERO CSS
+
+    Määrittää Meistä-sivun hero-osion taustakuvan,
+    tumman overlayn, otsikon ja esittelytekstin.
+    Mobiilissa hero pienenee ja taustakuvan kohdistusta säädetään.
+*/
+
+
 .about-hero {
     position: relative;
 
@@ -16,8 +25,12 @@
         center 40%;
 }
 
+
+/* HERO OVERLAY */
+
 .about-hero-overlay {
     position: absolute;
+
     inset: 0;
 
     background:
@@ -30,6 +43,9 @@
         );
 }
 
+
+/* HERO CONTENT */
+
 .about-hero-content {
     position: relative;
 
@@ -41,7 +57,8 @@
 
     margin-bottom: 22px;
 
-    color: var(--white);
+    color:
+        var(--white);
 
     font-size: 4rem;
     font-weight: 800;
@@ -54,12 +71,16 @@
 .about-hero-text {
     max-width: 520px;
 
-    color: var(--off-white);
+    color:
+        var(--off-white);
 
     font-size: 1.05rem;
 
     line-height: 1.6;
 }
+
+
+/* MOBILE */
 
 @media (max-width: 650px) {
     .about-hero {

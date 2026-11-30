@@ -1,0 +1,93 @@
+/*
+    STAFF CTA CSS
+
+    Määrittää Henkilökunta-sivun toimintakehotusosion rakenteen,
+    otsikon, värit ja painikkeiden asettelun.
+    Tabletilla sisältö siirtyy allekkain ja mobiilissa
+    myös painikkeet asetetaan pystysuuntaan.
+*/
+
+
+.staff-cta {
+    padding:
+        75px 0;
+
+    background:
+        var(--brown-dark);
+}
+
+
+/* CTA CONTENT */
+
+.staff-cta-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 60px;
+}
+
+.staff-cta h2 {
+    max-width: 650px;
+
+    font-size:
+        clamp(
+            2.2rem,
+            4vw,
+            3.6rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+.staff-cta .eyebrow {
+    color:
+        var(--sand);
+}
+
+
+/* CTA ACTIONS */
+
+.staff-cta-actions {
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.staff-cta-actions .button {
+    min-width: 130px;
+
+    white-space: nowrap;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .staff-cta-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .staff-cta {
+        padding:
+            60px 0;
+    }
+
+    .staff-cta-actions {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}

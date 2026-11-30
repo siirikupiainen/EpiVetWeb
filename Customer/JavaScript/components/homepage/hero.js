@@ -11,16 +11,31 @@ export const renderHero = () => {
     content.className =
         "container hero-content";
     const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
+    eyebrow.className =
+        "eyebrow";
     eyebrow.textContent =
         "Eläinlääkäriklinikka EpiVet";
     const title = document.createElement("h1");
-    title.textContent =
-        "Ammattitaitoista hoitoa lemmikkisi parhaaksi.";
+    const titleLine1 = document.createElement("span");
+    titleLine1.textContent =
+        "Ammattitaitoista";
+    const titleLine2 = document.createElement("span");
+    titleLine2.textContent =
+        "hoitoa lemmikkisi";
+    const titleLine3 = document.createElement("span");
+    titleLine3.textContent =
+        "parhaaksi.";
+    title.append(titleLine1, titleLine2, titleLine3);
     const text = document.createElement("p");
-    text.className = "hero-text";
-    text.textContent =
-        "Yksilöllistä, turvallista ja asiantuntevaa eläinlääkärinhoitoa. Klinikaltamme saat huippuhoitoa lemmikillesi kohtuuhintaan!";
+    text.className =
+        "hero-text";
+    const textLine1 = document.createElement("span");
+    textLine1.textContent =
+        "Yksilöllistä, turvallista ja asiantuntevaa eläinlääkärinhoitoa.";
+    const textLine2 = document.createElement("span");
+    textLine2.textContent =
+        "Klinikaltamme saat huippuhoitoa lemmikillesi kohtuuhintaan!";
+    text.append(textLine1, textLine2);
     const buttons = document.createElement("div");
     buttons.className =
         "hero-buttons";
@@ -39,7 +54,8 @@ export const renderHero = () => {
         "Tutustu palveluihin";
     buttons.append(bookingButton, servicesButton);
     const meta = document.createElement("div");
-    meta.className = "hero-meta";
+    meta.className =
+        "hero-meta";
     // Tänään
     const openingItem = document.createElement("div");
     openingItem.className =

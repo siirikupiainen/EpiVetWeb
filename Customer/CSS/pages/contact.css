@@ -1,11 +1,29 @@
+/*
+    CONTACT PAGE CSS
+
+    Määrittää yhteystietosivulla käytettävien yhteystietojen
+    ja kartan perusmuotoilua.
+
+    Osa näistä tyyleistä on tällä hetkellä yhteisiä
+    etusivun yhteystieto-osion kanssa.
+*/
+
+
+/* CONTACT DETAILS */
+
 .contact-block strong {
-    color: var(--white);
+    color:
+        var(--white);
 
     font-size: 0.98rem;
+
     line-height: 1.55;
 
     white-space: pre-line;
 }
+
+
+/* MAP */
 
 .map-box iframe {
     width: 100%;

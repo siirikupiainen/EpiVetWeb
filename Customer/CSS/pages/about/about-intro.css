@@ -1,3 +1,11 @@
+/*
+    ABOUT INTRO CSS
+
+    Määrittää Meistä-sivun esittelyosion rakenteen ja tekstityylit.
+    Desktopilla sisältö jaetaan kahteen sarakkeeseen.
+    Tabletilla sisältö muuttuu yhteen sarakkeeseen.
+*/
+
 .about-intro-section {
     background:
         var(--background-deep);

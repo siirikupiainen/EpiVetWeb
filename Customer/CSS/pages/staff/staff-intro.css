@@ -1,0 +1,84 @@
+/*
+    STAFF INTRO CSS
+
+    Määrittää Henkilökunta-sivun esittelyosion rakenteen,
+    otsikon ja tekstityylit.
+    Desktopilla sisältö jaetaan kahteen sarakkeeseen.
+    Tabletilla sisältö muuttuu yhteen sarakkeeseen.
+*/
+
+
+.staff-intro-section {
+    background:
+        var(--background-deep);
+}
+
+
+/* INTRO LAYOUT */
+
+.staff-intro-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 90px;
+
+    align-items: start;
+}
+
+
+/* INTRO HEADING */
+
+.staff-intro-section h2 {
+    max-width: 600px;
+
+    font-size:
+        clamp(
+            2.3rem,
+            4vw,
+            3.7rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -2px;
+}
+
+
+/* INTRO TEXT */
+
+.staff-intro-text {
+    padding-top: 25px;
+
+    color:
+        var(--sage-light);
+}
+
+.staff-intro-text p {
+    margin-bottom: 18px;
+}
+
+.staff-intro-text .lead {
+    color:
+        var(--off-white);
+
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .staff-intro-grid {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+
+    .staff-intro-text {
+        padding-top: 0;
+    }
+}

@@ -1,7 +1,20 @@
+/*
+    HOMEPAGE STAFF CSS
+
+    Määrittää etusivun Henkilökunta-osion taustavärin
+    ja henkilökuntakorttien ruudukon.
+    Desktopilla kortteja on kolme rinnakkain,
+    tabletilla kaksi ja mobiilissa yksi.
+*/
+
+
 .staff-section {
     background:
         var(--background-deep);
 }
+
+
+/* STAFF GRID */
 
 .staff-grid {
     display: grid;
@@ -12,6 +25,9 @@
     gap: 20px;
 }
 
+
+/* TABLET */
+
 @media (max-width: 950px) {
     .staff-grid {
         grid-template-columns:
@@ -19,8 +35,12 @@
     }
 }
 
+
+/* MOBILE */
+
 @media (max-width: 650px) {
     .staff-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 }

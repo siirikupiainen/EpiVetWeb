@@ -1,0 +1,281 @@
+/*
+    STAFF PROFILES CSS
+
+    Määrittää Henkilökunta-sivun henkilökuntaprofiilien rakenteen,
+    kuvat, tekstit ja henkilökohtaiset osiot.
+    Profiilien asettelua voidaan vuorotella ja kuvia rajata
+    henkilön mukaan. Tabletilla ja mobiilissa sisältö muuttuu
+    yhteen sarakkeeseen.
+*/
+
+
+/* PROFILE SECTION */
+
+.staff-profile-section {
+    scroll-margin-top: 80px;
+
+    padding:
+        110px 0;
+
+    background:
+        var(--green-dark);
+}
+
+.staff-profile-alt {
+    background:
+        var(--background-deep);
+}
+
+
+/* PROFILE LAYOUT */
+
+.staff-profile-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(360px, 0.8fr)
+        minmax(0, 1.2fr);
+
+    gap: 70px;
+
+    align-items: start;
+}
+
+.staff-profile-reverse {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(360px, 0.8fr);
+}
+
+
+/* PROFILE IMAGE */
+
+.staff-profile-image {
+    position: sticky;
+
+    top: 115px;
+
+    min-height: 620px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--olive),
+            var(--green),
+            var(--brown)
+        );
+}
+
+.staff-profile-image img {
+    width: 100%;
+    height: 100%;
+
+    min-height: 620px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* PERSON-SPECIFIC IMAGE POSITIONING */
+
+.erno-image img {
+    object-position:
+        center center;
+}
+
+.venla-image {
+    min-height: 500px;
+}
+
+.venla-image img {
+    min-height: 500px;
+
+    object-position:
+        center center;
+}
+
+
+/* IMAGE PLACEHOLDER */
+
+.staff-image-placeholder {
+    color:
+        var(--off-white);
+
+    font-weight: 700;
+}
+
+
+/* PROFILE CONTENT */
+
+.staff-profile-content {
+    max-width: 720px;
+}
+
+.staff-profile-content h2 {
+    margin-bottom: 7px;
+
+    font-size:
+        clamp(
+            2.6rem,
+            4.5vw,
+            4.2rem
+        );
+
+    line-height: 1;
+
+    letter-spacing: -2.5px;
+}
+
+.staff-role {
+    margin-bottom: 35px;
+
+    color:
+        var(--sage);
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.staff-profile-content > p {
+    margin-bottom: 20px;
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.65;
+}
+
+
+/* PERSONAL SECTION */
+
+.staff-personal {
+    margin-top: 40px;
+
+    padding-top: 30px;
+
+    border-top:
+        1px solid var(--border);
+}
+
+.staff-personal h3 {
+    margin-bottom: 18px;
+
+    color:
+        var(--off-white);
+
+    font-size: 1.35rem;
+}
+
+.staff-personal p {
+    margin-bottom: 18px;
+
+    color:
+        var(--sage-light);
+
+    line-height: 1.65;
+}
+
+.staff-personal .staff-highlight {
+    margin-top: 28px;
+
+    padding:
+        20px 24px;
+
+    border-left:
+        3px solid var(--camel);
+
+    background:
+        rgba(166, 138, 100, 0.08);
+
+    color:
+        var(--off-white);
+
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .staff-profile-grid,
+    .staff-profile-reverse {
+        grid-template-columns:
+            1fr;
+
+        gap: 45px;
+    }
+
+    .staff-profile-image {
+        position: static;
+
+        min-height: 520px;
+        max-height: 700px;
+    }
+
+    .staff-profile-image img {
+        min-height: 520px;
+        max-height: 700px;
+    }
+
+    .venla-image {
+        order: -1;
+
+        min-height: 440px;
+    }
+
+    .venla-image img {
+        min-height: 440px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .staff-profile-section {
+        padding:
+            80px 0;
+    }
+
+    .staff-profile-grid,
+    .staff-profile-reverse {
+        gap: 30px;
+    }
+
+    .staff-profile-image,
+    .staff-profile-image img {
+        min-height: 420px;
+        max-height: 520px;
+    }
+
+    .venla-image,
+    .venla-image img {
+        min-height: 300px;
+        max-height: 380px;
+    }
+
+    .staff-profile-content h2 {
+        font-size: 2.8rem;
+
+        letter-spacing: -2px;
+    }
+
+    .staff-role {
+        margin-bottom: 25px;
+    }
+}
