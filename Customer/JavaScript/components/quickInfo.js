@@ -1,3 +1,10 @@
+/*
+    QUICK INFO COMPONENT
+
+    Luo etusivun pikainfo-kortit.
+    Korttien sisältö tulee quickInfoItems-taulukosta,
+    ja jokainen kortti toimii linkkinä omaan toimintoonsa.
+*/
 const quickInfoItems = [
     {
         label: "Ajanvaraus",
@@ -24,24 +31,32 @@ const quickInfoItems = [
         href: "../Contact/contact.html",
     },
 ];
+const createQuickInfoCard = (item) => {
+    const card = document.createElement("a");
+    card.className =
+        "quick-card";
+    card.href =
+        item.href;
+    const label = document.createElement("span");
+    label.className =
+        "quick-label";
+    label.textContent =
+        item.label;
+    const title = document.createElement("h3");
+    title.textContent =
+        item.title;
+    const description = document.createElement("p");
+    description.textContent =
+        item.description;
+    card.append(label, title, description);
+    return card;
+};
 export const renderQuickInfo = () => {
     const container = document.getElementById("quickInfo");
     if (!container) {
         return;
     }
     quickInfoItems.forEach((item) => {
-        const card = document.createElement("a");
-        card.className = "quick-card";
-        card.href = item.href;
-        const label = document.createElement("span");
-        label.className = "quick-label";
-        label.textContent = item.label;
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-        const description = document.createElement("p");
-        description.textContent =
-            item.description;
-        card.append(label, title, description);
-        container.appendChild(card);
+        container.appendChild(createQuickInfoCard(item));
     });
 };

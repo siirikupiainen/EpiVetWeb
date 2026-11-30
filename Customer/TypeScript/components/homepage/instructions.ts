@@ -1,3 +1,12 @@
+/*
+    HOMEPAGE INSTRUCTIONS COMPONENT
+
+    Luo etusivun Ohjeet-osion.
+    Osio sisältää lyhyen valmistautumisohjeen
+    ja linkin varsinaiselle Ohjeet-sivulle.
+*/
+
+
 export const renderInstructions = (): void => {
     const homepage =
         document.getElementById("homepage");
@@ -6,17 +15,26 @@ export const renderInstructions = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "section instructions-section";
 
+
+    /* LAYOUT */
+
     const container =
         document.createElement("div");
 
     container.className =
         "container instructions-grid";
+
+
+    /* HEADING */
 
     const heading =
         document.createElement("div");
@@ -41,6 +59,9 @@ export const renderInstructions = (): void => {
         title
     );
 
+
+    /* TEXT AND BUTTON */
+
     const text =
         document.createElement("div");
 
@@ -59,7 +80,8 @@ export const renderInstructions = (): void => {
     button.className =
         "button button-light";
 
-    button.href = "#";
+    button.href =
+        "#";
 
     button.textContent =
         "Katso ohjeet";
@@ -69,12 +91,19 @@ export const renderInstructions = (): void => {
         button
     );
 
+
+    /* BUILD SECTION */
+
     container.append(
         heading,
         text
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    homepage.appendChild(section);
+    homepage.appendChild(
+        section
+    );
 };

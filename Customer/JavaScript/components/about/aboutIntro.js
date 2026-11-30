@@ -1,14 +1,25 @@
+/*
+    ABOUT INTRO COMPONENT
+
+    Luo Meistä-sivun esittelyosion.
+    Osio sisältää otsikon sekä useamman tekstikappaleen,
+    joissa kerrotaan klinikan toiminnasta, varustelusta
+    ja hoidon periaatteista.
+*/
 export const renderAboutIntro = () => {
     const aboutPage = document.getElementById("aboutPage");
     if (!aboutPage) {
         return;
     }
+    /* SECTION */
     const section = document.createElement("section");
     section.className =
         "about-section about-intro-section";
+    /* LAYOUT */
     const container = document.createElement("div");
     container.className =
         "container about-intro-grid";
+    /* HEADING */
     const heading = document.createElement("div");
     const eyebrow = document.createElement("p");
     eyebrow.className =
@@ -19,6 +30,7 @@ export const renderAboutIntro = () => {
     title.textContent =
         "Hoidamme pääasiassa kissoja ja koiria.";
     heading.append(eyebrow, title);
+    /* TEXT */
     const text = document.createElement("div");
     text.className =
         "about-intro-text";
@@ -37,6 +49,7 @@ export const renderAboutIntro = () => {
     paragraph3.textContent =
         "Klinikkamme tavoitteena on tarjota lemmikillesi huippuhoitoa kohtuuhintaan.";
     text.append(lead, paragraph1, paragraph2, paragraph3);
+    /* BUILD SECTION */
     container.append(heading, text);
     section.appendChild(container);
     aboutPage.appendChild(section);

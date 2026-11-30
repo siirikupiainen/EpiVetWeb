@@ -1,3 +1,72 @@
+/*
+    HOMEPAGE CONTACT COMPONENT
+
+    Luo etusivun yhteystieto-osion.
+    Osio sisältää klinikan yhteystiedot, aukioloajat,
+    ajanvarauspainikkeen ja Google Maps -kartan.
+*/
+
+
+interface ContactItem {
+    label: string;
+    value: string;
+}
+
+
+const contactItems: ContactItem[] = [
+    {
+        label: "Osoite",
+        value: "Tegelhagen 2\n02780 Espoo",
+    },
+    {
+        label: "Aukioloajat",
+        value:
+            "Parittomilla viikoilla\nMa, Ke, Pe 9.15–14.00\n\nParillisilla viikoilla\nMa–To 9.15–14.00",
+    },
+    {
+        label: "Puhelin",
+        value: "050 4787 291",
+    },
+    {
+        label: "Sähköposti",
+        value: "toimisto@epivet.fi",
+    },
+];
+
+
+const createContactBlock = (
+    item: ContactItem
+): HTMLDivElement => {
+    const block =
+        document.createElement("div");
+
+    block.className =
+        "contact-block";
+
+
+    const label =
+        document.createElement("span");
+
+    label.textContent =
+        item.label;
+
+
+    const value =
+        document.createElement("strong");
+
+    value.textContent =
+        item.value;
+
+
+    block.append(
+        label,
+        value
+    );
+
+    return block;
+};
+
+
 export const renderContact = (): void => {
     const homepage =
         document.getElementById("homepage");
@@ -6,11 +75,17 @@ export const renderContact = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "section contact-section";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -19,13 +94,14 @@ export const renderContact = (): void => {
         "container contact-grid";
 
 
-    // Yhteystietokortti
+    /* CONTACT CARD */
 
     const card =
         document.createElement("div");
 
     card.className =
         "contact-card";
+
 
     const eyebrow =
         document.createElement("p");
@@ -36,11 +112,13 @@ export const renderContact = (): void => {
     eyebrow.textContent =
         "Yhteystiedot";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Tervetuloa EpiVetiin.";
+
 
     card.append(
         eyebrow,
@@ -48,53 +126,16 @@ export const renderContact = (): void => {
     );
 
 
-    const contactItems = [
-        {
-            label: "Osoite",
-            value: "Tegelhagen 2\n02780 Espoo",
-        },
-        {
-            label: "Aukioloajat",
-            value:
-                "Parittomilla viikoilla\nMa, Ke, Pe 9.15–14.00\n\nParillisilla viikoilla\nMa–To 9.15–14.00",
-        },
-        {
-            label: "Puhelin",
-            value: "050 4787 291",
-        },
-        {
-            label: "Sähköposti",
-            value: "toimisto@epivet.fi",
-        },
-    ];
+    /* CONTACT DETAILS */
 
     contactItems.forEach((item) => {
-        const block =
-            document.createElement("div");
-
-        block.className =
-            "contact-block";
-
-        const label =
-            document.createElement("span");
-
-        label.textContent =
-            item.label;
-
-        const value =
-            document.createElement("strong");
-
-        value.textContent =
-            item.value;
-
-        block.append(
-            label,
-            value
+        card.appendChild(
+            createContactBlock(item)
         );
-
-        card.appendChild(block);
     });
 
+
+    /* BOOKING BUTTON */
 
     const bookingButton =
         document.createElement("a");
@@ -102,23 +143,26 @@ export const renderContact = (): void => {
     bookingButton.className =
         "button button-primary";
 
-    bookingButton.href = "#";
+    bookingButton.href =
+        "#";
 
     bookingButton.textContent =
         "Varaa aika";
+
 
     card.appendChild(
         bookingButton
     );
 
 
-    // Kartta
+    /* MAP */
 
     const mapBox =
         document.createElement("div");
 
     mapBox.className =
         "map-box";
+
 
     const map =
         document.createElement("iframe");
@@ -135,17 +179,27 @@ export const renderContact = (): void => {
     map.referrerPolicy =
         "no-referrer-when-downgrade";
 
-    map.allowFullscreen = true;
+    map.allowFullscreen =
+        true;
 
-    mapBox.appendChild(map);
 
+    mapBox.appendChild(
+        map
+    );
+
+
+    /* BUILD SECTION */
 
     container.append(
         card,
         mapBox
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    homepage.appendChild(section);
+    homepage.appendChild(
+        section
+    );
 };

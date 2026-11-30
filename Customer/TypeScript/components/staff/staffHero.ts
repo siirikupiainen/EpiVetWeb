@@ -1,3 +1,12 @@
+/*
+    STAFF HERO COMPONENT
+
+    Luo Henkilökunta-sivun hero-osion.
+    Osio sisältää eyebrow-tekstin, pääotsikon
+    ja lyhyen esittelytekstin.
+*/
+
+
 export const renderStaffHero = (): void => {
     const staffPage =
         document.getElementById("staffPage");
@@ -6,11 +15,17 @@ export const renderStaffHero = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "staff-hero";
+
+
+    /* OVERLAY */
 
     const overlay =
         document.createElement("div");
@@ -18,11 +33,15 @@ export const renderStaffHero = (): void => {
     overlay.className =
         "staff-hero-overlay";
 
+
+    /* CONTENT */
+
     const content =
         document.createElement("div");
 
     content.className =
         "container staff-hero-content";
+
 
     const eyebrow =
         document.createElement("p");
@@ -33,17 +52,22 @@ export const renderStaffHero = (): void => {
     eyebrow.textContent =
         "Henkilökunta";
 
+
     const title =
         document.createElement("h1");
 
     title.textContent =
         "Ammattitaitoa ja henkilökohtaista hoitoa.";
 
+
     const text =
         document.createElement("p");
 
     text.textContent =
         "EpiVetissä tiedät, kuka lemmikkiäsi hoitaa. Tutustu klinikkamme ammattilaisiin.";
+
+
+    /* BUILD HERO */
 
     content.append(
         eyebrow,
@@ -56,5 +80,7 @@ export const renderStaffHero = (): void => {
         content
     );
 
-    staffPage.appendChild(section);
+    staffPage.appendChild(
+        section
+    );
 };

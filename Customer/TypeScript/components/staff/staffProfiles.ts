@@ -1,17 +1,32 @@
+/*
+    STAFF PROFILES COMPONENT
+
+    Luo Henkilökunta-sivun henkilökuntaprofiilit.
+    Profiilien sisältö tulee staffProfiles-taulukosta.
+
+    Jokaiselle henkilölle voidaan määrittää kuva,
+    profiilitekstit, henkilökohtainen osio sekä
+    tarvittaessa vaihtoehtoinen asettelu.
+*/
+
+
 interface StaffProfile {
     id: string;
     name: string;
     eyebrow: string;
     role: string;
+    paragraphs: string[];
     image?: string;
     imageAlt?: string;
-    paragraphs: string[];
+    imageClass?: string;
     personalTitle?: string;
     personalParagraphs?: string[];
     highlight?: string;
     reverse?: boolean;
     alternate?: boolean;
+    compact?: boolean;
 }
+
 
 const staffProfiles: StaffProfile[] = [
     {
@@ -22,6 +37,7 @@ const staffProfiles: StaffProfile[] = [
         image: "../../../images/erno.png",
         imageAlt:
             "Eläinlääkäri Erno Miettinen tutkimassa koiraa",
+        imageClass: "erno-image",
         paragraphs: [
             "Olen Erno Miettinen, eläinlääkäri, EpiVet Oy:n perustaja ja toimitusjohtaja. Valmistuin eläinlääkäriksi Helsingin yliopiston eläinlääketieteellisestä tiedekunnasta Viikistä, ja minulla on lähes yhdeksän vuoden kokemus pieneläinlääketieteestä.",
 
@@ -54,6 +70,7 @@ const staffProfiles: StaffProfile[] = [
         image: "../../../images/venla.png",
         imageAlt:
             "Klinikkaeläinhoitaja Venla Miettinen koiran kanssa",
+        imageClass: "venla-image",
         reverse: true,
         alternate: true,
         paragraphs: [
@@ -87,23 +104,269 @@ const staffProfiles: StaffProfile[] = [
         name: "Kirsi Kupiainen",
         eyebrow: "Hoitaja",
         role: "Hoitaja",
-        alternate: false,
         paragraphs: [
             "Lisätiedot Kirsistä tulossa.",
         ],
+        compact: true,
     },
 ];
 
-const createParagraph =
-    (text: string): HTMLParagraphElement => {
-        const paragraph =
+
+const createParagraph = (
+    text: string
+): HTMLParagraphElement => {
+    const paragraph =
+        document.createElement("p");
+
+    paragraph.textContent =
+        text;
+
+    return paragraph;
+};
+
+
+const createProfileImage = (
+    member: StaffProfile
+): HTMLDivElement => {
+    const imageContainer =
+        document.createElement("div");
+
+    imageContainer.className =
+        "staff-profile-image";
+
+    if (member.imageClass) {
+        imageContainer.classList.add(
+            member.imageClass
+        );
+    }
+
+    if (member.image) {
+        const image =
+            document.createElement("img");
+
+        image.src =
+            member.image;
+
+        image.alt =
+            member.imageAlt ?? member.name;
+
+        imageContainer.appendChild(
+            image
+        );
+
+        return imageContainer;
+    }
+
+    const placeholder =
+        document.createElement("span");
+
+    placeholder.className =
+        "staff-image-placeholder";
+
+    placeholder.textContent =
+        "Kuva tulossa";
+
+    imageContainer.appendChild(
+        placeholder
+    );
+
+    return imageContainer;
+};
+
+
+const createPersonalSection = (
+    member: StaffProfile
+): HTMLDivElement | null => {
+    if (
+        !member.personalTitle ||
+        !member.personalParagraphs
+    ) {
+        return null;
+    }
+
+    const personal =
+        document.createElement("div");
+
+    personal.className =
+        "staff-personal";
+
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent =
+        member.personalTitle;
+
+    personal.appendChild(
+        title
+    );
+
+
+    member.personalParagraphs.forEach(
+        (paragraphText) => {
+            personal.appendChild(
+                createParagraph(
+                    paragraphText
+                )
+            );
+        }
+    );
+
+
+    if (member.highlight) {
+        const highlight =
             document.createElement("p");
 
-        paragraph.textContent =
-            text;
+        highlight.className =
+            "staff-highlight";
 
-        return paragraph;
-    };
+        highlight.textContent =
+            member.highlight;
+
+        personal.appendChild(
+            highlight
+        );
+    }
+
+    return personal;
+};
+
+
+const createProfileContent = (
+    member: StaffProfile
+): HTMLElement => {
+    const content =
+        document.createElement("article");
+
+    content.className =
+        "staff-profile-content";
+
+
+    const eyebrow =
+        document.createElement("p");
+
+    eyebrow.className =
+        "eyebrow";
+
+    eyebrow.textContent =
+        member.eyebrow;
+
+
+    const title =
+        document.createElement("h2");
+
+    title.textContent =
+        member.name;
+
+
+    const role =
+        document.createElement("p");
+
+    role.className =
+        "staff-role";
+
+    role.textContent =
+        member.role;
+
+
+    content.append(
+        eyebrow,
+        title,
+        role
+    );
+
+
+    member.paragraphs.forEach(
+        (paragraphText) => {
+            content.appendChild(
+                createParagraph(
+                    paragraphText
+                )
+            );
+        }
+    );
+
+
+    const personalSection =
+        createPersonalSection(member);
+
+    if (personalSection) {
+        content.appendChild(
+            personalSection
+        );
+    }
+
+    return content;
+};
+
+
+const createStaffProfile = (
+    member: StaffProfile
+): HTMLElement => {
+    const section =
+        document.createElement("section");
+
+    section.id =
+        member.id;
+
+    section.className =
+        "staff-profile-section";
+
+
+    if (member.alternate) {
+        section.classList.add(
+            "staff-profile-alt"
+        );
+    }
+
+    if (member.compact) {
+        section.classList.add(
+            "staff-profile-compact"
+        );
+    }
+
+
+    const container =
+        document.createElement("div");
+
+    container.className =
+        "container staff-profile-grid";
+
+
+    if (member.reverse) {
+        container.classList.add(
+            "staff-profile-reverse"
+        );
+    }
+
+
+    const image =
+        createProfileImage(member);
+
+    const content =
+        createProfileContent(member);
+
+
+    if (member.reverse) {
+        container.append(
+            content,
+            image
+        );
+    } else {
+        container.append(
+            image,
+            content
+        );
+    }
+
+
+    section.appendChild(
+        container
+    );
+
+    return section;
+};
+
 
 export const renderStaffProfiles = (): void => {
     const staffPage =
@@ -114,194 +377,8 @@ export const renderStaffProfiles = (): void => {
     }
 
     staffProfiles.forEach((member) => {
-        const section =
-            document.createElement("section");
-
-        section.id =
-            member.id;
-
-        section.className =
-            "staff-profile-section";
-
-        if (member.alternate) {
-            section.classList.add(
-                "staff-profile-alt"
-            );
-        }
-
-        const container =
-            document.createElement("div");
-
-        container.className =
-            "container staff-profile-grid";
-
-        if (member.reverse) {
-            container.classList.add(
-                "staff-profile-reverse"
-            );
-        }
-
-        const imageContainer =
-            document.createElement("div");
-
-        imageContainer.className =
-            "staff-profile-image";
-
-        if (member.id === "erno-miettinen") {
-            imageContainer.classList.add(
-                "erno-image"
-            );
-        }
-
-        if (member.id === "venla-miettinen") {
-            imageContainer.classList.add(
-                "venla-image"
-            );
-        }
-
-        if (member.image) {
-            const image =
-                document.createElement("img");
-
-            image.src =
-                member.image;
-
-            image.alt =
-                member.imageAlt ??
-                member.name;
-
-            imageContainer.appendChild(
-                image
-            );
-        } else {
-            const placeholder =
-                document.createElement("span");
-
-            placeholder.className =
-                "staff-image-placeholder";
-
-            placeholder.textContent =
-                "Kuva tulossa";
-
-            imageContainer.appendChild(
-                placeholder
-            );
-        }
-
-        const content =
-            document.createElement("article");
-
-        content.className =
-            "staff-profile-content";
-
-        const eyebrow =
-            document.createElement("p");
-
-        eyebrow.className =
-            "eyebrow";
-
-        eyebrow.textContent =
-            member.eyebrow;
-
-        const title =
-            document.createElement("h2");
-
-        title.textContent =
-            member.name;
-
-        const role =
-            document.createElement("p");
-
-        role.className =
-            "staff-role";
-
-        role.textContent =
-            member.role;
-
-        content.append(
-            eyebrow,
-            title,
-            role
-        );
-
-        member.paragraphs.forEach(
-            (paragraphText) => {
-                content.appendChild(
-                    createParagraph(
-                        paragraphText
-                    )
-                );
-            }
-        );
-
-        if (
-            member.personalTitle &&
-            member.personalParagraphs
-        ) {
-            const personal =
-                document.createElement("div");
-
-            personal.className =
-                "staff-personal";
-
-            const personalTitle =
-                document.createElement("h3");
-
-            personalTitle.textContent =
-                member.personalTitle;
-
-            personal.appendChild(
-                personalTitle
-            );
-
-            member.personalParagraphs.forEach(
-                (paragraphText) => {
-                    personal.appendChild(
-                        createParagraph(
-                            paragraphText
-                        )
-                    );
-                }
-            );
-
-            if (member.highlight) {
-                const highlight =
-                    document.createElement("p");
-
-                highlight.className =
-                    "staff-highlight";
-
-                highlight.textContent =
-                    member.highlight;
-
-                personal.appendChild(
-                    highlight
-                );
-            }
-
-            content.appendChild(
-                personal
-            );
-        }
-
-        if (member.reverse) {
-            container.append(
-                content,
-                imageContainer
-            );
-        } else {
-            container.append(
-                imageContainer,
-                content
-            );
-        }
-
-        section.appendChild(
-            container
-        );
-
         staffPage.appendChild(
-            section
+            createStaffProfile(member)
         );
     });
 };

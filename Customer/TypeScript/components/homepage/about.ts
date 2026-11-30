@@ -1,3 +1,12 @@
+/*
+    HOMEPAGE ABOUT COMPONENT
+
+    Luo etusivun Meistä-osion.
+    Osio sisältää lyhyen esittelyn EpiVetistä
+    ja linkin varsinaiselle Meistä-sivulle.
+*/
+
+
 export const renderAbout = (): void => {
     const homepage =
         document.getElementById("homepage");
@@ -6,17 +15,26 @@ export const renderAbout = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "section about-section";
 
+
+    /* LAYOUT */
+
     const container =
         document.createElement("div");
 
     container.className =
         "container about-grid";
+
+
+    /* INTRO */
 
     const intro =
         document.createElement("div");
@@ -27,7 +45,8 @@ export const renderAbout = (): void => {
     const eyebrow =
         document.createElement("p");
 
-    eyebrow.className = "eyebrow";
+    eyebrow.className =
+        "eyebrow";
 
     eyebrow.textContent =
         "EpiVet";
@@ -44,6 +63,8 @@ export const renderAbout = (): void => {
     );
 
 
+    /* TEXT */
+
     const text =
         document.createElement("div");
 
@@ -53,7 +74,8 @@ export const renderAbout = (): void => {
     const lead =
         document.createElement("p");
 
-    lead.className = "lead";
+    lead.className =
+        "lead";
 
     lead.textContent =
         "Meille jokainen potilas on yksilö.";
@@ -70,7 +92,8 @@ export const renderAbout = (): void => {
     link.className =
         "text-link";
 
-    link.href = "#";
+    link.href =
+        "../About/about.html";
 
     link.textContent =
         "Lue lisää EpiVetistä →";
@@ -81,12 +104,19 @@ export const renderAbout = (): void => {
         link
     );
 
+
+    /* BUILD SECTION */
+
     container.append(
         intro,
         text
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    homepage.appendChild(section);
+    homepage.appendChild(
+        section
+    );
 };

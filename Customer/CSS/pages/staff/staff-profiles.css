@@ -3,9 +3,12 @@
 
     Määrittää Henkilökunta-sivun henkilökuntaprofiilien rakenteen,
     kuvat, tekstit ja henkilökohtaiset osiot.
-    Profiilien asettelua voidaan vuorotella ja kuvia rajata
-    henkilön mukaan. Tabletilla ja mobiilissa sisältö muuttuu
-    yhteen sarakkeeseen.
+
+    Profiileille voidaan käyttää vaihtoehtoista taustaa,
+    käänteistä asettelua sekä kompaktia versiota silloin,
+    kun profiilin sisältö on vielä keskeneräinen.
+
+    Tabletilla ja mobiilissa sisältö muuttuu yhteen sarakkeeseen.
 */
 
 
@@ -24,6 +27,22 @@
 .staff-profile-alt {
     background:
         var(--background-deep);
+}
+
+
+/* COMPACT PROFILE */
+
+.staff-profile-compact {
+    padding:
+        70px 0;
+}
+
+.staff-profile-compact .staff-profile-image {
+    min-height: 340px;
+}
+
+.staff-profile-compact .staff-profile-content {
+    align-self: center;
 }
 
 
@@ -232,6 +251,11 @@
         max-height: 700px;
     }
 
+    .staff-profile-compact .staff-profile-image {
+        min-height: 340px;
+        max-height: 420px;
+    }
+
     .venla-image {
         order: -1;
 
@@ -252,6 +276,11 @@
             80px 0;
     }
 
+    .staff-profile-compact {
+        padding:
+            60px 0;
+    }
+
     .staff-profile-grid,
     .staff-profile-reverse {
         gap: 30px;
@@ -261,6 +290,11 @@
     .staff-profile-image img {
         min-height: 420px;
         max-height: 520px;
+    }
+
+    .staff-profile-compact .staff-profile-image {
+        min-height: 280px;
+        max-height: 340px;
     }
 
     .venla-image,

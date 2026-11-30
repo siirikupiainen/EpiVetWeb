@@ -1,3 +1,10 @@
+/*
+    ABOUT FEATURES COMPONENT
+
+    Luo Meistä-sivun ominaisuuskortit.
+    Korttien sisältö tulee aboutFeatures-taulukosta,
+    ja jokainen kortti esittelee yhden klinikan palvelu- tai varusteluominaisuuden.
+*/
 const aboutFeatures = [
     {
         number: "01",
@@ -20,17 +27,38 @@ const aboutFeatures = [
         description: "Käytössämme on automaatioventiloiva inhalaatioanestesia.",
     },
 ];
+const createAboutFeatureCard = (feature) => {
+    const card = document.createElement("article");
+    card.className =
+        "about-feature-card";
+    const number = document.createElement("span");
+    number.className =
+        "about-feature-number";
+    number.textContent =
+        feature.number;
+    const title = document.createElement("h3");
+    title.textContent =
+        feature.title;
+    const description = document.createElement("p");
+    description.textContent =
+        feature.description;
+    card.append(number, title, description);
+    return card;
+};
 export const renderAboutFeatures = () => {
     const aboutPage = document.getElementById("aboutPage");
     if (!aboutPage) {
         return;
     }
+    /* SECTION */
     const section = document.createElement("section");
     section.className =
         "about-section about-features-section";
+    /* LAYOUT */
     const container = document.createElement("div");
     container.className =
         "container";
+    /* SECTION HEADER */
     const header = document.createElement("div");
     header.className =
         "about-section-header";
@@ -43,27 +71,14 @@ export const renderAboutFeatures = () => {
     title.textContent =
         "Tutkimukset ja hoito saman katon alta.";
     header.append(eyebrow, title);
+    /* FEATURES GRID */
     const grid = document.createElement("div");
     grid.className =
         "about-features-grid";
     aboutFeatures.forEach((feature) => {
-        const card = document.createElement("article");
-        card.className =
-            "about-feature-card";
-        const number = document.createElement("span");
-        number.className =
-            "about-feature-number";
-        number.textContent =
-            feature.number;
-        const cardTitle = document.createElement("h3");
-        cardTitle.textContent =
-            feature.title;
-        const description = document.createElement("p");
-        description.textContent =
-            feature.description;
-        card.append(number, cardTitle, description);
-        grid.appendChild(card);
+        grid.appendChild(createAboutFeatureCard(feature));
     });
+    /* BUILD SECTION */
     container.append(header, grid);
     section.appendChild(container);
     aboutPage.appendChild(section);

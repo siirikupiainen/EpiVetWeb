@@ -1,14 +1,24 @@
+/*
+    STAFF INTRO COMPONENT
+
+    Luo Henkilökunta-sivun esittelyosion.
+    Osio sisältää otsikon sekä tekstiosuuden,
+    jossa kerrotaan klinikan toimintatavasta ja tiimistä.
+*/
 export const renderStaffIntro = () => {
     const staffPage = document.getElementById("staffPage");
     if (!staffPage) {
         return;
     }
+    /* SECTION */
     const section = document.createElement("section");
     section.className =
         "section staff-intro-section";
+    /* LAYOUT */
     const container = document.createElement("div");
     container.className =
         "container staff-intro-grid";
+    /* HEADING */
     const heading = document.createElement("div");
     const eyebrow = document.createElement("p");
     eyebrow.className =
@@ -19,6 +29,7 @@ export const renderStaffIntro = () => {
     title.textContent =
         "Pieni klinikka. Tiivis tiimi.";
     heading.append(eyebrow, title);
+    /* TEXT */
     const text = document.createElement("div");
     text.className =
         "staff-intro-text";
@@ -34,6 +45,7 @@ export const renderStaffIntro = () => {
     paragraph2.textContent =
         "Klinikan perustajat Erno ja Venla Miettinen työskentelevät yhdessä sekä klinikalla että sen kehittämisen parissa.";
     text.append(lead, paragraph1, paragraph2);
+    /* BUILD SECTION */
     container.append(heading, text);
     section.appendChild(container);
     staffPage.appendChild(section);

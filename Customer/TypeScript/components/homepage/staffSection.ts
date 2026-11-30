@@ -1,3 +1,12 @@
+/*
+    STAFF SECTION COMPONENT
+
+    Luo etusivun Henkilökunta-osion rakenteen.
+    Osio sisältää otsikon, linkin Henkilökunta-sivulle
+    sekä paikan staffCards.ts-komponentin henkilökuntakorteille.
+*/
+
+
 export const renderStaffSection = (): void => {
     const homepage =
         document.getElementById("homepage");
@@ -6,11 +15,17 @@ export const renderStaffSection = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "section staff-section";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -18,14 +33,19 @@ export const renderStaffSection = (): void => {
     container.className =
         "container";
 
+
+    /* SECTION HEADER */
+
     const header =
         document.createElement("div");
 
     header.className =
         "section-header";
 
+
     const heading =
         document.createElement("div");
+
 
     const eyebrow =
         document.createElement("p");
@@ -36,16 +56,19 @@ export const renderStaffSection = (): void => {
     eyebrow.textContent =
         "Henkilökunta";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Tiedät kuka lemmikkiäsi hoitaa.";
 
+
     heading.append(
         eyebrow,
         title
     );
+
 
     const link =
         document.createElement("a");
@@ -59,25 +82,37 @@ export const renderStaffSection = (): void => {
     link.textContent =
         "Tutustu henkilökuntaan →";
 
+
     header.append(
         heading,
         link
     );
 
+
+    /* STAFF GRID */
+
     const grid =
         document.createElement("div");
 
-    grid.id = "staffGrid";
+    grid.id =
+        "staffGrid";
 
     grid.className =
         "staff-grid";
+
+
+    /* BUILD SECTION */
 
     container.append(
         header,
         grid
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    homepage.appendChild(section);
+    homepage.appendChild(
+        section
+    );
 };

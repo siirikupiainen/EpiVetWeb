@@ -1,8 +1,18 @@
+/*
+    STAFF VALUES COMPONENT
+
+    Luo Henkilökunta-sivun arvokortit.
+    Korttien sisältö tulee staffValues-taulukosta,
+    ja jokainen kortti esittelee yhden EpiVetin toimintaperiaatteen.
+*/
+
+
 interface StaffValue {
     number: string;
     title: string;
     description: string;
 }
+
 
 const staffValues: StaffValue[] = [
     {
@@ -25,6 +35,48 @@ const staffValues: StaffValue[] = [
     },
 ];
 
+
+const createStaffValueCard = (
+    value: StaffValue
+): HTMLElement => {
+    const card =
+        document.createElement("article");
+
+    card.className =
+        "staff-value-card";
+
+
+    const number =
+        document.createElement("span");
+
+    number.textContent =
+        value.number;
+
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent =
+        value.title;
+
+
+    const description =
+        document.createElement("p");
+
+    description.textContent =
+        value.description;
+
+
+    card.append(
+        number,
+        title,
+        description
+    );
+
+    return card;
+};
+
+
 export const renderStaffValues = (): void => {
     const staffPage =
         document.getElementById("staffPage");
@@ -33,11 +85,17 @@ export const renderStaffValues = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "staff-values-section";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -45,11 +103,15 @@ export const renderStaffValues = (): void => {
     container.className =
         "container";
 
+
+    /* SECTION HEADER */
+
     const header =
         document.createElement("div");
 
     header.className =
         "staff-values-header";
+
 
     const eyebrow =
         document.createElement("p");
@@ -60,16 +122,21 @@ export const renderStaffValues = (): void => {
     eyebrow.textContent =
         "Yhteinen toimintatapa";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Eläimen etu ohjaa tekemistämme.";
 
+
     header.append(
         eyebrow,
         title
     );
+
+
+    /* VALUES GRID */
 
     const grid =
         document.createElement("div");
@@ -78,45 +145,24 @@ export const renderStaffValues = (): void => {
         "staff-values-grid";
 
     staffValues.forEach((value) => {
-        const card =
-            document.createElement("article");
-
-        card.className =
-            "staff-value-card";
-
-        const number =
-            document.createElement("span");
-
-        number.textContent =
-            value.number;
-
-        const cardTitle =
-            document.createElement("h3");
-
-        cardTitle.textContent =
-            value.title;
-
-        const description =
-            document.createElement("p");
-
-        description.textContent =
-            value.description;
-
-        card.append(
-            number,
-            cardTitle,
-            description
+        grid.appendChild(
+            createStaffValueCard(value)
         );
-
-        grid.appendChild(card);
     });
+
+
+    /* BUILD SECTION */
 
     container.append(
         header,
         grid
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    staffPage.appendChild(section);
+    staffPage.appendChild(
+        section
+    );
 };

@@ -1,20 +1,52 @@
+/*
+    HOMEPAGE HERO COMPONENT
+
+    Luo etusivun hero-osion.
+    Osio sisältää otsikon, esittelytekstin,
+    toimintapainikkeet sekä aukiolo-, puhelin-
+    ja sähköpostitiedot.
+*/
+const createHeroMetaItem = (item) => {
+    const metaItem = document.createElement("div");
+    metaItem.className =
+        "hero-meta-item";
+    const label = document.createElement("span");
+    label.textContent =
+        item.label;
+    const value = document.createElement("strong");
+    value.textContent =
+        item.value;
+    if (item.id) {
+        value.id =
+            item.id;
+    }
+    metaItem.append(label, value);
+    return metaItem;
+};
 export const renderHero = () => {
     const homepage = document.getElementById("homepage");
     if (!homepage) {
         return;
     }
+    /* SECTION */
     const section = document.createElement("section");
-    section.className = "hero";
+    section.className =
+        "hero";
+    /* OVERLAY */
     const overlay = document.createElement("div");
-    overlay.className = "hero-overlay";
+    overlay.className =
+        "hero-overlay";
+    /* CONTENT */
     const content = document.createElement("div");
     content.className =
         "container hero-content";
+    /* EYEBROW */
     const eyebrow = document.createElement("p");
     eyebrow.className =
         "eyebrow";
     eyebrow.textContent =
         "Eläinlääkäriklinikka EpiVet";
+    /* TITLE */
     const title = document.createElement("h1");
     const titleLine1 = document.createElement("span");
     titleLine1.textContent =
@@ -26,6 +58,7 @@ export const renderHero = () => {
     titleLine3.textContent =
         "parhaaksi.";
     title.append(titleLine1, titleLine2, titleLine3);
+    /* TEXT */
     const text = document.createElement("p");
     text.className =
         "hero-text";
@@ -36,13 +69,15 @@ export const renderHero = () => {
     textLine2.textContent =
         "Klinikaltamme saat huippuhoitoa lemmikillesi kohtuuhintaan!";
     text.append(textLine1, textLine2);
+    /* BUTTONS */
     const buttons = document.createElement("div");
     buttons.className =
         "hero-buttons";
     const bookingButton = document.createElement("a");
     bookingButton.className =
         "button button-primary";
-    bookingButton.href = "#";
+    bookingButton.href =
+        "#";
     bookingButton.textContent =
         "Varaa aika";
     const servicesButton = document.createElement("a");
@@ -53,45 +88,29 @@ export const renderHero = () => {
     servicesButton.textContent =
         "Tutustu palveluihin";
     buttons.append(bookingButton, servicesButton);
+    /* META INFORMATION */
     const meta = document.createElement("div");
     meta.className =
         "hero-meta";
-    // Tänään
-    const openingItem = document.createElement("div");
-    openingItem.className =
-        "hero-meta-item";
-    const openingLabel = document.createElement("span");
-    openingLabel.textContent =
-        "Tänään";
-    const openingValue = document.createElement("strong");
-    openingValue.id =
-        "todayOpeningHours";
-    openingValue.textContent =
-        "Tarkistetaan aukioloaikaa...";
-    openingItem.append(openingLabel, openingValue);
-    // Puhelin
-    const phoneItem = document.createElement("div");
-    phoneItem.className =
-        "hero-meta-item";
-    const phoneLabel = document.createElement("span");
-    phoneLabel.textContent =
-        "Puhelin";
-    const phoneValue = document.createElement("strong");
-    phoneValue.textContent =
-        "050 4787 291";
-    phoneItem.append(phoneLabel, phoneValue);
-    // Sähköposti
-    const emailItem = document.createElement("div");
-    emailItem.className =
-        "hero-meta-item";
-    const emailLabel = document.createElement("span");
-    emailLabel.textContent =
-        "Sähköposti";
-    const emailValue = document.createElement("strong");
-    emailValue.textContent =
-        "toimisto@epivet.fi";
-    emailItem.append(emailLabel, emailValue);
-    meta.append(openingItem, phoneItem, emailItem);
+    const metaItems = [
+        {
+            label: "Tänään",
+            value: "Tarkistetaan aukioloaikaa...",
+            id: "todayOpeningHours",
+        },
+        {
+            label: "Puhelin",
+            value: "050 4787 291",
+        },
+        {
+            label: "Sähköposti",
+            value: "toimisto@epivet.fi",
+        },
+    ];
+    metaItems.forEach((item) => {
+        meta.appendChild(createHeroMetaItem(item));
+    });
+    /* BUILD HERO */
     content.append(eyebrow, title, text, buttons, meta);
     section.append(overlay, content);
     homepage.appendChild(section);

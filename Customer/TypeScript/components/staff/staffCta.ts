@@ -1,3 +1,12 @@
+/*
+    STAFF CTA COMPONENT
+
+    Luo Henkilökunta-sivun toimintakehotusosion.
+    Osio sisältää otsikon sekä painikkeet
+    ajanvaraukseen ja yhteystietosivulle.
+*/
+
+
 export const renderStaffCta = (): void => {
     const staffPage =
         document.getElementById("staffPage");
@@ -6,11 +15,17 @@ export const renderStaffCta = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "staff-cta";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -18,8 +33,12 @@ export const renderStaffCta = (): void => {
     container.className =
         "container staff-cta-inner";
 
+
+    /* HEADING */
+
     const heading =
         document.createElement("div");
+
 
     const eyebrow =
         document.createElement("p");
@@ -30,16 +49,21 @@ export const renderStaffCta = (): void => {
     eyebrow.textContent =
         "EpiVet";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Tervetuloa vastaanotollemme.";
 
+
     heading.append(
         eyebrow,
         title
     );
+
+
+    /* ACTIONS */
 
     const actions =
         document.createElement("div");
@@ -47,16 +71,19 @@ export const renderStaffCta = (): void => {
     actions.className =
         "staff-cta-actions";
 
+
     const bookingButton =
         document.createElement("a");
 
     bookingButton.className =
         "button button-light";
 
-    bookingButton.href = "#";
+    bookingButton.href =
+        "#";
 
     bookingButton.textContent =
         "Varaa aika";
+
 
     const contactButton =
         document.createElement("a");
@@ -70,17 +97,25 @@ export const renderStaffCta = (): void => {
     contactButton.textContent =
         "Yhteystiedot";
 
+
     actions.append(
         bookingButton,
         contactButton
     );
+
+
+    /* BUILD SECTION */
 
     container.append(
         heading,
         actions
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    staffPage.appendChild(section);
+    staffPage.appendChild(
+        section
+    );
 };

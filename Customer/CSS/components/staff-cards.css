@@ -2,12 +2,15 @@
     STAFF CARDS CSS
 
     Määrittää etusivun henkilökuntakorttien ulkoasun.
+    Koko kortti toimii linkkinä henkilökunnan profiilisivulle.
     Kortti sisältää kuvan, nimen ja roolin.
-    Kuvat rajataan yhtenäisen kokoisiksi object-fit-ominaisuudella.
     Mobiilissa henkilökuntakuvien korkeutta kasvatetaan hieman.
 */
 
+
 .staff-card {
+    display: block;
+
     overflow: hidden;
 
     border:
@@ -17,7 +20,29 @@
 
     background:
         rgba(31, 36, 28, 0.9);
+
+    color:
+        inherit;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
 }
+
+.staff-card:hover {
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(194, 197, 170, 0.35);
+
+    background:
+        rgba(37, 43, 33, 0.95);
+}
+
+
+/* STAFF IMAGE */
 
 .staff-image {
     height: 310px;
@@ -37,7 +62,8 @@
             var(--brown)
         );
 
-    color: var(--white);
+    color:
+        var(--white);
 
     font-size: 1rem;
     font-weight: 700;
@@ -51,12 +77,17 @@
 
     object-fit: cover;
 
-    object-position: center 30%;
+    object-position:
+        center 30%;
 }
 
 .staff-image span {
-    color: var(--off-white);
+    color:
+        var(--off-white);
 }
+
+
+/* STAFF CARD CONTENT */
 
 .staff-body {
     padding:
@@ -66,16 +97,21 @@
 .staff-body h3 {
     margin-bottom: 4px;
 
-    color: var(--white);
+    color:
+        var(--white);
 
     font-size: 1.4rem;
 }
 
 .staff-body p {
-    color: var(--sage-light);
+    color:
+        var(--sage-light);
 
     font-size: 0.95rem;
 }
+
+
+/* MOBILE */
 
 @media (max-width: 650px) {
     .staff-image {

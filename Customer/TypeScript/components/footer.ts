@@ -1,3 +1,58 @@
+/*
+    FOOTER COMPONENT
+
+    Luo sivuston yhteisen footerin.
+    Footer sisältää EpiVet-brändin, sivulinkit,
+    yhteystiedot ja sosiaalisen median linkit.
+*/
+
+
+interface FooterLink {
+    label: string;
+    href: string;
+}
+
+
+const pageLinks: FooterLink[] = [
+    {
+        label: "Meistä",
+        href: "../About/about.html",
+    },
+    {
+        label: "Palvelut & Hinnasto",
+        href: "../Services/services.html",
+    },
+    {
+        label: "Henkilökunta",
+        href: "../Staff/staff.html",
+    },
+    {
+        label: "Ohjeet",
+        href: "#",
+    },
+    {
+        label: "Yhteystiedot",
+        href: "../Contact/contact.html",
+    },
+];
+
+
+const createFooterLink = (
+    linkData: FooterLink
+): HTMLAnchorElement => {
+    const link =
+        document.createElement("a");
+
+    link.href =
+        linkData.href;
+
+    link.textContent =
+        linkData.label;
+
+    return link;
+};
+
+
 export const renderFooter = (): void => {
     const footerContainer =
         document.getElementById("siteFooter");
@@ -6,10 +61,17 @@ export const renderFooter = (): void => {
         return;
     }
 
+
+    /* FOOTER */
+
     const footer =
         document.createElement("footer");
 
-    footer.className = "site-footer";
+    footer.className =
+        "site-footer";
+
+
+    /* FOOTER GRID */
 
     const footerGrid =
         document.createElement("div");
@@ -17,10 +79,14 @@ export const renderFooter = (): void => {
     footerGrid.className =
         "container footer-grid";
 
+
+    /* BRAND */
+
     const brand =
         document.createElement("div");
 
-    brand.className = "footer-brand";
+    brand.className =
+        "footer-brand";
 
     const logo =
         document.createElement("img");
@@ -28,12 +94,14 @@ export const renderFooter = (): void => {
     logo.src =
         "../../../images/logo-white.png";
 
-    logo.alt = "EpiVet logo";
+    logo.alt =
+        "EpiVet logo";
 
     const brandName =
         document.createElement("h3");
 
-    brandName.textContent = "EpiVet";
+    brandName.textContent =
+        "EpiVet";
 
     const brandText =
         document.createElement("p");
@@ -47,51 +115,39 @@ export const renderFooter = (): void => {
         brandText
     );
 
+
+    /* PAGE LINKS */
+
     const pages =
         document.createElement("div");
 
-    pages.className = "footer-column";
+    pages.className =
+        "footer-column";
 
     const pagesTitle =
         document.createElement("h4");
 
-    pagesTitle.textContent = "Sivut";
+    pagesTitle.textContent =
+        "Sivut";
 
-    pages.appendChild(pagesTitle);
-
-    const pageLinks = [
-        ["Meistä", "#"],
-        [
-            "Palvelut & Hinnasto",
-            "../Services/services.html",
-        ],
-        [
-            "Henkilökunta",
-            "../Staff/staff.html",
-        ],
-        ["Ohjeet", "#"],
-        [
-            "Yhteystiedot",
-            "../Contact/contact.html",
-        ],
-    ];
-
-    pageLinks.forEach(
-        ([label, href]) => {
-            const link =
-                document.createElement("a");
-
-            link.textContent = label;
-            link.href = href;
-
-            pages.appendChild(link);
-        }
+    pages.appendChild(
+        pagesTitle
     );
+
+    pageLinks.forEach((pageLink) => {
+        pages.appendChild(
+            createFooterLink(pageLink)
+        );
+    });
+
+
+    /* CONTACT */
 
     const contact =
         document.createElement("div");
 
-    contact.className = "footer-column";
+    contact.className =
+        "footer-column";
 
     const contactTitle =
         document.createElement("h4");
@@ -99,52 +155,91 @@ export const renderFooter = (): void => {
     contactTitle.textContent =
         "Yhteystiedot";
 
-    const contactText =
+    const phone =
         document.createElement("p");
 
-    contactText.innerHTML = `
-        050 4787 291<br>
-        toimisto@epivet.fi<br>
-        Parittomilla viikoilla<br>
-        Ma, Ke, Pe 9.15–14.00<br><br>
-        Parillisilla viikoilla<br>
-        Ma–To 9.15–14.00
-    `;
+    phone.textContent =
+        "050 4787 291";
+
+    const email =
+        document.createElement("p");
+
+    email.textContent =
+        "toimisto@epivet.fi";
+
+    const oddWeekHours =
+        document.createElement("p");
+
+    oddWeekHours.textContent =
+        "Parittomilla viikoilla\nMa, Ke, Pe 9.15–14.00";
+
+    const evenWeekHours =
+        document.createElement("p");
+
+    evenWeekHours.textContent =
+        "Parillisilla viikoilla\nMa–To 9.15–14.00";
 
     contact.append(
         contactTitle,
-        contactText
+        phone,
+        email,
+        oddWeekHours,
+        evenWeekHours
     );
+
+
+    /* SOCIAL MEDIA */
 
     const social =
         document.createElement("div");
 
-    social.className = "footer-column";
+    social.className =
+        "footer-column";
 
     const socialTitle =
         document.createElement("h4");
 
-    socialTitle.textContent = "Seuraa";
+    socialTitle.textContent =
+        "Seuraa";
 
     const instagram =
         document.createElement("a");
 
-    instagram.href = "#";
+    instagram.href =
+        "https://www.instagram.com/epivet_oy/";
+
     instagram.textContent =
         "Instagram";
+
+    instagram.target =
+        "_blank";
+
+    instagram.rel =
+        "noopener noreferrer";
 
     const facebook =
         document.createElement("a");
 
-    facebook.href = "#";
+    facebook.href =
+        "https://www.facebook.com/epivetoy/?locale=fi_FI";
+
     facebook.textContent =
         "Facebook";
+
+    facebook.target =
+        "_blank";
+
+    facebook.rel =
+        "noopener noreferrer";
 
     social.append(
         socialTitle,
         instagram,
         facebook
     );
+
+
+    /* BUILD FOOTER */
 
     footerGrid.append(
         brand,
@@ -153,7 +248,11 @@ export const renderFooter = (): void => {
         social
     );
 
-    footer.appendChild(footerGrid);
+    footer.appendChild(
+        footerGrid
+    );
 
-    footerContainer.appendChild(footer);
+    footerContainer.appendChild(
+        footer
+    );
 };

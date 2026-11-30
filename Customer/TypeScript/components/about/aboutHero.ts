@@ -1,3 +1,12 @@
+/*
+    ABOUT HERO COMPONENT
+
+    Luo Meistä-sivun hero-osion.
+    Osio sisältää eyebrow-tekstin, pääotsikon
+    ja lyhyen esittelytekstin.
+*/
+
+
 export const renderAboutHero = (): void => {
     const aboutPage =
         document.getElementById("aboutPage");
@@ -6,11 +15,17 @@ export const renderAboutHero = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "about-hero";
+
+
+    /* OVERLAY */
 
     const overlay =
         document.createElement("div");
@@ -18,11 +33,15 @@ export const renderAboutHero = (): void => {
     overlay.className =
         "about-hero-overlay";
 
+
+    /* CONTENT */
+
     const content =
         document.createElement("div");
 
     content.className =
         "container about-hero-content";
+
 
     const eyebrow =
         document.createElement("p");
@@ -33,11 +52,13 @@ export const renderAboutHero = (): void => {
     eyebrow.textContent =
         "Meistä";
 
+
     const title =
         document.createElement("h1");
 
     title.textContent =
         "Pieni klinikka. Vahva ammattitaito.";
+
 
     const text =
         document.createElement("p");
@@ -47,6 +68,9 @@ export const renderAboutHero = (): void => {
 
     text.textContent =
         "Pieneläinkirurgiaan erikoistunut eläinlääkäriasema Espoon Kauklahdessa.";
+
+
+    /* BUILD HERO */
 
     content.append(
         eyebrow,
@@ -59,5 +83,7 @@ export const renderAboutHero = (): void => {
         content
     );
 
-    aboutPage.appendChild(section);
+    aboutPage.appendChild(
+        section
+    );
 };

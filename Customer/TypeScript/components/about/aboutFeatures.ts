@@ -1,8 +1,18 @@
+/*
+    ABOUT FEATURES COMPONENT
+
+    Luo Meistä-sivun ominaisuuskortit.
+    Korttien sisältö tulee aboutFeatures-taulukosta,
+    ja jokainen kortti esittelee yhden klinikan palvelu- tai varusteluominaisuuden.
+*/
+
+
 interface AboutFeature {
     number: string;
     title: string;
     description: string;
 }
+
 
 const aboutFeatures: AboutFeature[] = [
     {
@@ -31,6 +41,51 @@ const aboutFeatures: AboutFeature[] = [
     },
 ];
 
+
+const createAboutFeatureCard = (
+    feature: AboutFeature
+): HTMLElement => {
+    const card =
+        document.createElement("article");
+
+    card.className =
+        "about-feature-card";
+
+
+    const number =
+        document.createElement("span");
+
+    number.className =
+        "about-feature-number";
+
+    number.textContent =
+        feature.number;
+
+
+    const title =
+        document.createElement("h3");
+
+    title.textContent =
+        feature.title;
+
+
+    const description =
+        document.createElement("p");
+
+    description.textContent =
+        feature.description;
+
+
+    card.append(
+        number,
+        title,
+        description
+    );
+
+    return card;
+};
+
+
 export const renderAboutFeatures = (): void => {
     const aboutPage =
         document.getElementById("aboutPage");
@@ -39,11 +94,17 @@ export const renderAboutFeatures = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "about-section about-features-section";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -51,11 +112,15 @@ export const renderAboutFeatures = (): void => {
     container.className =
         "container";
 
+
+    /* SECTION HEADER */
+
     const header =
         document.createElement("div");
 
     header.className =
         "about-section-header";
+
 
     const eyebrow =
         document.createElement("p");
@@ -66,16 +131,21 @@ export const renderAboutFeatures = (): void => {
     eyebrow.textContent =
         "Osaaminen ja varustelu";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Tutkimukset ja hoito saman katon alta.";
 
+
     header.append(
         eyebrow,
         title
     );
+
+
+    /* FEATURES GRID */
 
     const grid =
         document.createElement("div");
@@ -84,48 +154,24 @@ export const renderAboutFeatures = (): void => {
         "about-features-grid";
 
     aboutFeatures.forEach((feature) => {
-        const card =
-            document.createElement("article");
-
-        card.className =
-            "about-feature-card";
-
-        const number =
-            document.createElement("span");
-
-        number.className =
-            "about-feature-number";
-
-        number.textContent =
-            feature.number;
-
-        const cardTitle =
-            document.createElement("h3");
-
-        cardTitle.textContent =
-            feature.title;
-
-        const description =
-            document.createElement("p");
-
-        description.textContent =
-            feature.description;
-
-        card.append(
-            number,
-            cardTitle,
-            description
+        grid.appendChild(
+            createAboutFeatureCard(feature)
         );
-
-        grid.appendChild(card);
     });
+
+
+    /* BUILD SECTION */
 
     container.append(
         header,
         grid
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    aboutPage.appendChild(section);
+    aboutPage.appendChild(
+        section
+    );
 };

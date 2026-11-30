@@ -1,14 +1,24 @@
+/*
+    ABOUT TEAM COMPONENT
+
+    Luo Meistä-sivun tiimiosion.
+    Osio esittelee EpiVetin henkilökunnan lyhyesti
+    ja sisältää linkin varsinaiselle Henkilökunta-sivulle.
+*/
 export const renderAboutTeam = () => {
     const aboutPage = document.getElementById("aboutPage");
     if (!aboutPage) {
         return;
     }
+    /* SECTION */
     const section = document.createElement("section");
     section.className =
         "about-section about-team-section";
+    /* LAYOUT */
     const container = document.createElement("div");
     container.className =
         "container about-team-grid";
+    /* HEADING */
     const heading = document.createElement("div");
     const eyebrow = document.createElement("p");
     eyebrow.className =
@@ -19,6 +29,7 @@ export const renderAboutTeam = () => {
     title.textContent =
         "Kokemusta, osaamista ja henkilökohtaista hoitoa.";
     heading.append(eyebrow, title);
+    /* TEXT */
     const text = document.createElement("div");
     text.className =
         "about-team-text";
@@ -36,6 +47,7 @@ export const renderAboutTeam = () => {
     button.textContent =
         "Tutustu henkilökuntaan";
     text.append(paragraph1, paragraph2, button);
+    /* BUILD SECTION */
     container.append(heading, text);
     section.appendChild(container);
     aboutPage.appendChild(section);

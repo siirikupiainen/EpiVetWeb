@@ -1,3 +1,12 @@
+/*
+    ABOUT CTA COMPONENT
+
+    Luo Meistä-sivun toimintakehotusosion.
+    Osio sisältää otsikon sekä painikkeet
+    ajanvaraukseen ja yhteystietosivulle.
+*/
+
+
 export const renderAboutCta = (): void => {
     const aboutPage =
         document.getElementById("aboutPage");
@@ -6,11 +15,17 @@ export const renderAboutCta = (): void => {
         return;
     }
 
+
+    /* SECTION */
+
     const section =
         document.createElement("section");
 
     section.className =
         "about-cta";
+
+
+    /* LAYOUT */
 
     const container =
         document.createElement("div");
@@ -18,8 +33,12 @@ export const renderAboutCta = (): void => {
     container.className =
         "container about-cta-inner";
 
+
+    /* HEADING */
+
     const heading =
         document.createElement("div");
+
 
     const eyebrow =
         document.createElement("p");
@@ -30,16 +49,21 @@ export const renderAboutCta = (): void => {
     eyebrow.textContent =
         "EpiVet";
 
+
     const title =
         document.createElement("h2");
 
     title.textContent =
         "Kun lemmikkisi tarvitsee hoitoa.";
 
+
     heading.append(
         eyebrow,
         title
     );
+
+
+    /* ACTIONS */
 
     const actions =
         document.createElement("div");
@@ -47,16 +71,19 @@ export const renderAboutCta = (): void => {
     actions.className =
         "about-cta-actions";
 
+
     const bookingButton =
         document.createElement("a");
 
     bookingButton.className =
         "button button-light";
 
-    bookingButton.href = "#";
+    bookingButton.href =
+        "#";
 
     bookingButton.textContent =
         "Varaa aika";
+
 
     const contactButton =
         document.createElement("a");
@@ -70,17 +97,25 @@ export const renderAboutCta = (): void => {
     contactButton.textContent =
         "Yhteystiedot";
 
+
     actions.append(
         bookingButton,
         contactButton
     );
+
+
+    /* BUILD SECTION */
 
     container.append(
         heading,
         actions
     );
 
-    section.appendChild(container);
+    section.appendChild(
+        container
+    );
 
-    aboutPage.appendChild(section);
+    aboutPage.appendChild(
+        section
+    );
 };

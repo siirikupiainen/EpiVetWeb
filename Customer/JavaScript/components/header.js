@@ -1,3 +1,11 @@
+/*
+    HEADER COMPONENT
+
+    Luo sivuston yhteisen headerin, EpiVet-brändin,
+    navigaation ja Varaa aika -painikkeen.
+    Nykyinen sivu tunnistetaan URL-polusta ja
+    aktiivinen navigaatiolinkki korostetaan.
+*/
 const navigationItems = [
     {
         label: "Etusivu",
@@ -50,7 +58,19 @@ const getCurrentPage = () => {
     if (path.includes("/contact/")) {
         return "contact";
     }
-    return "";
+    return null;
+};
+const createNavigationLink = (item, currentPage) => {
+    const link = document.createElement("a");
+    link.href =
+        item.href;
+    link.textContent =
+        item.label;
+    if (item.page === currentPage) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+    }
+    return link;
 };
 export const renderHeader = () => {
     const headerContainer = document.getElementById("siteHeader");
@@ -58,12 +78,15 @@ export const renderHeader = () => {
         return;
     }
     const currentPage = getCurrentPage();
+    /* HEADER */
     const header = document.createElement("header");
     header.className =
         "site-header";
+    /* HEADER LAYOUT */
     const headerInner = document.createElement("div");
     headerInner.className =
         "header-inner";
+    /* BRAND */
     const brand = document.createElement("a");
     brand.className =
         "brand";
@@ -82,27 +105,23 @@ export const renderHeader = () => {
     brandText.textContent =
         "EpiVet";
     brand.append(logo, brandText);
+    /* NAVIGATION */
     const navigation = document.createElement("nav");
     navigation.className =
         "main-nav";
     navigation.setAttribute("aria-label", "Päänavigaatio");
     navigationItems.forEach((item) => {
-        const link = document.createElement("a");
-        link.href =
-            item.href;
-        link.textContent =
-            item.label;
-        if (item.page === currentPage) {
-            link.classList.add("active");
-        }
-        navigation.appendChild(link);
+        navigation.appendChild(createNavigationLink(item, currentPage));
     });
+    /* BOOKING BUTTON */
     const bookingButton = document.createElement("a");
     bookingButton.className =
         "button button-primary header-cta";
-    bookingButton.href = "#";
+    bookingButton.href =
+        "#";
     bookingButton.textContent =
         "Varaa aika";
+    /* BUILD HEADER */
     headerInner.append(brand, navigation, bookingButton);
     header.appendChild(headerInner);
     headerContainer.appendChild(header);

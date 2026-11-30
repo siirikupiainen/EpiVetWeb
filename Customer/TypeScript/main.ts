@@ -1,3 +1,14 @@
+/*
+    MAIN
+
+    Käynnistää sivuston yhteiset komponentit ja
+    renderöi sivukohtaiset komponentit vain sille sivulle,
+    jolla käyttäjä parhaillaan on.
+*/
+
+
+/* SHARED COMPONENTS */
+
 import {
     renderHeader
 } from "./components/header.js";
@@ -7,9 +18,7 @@ import {
 } from "./components/footer.js";
 
 
-/* =========================================
-   HOMEPAGE
-========================================= */
+/* HOMEPAGE COMPONENTS */
 
 import {
     renderHero
@@ -56,9 +65,7 @@ import {
 } from "./utils/openingHours.js";
 
 
-/* =========================================
-   ABOUT PAGE
-========================================= */
+/* ABOUT PAGE COMPONENTS */
 
 import {
     renderAboutHero
@@ -81,9 +88,7 @@ import {
 } from "./components/about/aboutCta.js";
 
 
-/* =========================================
-   STAFF PAGE
-========================================= */
+/* STAFF PAGE COMPONENTS */
 
 import {
     renderStaffHero
@@ -106,69 +111,84 @@ import {
 } from "./components/staff/staffCta.js";
 
 
-/* =========================================
-   SHARED
-========================================= */
+/* HOMEPAGE */
 
-renderHeader();
+const renderHomepage = (): void => {
+    const homepage =
+        document.getElementById("homepage");
 
+    if (!homepage) {
+        return;
+    }
 
-/* =========================================
-   HOMEPAGE
-========================================= */
+    renderHero();
 
-renderHero();
+    renderQuickInfoSection();
+    renderQuickInfo();
 
-renderQuickInfoSection();
-renderQuickInfo();
+    renderAbout();
 
-renderAbout();
+    renderServicesSection();
+    renderServiceList();
 
-renderServicesSection();
-renderServiceList();
+    renderStaffSection();
+    renderStaffCards();
 
-renderStaffSection();
-renderStaffCards();
+    renderInstructions();
 
-renderInstructions();
+    renderContact();
 
-renderContact();
-
-updateOpeningHours();
-
-
-/* =========================================
-   ABOUT PAGE
-========================================= */
-
-renderAboutHero();
-
-renderAboutIntro();
-
-renderAboutFeatures();
-
-renderAboutTeam();
-
-renderAboutCta();
+    updateOpeningHours();
+};
 
 
-/* =========================================
-   STAFF PAGE
-========================================= */
+/* ABOUT PAGE */
 
-renderStaffHero();
+const renderAboutPage = (): void => {
+    const aboutPage =
+        document.getElementById("aboutPage");
 
-renderStaffIntro();
+    if (!aboutPage) {
+        return;
+    }
 
-renderStaffProfiles();
+    renderAboutHero();
+    renderAboutIntro();
+    renderAboutFeatures();
+    renderAboutTeam();
+    renderAboutCta();
+};
 
-renderStaffValues();
 
-renderStaffCta();
+/* STAFF PAGE */
+
+const renderStaffPage = (): void => {
+    const staffPage =
+        document.getElementById("staffPage");
+
+    if (!staffPage) {
+        return;
+    }
+
+    renderStaffHero();
+    renderStaffIntro();
+    renderStaffProfiles();
+    renderStaffValues();
+    renderStaffCta();
+};
 
 
-/* =========================================
-   SHARED
-========================================= */
+/* APPLICATION */
 
-renderFooter();
+const initializeApp = (): void => {
+    renderHeader();
+
+    renderHomepage();
+    renderAboutPage();
+    renderStaffPage();
+
+    renderFooter();
+};
+
+
+initializeApp();

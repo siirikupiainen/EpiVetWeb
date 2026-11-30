@@ -1,20 +1,33 @@
+/*
+    OPENING HOURS UTILITY
+
+    Laskee nykyisen ISO-viikkonumeron ja tarkistaa,
+    onko EpiVet avoinna kyseisenä viikonpäivänä.
+    Päivän aukiolotieto päivitetään etusivun hero-osioon.
+*/
+const MILLISECONDS_PER_DAY = 86400000;
+const OPENING_HOURS = "9.15–14.00";
 const getWeekNumber = (date) => {
     const currentDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
     const dayNumber = currentDate.getUTCDay() || 7;
-    currentDate.setUTCDate(currentDate.getUTCDate() + 4 - dayNumber);
+    currentDate.setUTCDate(currentDate.getUTCDate() +
+        4 -
+        dayNumber);
     const yearStart = new Date(Date.UTC(currentDate.getUTCFullYear(), 0, 1));
-    return Math.ceil(((currentDate.getTime() -
+    const daysSinceYearStart = (currentDate.getTime() -
         yearStart.getTime()) /
-        86400000 +
-        1) /
-        7);
+        MILLISECONDS_PER_DAY;
+    return Math.ceil((daysSinceYearStart + 1) / 7);
 };
 const isOpenToday = (date, weekNumber) => {
     const day = date.getDay();
     const isEvenWeek = weekNumber % 2 === 0;
+    /* EVEN WEEKS: MONDAY–THURSDAY */
     if (isEvenWeek) {
-        return day >= 1 && day <= 4;
+        return (day >= 1 &&
+            day <= 4);
     }
+    /* ODD WEEKS: MONDAY, WEDNESDAY, FRIDAY */
     return (day === 1 ||
         day === 3 ||
         day === 5);
@@ -29,7 +42,7 @@ export const updateOpeningHours = () => {
     const openToday = isOpenToday(today, weekNumber);
     if (openToday) {
         openingHoursElement.textContent =
-            "Avoinna tänään 9.15–14.00";
+            `Avoinna tänään ${OPENING_HOURS}`;
         return;
     }
     openingHoursElement.textContent =
