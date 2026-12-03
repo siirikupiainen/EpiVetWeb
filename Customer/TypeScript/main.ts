@@ -64,6 +64,10 @@ import {
     updateOpeningHours
 } from "./utils/openingHours.js";
 
+import {
+    renderWeather
+} from "./weather/weather.js";
+
 
 /* ABOUT PAGE COMPONENTS */
 
@@ -228,22 +232,39 @@ const renderHomepage = (): void => {
         return;
     }
 
+
     renderHero();
+
 
     renderQuickInfoSection();
     renderQuickInfo();
 
+
+    /*
+        Open-Meteo API -sääkomponentti.
+        Komponentti hakee Kauklahden nykyisen sään
+        ulkoisesta rajapinnasta.
+    */
+
+    renderWeather();
+
+
     renderAbout();
+
 
     renderServicesSection();
     renderServiceList();
 
+
     renderStaffSection();
     renderStaffCards();
 
+
     renderInstructions();
 
+
     renderContact();
+
 
     updateOpeningHours();
 };
@@ -258,6 +279,7 @@ const renderAboutPage = (): void => {
     if (!aboutPage) {
         return;
     }
+
 
     renderAboutHero();
     renderAboutIntro();
@@ -277,6 +299,7 @@ const renderStaffPage = (): void => {
         return;
     }
 
+
     renderStaffHero();
     renderStaffIntro();
     renderStaffProfiles();
@@ -294,6 +317,7 @@ const renderServicesPage = (): void => {
     if (!servicesPage) {
         return;
     }
+
 
     renderServicesHero();
     renderServicesIntro();
@@ -313,6 +337,7 @@ const renderInstructionsPage = (): void => {
         return;
     }
 
+
     renderInstructionsHero();
     renderInstructionsIntro();
     renderInstructionsList();
@@ -331,6 +356,7 @@ const renderContactPage = (): void => {
         return;
     }
 
+
     renderContactHero();
     renderContactInfo();
     renderContactMain();
@@ -348,8 +374,10 @@ const renderBookingPage = (): void => {
         return;
     }
 
+
     renderBookingHero();
     renderBookingIntro();
+
 
     /*
         Lomake renderöidään ennen sidebaaria,
@@ -374,8 +402,10 @@ const renderPrescriptionPage = (): void => {
         return;
     }
 
+
     renderPrescriptionHero();
     renderPrescriptionIntro();
+
 
     /*
         Lomake renderöidään ennen sidebaaria,

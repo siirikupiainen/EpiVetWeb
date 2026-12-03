@@ -20,6 +20,7 @@ import { renderQuickInfo } from "./components/quickInfo.js";
 import { renderServiceList } from "./components/serviceList.js";
 import { renderStaffCards } from "./components/staffCards.js";
 import { updateOpeningHours } from "./utils/openingHours.js";
+import { renderWeather } from "./weather/weather.js";
 /* ABOUT PAGE COMPONENTS */
 import { renderAboutHero } from "./components/about/aboutHero.js";
 import { renderAboutIntro } from "./components/about/aboutIntro.js";
@@ -69,6 +70,12 @@ const renderHomepage = () => {
     renderHero();
     renderQuickInfoSection();
     renderQuickInfo();
+    /*
+        Open-Meteo API -sääkomponentti.
+        Komponentti hakee Kauklahden nykyisen sään
+        ulkoisesta rajapinnasta.
+    */
+    renderWeather();
     renderAbout();
     renderServicesSection();
     renderServiceList();

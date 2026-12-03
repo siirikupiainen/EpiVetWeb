@@ -1,190 +1,557 @@
-# EpiVetWeb Architecture Plan
+# EpiVetWeb – arkkitehtuurisuunnitelma
 
-Tämä dokumentti määrittelee EpiVetWeb-projektin rakenteen, nimeämiskäytännöt ja koodausperiaatteet.
+Tämä dokumentti määrittelee EpiVetWeb-projektissa käytettävän rakenteen, nimeämiskäytännöt, koodausperiaatteet ja arkkitehtuuriratkaisut.
 
-Tavoitteena on pitää projekti selkeänä, modulaarisena ja helposti ylläpidettävänä myös silloin, kun projekti kasvaa.
+Tavoitteena on pitää projekti selkeänä, modulaarisena, vahvasti tyypitettynä, ylläpidettävänä ja helposti laajennettavana, kun sovellus kehittyy frontend-verkkosivustosta kokonaiseksi eläinlääkäriklinikan järjestelmäksi.
 
 ---
 
 ## 1. Yleiset koodausperiaatteet
 
-- Muuttujat ja funktiot: camelCase
-- Tyypit ja interfacet: PascalCase
-- CSS-luokat: kebab-case
-- Käytetään const- ja let-muuttujia
-- var-muuttujaa ei käytetä
-- Funktiot tehdään ensisijaisesti nuolifunktioina
-- Käytetään named exportteja
-- Vältetään any-tyyppiä
-- Yksi funktio vastaa yhdestä selkeästä tehtävästä
-- Tiedoston nimen tulee kuvata sen vastuuta
-- Suuria monen sadan tai tuhannen rivin tiedostoja vältetään
-- Toistuva toiminnallisuus erotetaan omiin komponentteihin tai moduuleihin
-- Kommentit selittävät miksi jotain tehdään, eivät itsestään selvää koodia
-- Git-commitit pidetään pieninä ja kuvaavina
+- Muuttujat ja funktiot käyttävät `camelCase`-nimeämistä.
+- Tyypit ja interfacet käyttävät `PascalCase`-nimeämistä.
+- CSS-luokat käyttävät `kebab-case`-nimeämistä.
+- Käytä `const` aina, kun arvoa ei tarvitse sijoittaa uudelleen.
+- Käytä `let` vain muuttuville arvoille.
+- Älä käytä `var`-määrittelyä.
+- Suosi nuolifunktioita.
+- Käytä named exporteja.
+- Vältä `any`-tyyppiä ilman perusteltua syytä.
+- Yhdellä funktiolla tulisi olla yksi selkeä vastuu.
+- Tiedostonimen tulee kuvata sen vastuuta.
+- Vältä tarpeettoman suuria tiedostoja.
+- Uudelleenkäytettävä toiminnallisuus erotetaan komponenteiksi tai moduuleiksi.
+- Suosi `textContent`-ominaisuutta `innerHTML`:n sijaan.
+- Kommenttien tulee kuvata vastuuta tai selittää, miksi jokin asia tehdään.
+- Git-commitien tulee olla pieniä ja kuvaavia.
+- Oikeita asiakas- tai potilastietoja ei saa käyttää frontendin testidatana.
 
 ---
 
-## 2. Frontend-rakenne
+## 2. Projektin rakenne
 
-Customer-puoli rakennetaan seuraavasti:
+Projekti on jaettu kolmeen pääosaan:
 
+```text
+EpiVetWeb/
+├── Admin/
+├── backend/
+└── Customer/
+```
+
+### Customer
+
+Asiakkaille tarkoitettu julkinen verkkosivusto.
+
+### Admin
+
+Tuleva klinikan henkilökunnan hallintakäyttöliittymä.
+
+### backend
+
+Tuleva palvelinpuolen sovellus, joka vastaa API:sta, liiketoimintalogiikasta, autentikoinnista, validoinnista ja tietokantayhteyksistä.
+
+Tämänhetkinen toimiva frontend sijaitsee pääosin `Customer`-kansiossa.
+
+---
+
+## 3. Customer-frontendin rakenne
+
+Customer-sovellus on tällä hetkellä järjestetty pääpiirteissään näin:
+
+```text
 Customer/
-│
-├── HTML/
-│   ├── Homepage/
-│   │   └── index.html
-│   ├── Services/
-│   │   └── services.html
-│   ├── Staff/
-│   │   └── staff.html
-│   └── Contact/
-│       └── contact.html
-│
 ├── CSS/
 │   ├── base.css
 │   ├── layout.css
 │   │
 │   ├── components/
-│   │   ├── header.css
-│   │   ├── footer.css
 │   │   ├── button.css
-│   │   ├── card.css
+│   │   ├── footer.css
+│   │   ├── header.css
+│   │   ├── quick-info.css
+│   │   ├── service-list.css
+│   │   ├── staff-cards.css
 │   │   └── weather.css
 │   │
 │   └── pages/
-│       ├── homepage.css
-│       ├── services.css
-│       ├── staff.css
-│       └── contact.css
+│       ├── about/
+│       ├── booking/
+│       ├── contact/
+│       ├── homepage/
+│       ├── instructions/
+│       ├── prescription/
+│       ├── services/
+│       └── staff/
 │
-└── TypeScript/
-    ├── main.ts
-    │
-    ├── components/
-    │   ├── header.ts
-    │   ├── footer.ts
-    │   └── weather/
-    │       ├── weatherApi.ts
-    │       ├── weatherMessages.ts
-    │       ├── weatherTypes.ts
-    │       └── weatherUI.ts
-    │
-    └── utils/
+├── HTML/
+│   ├── About/
+│   │   └── about.html
+│   ├── Booking/
+│   │   └── booking.html
+│   ├── Contact/
+│   │   └── contact.html
+│   ├── Homepage/
+│   │   └── index.html
+│   ├── Instructions/
+│   │   └── instructions.html
+│   ├── Prescription/
+│   │   └── prescription.html
+│   ├── Services/
+│   │   └── services.html
+│   └── Staff/
+│       └── staff.html
+│
+├── JavaScript/
+│
+├── TypeScript/
+│   ├── components/
+│   │   ├── about/
+│   │   ├── booking/
+│   │   ├── contact/
+│   │   ├── homepage/
+│   │   ├── instructions/
+│   │   ├── prescription/
+│   │   ├── services/
+│   │   ├── staff/
+│   │   ├── footer.ts
+│   │   ├── header.ts
+│   │   ├── quickInfo.ts
+│   │   ├── serviceList.ts
+│   │   └── staffCards.ts
+│   │
+│   ├── utils/
+│   │   └── openingHours.ts
+│   │
+│   ├── weather/
+│   │   ├── weather.ts
+│   │   ├── weatherApi.ts
+│   │   ├── weatherMessages.ts
+│   │   └── weatherUI.ts
+│   │
+│   └── main.ts
+│
+├── images/
+├── package.json
+└── tsconfig.json
+```
+
+Käännetty JavaScript seuraa TypeScript-moduulien rakennetta `JavaScript`-kansion sisällä.
 
 ---
 
-## 3. HTML-sivujen vastuu
+## 4. HTML-sivujen vastuu
 
-HTML-tiedostot sisältävät pääasiassa sivukohtaisen rakenteen ja paikat yhteisille komponenteille.
+HTML-tiedostot sisältävät pääasiassa sivun rungon sekä viittaukset tarvittaviin CSS- ja JavaScript-tiedostoihin.
 
-Esimerkiksi:
+Tyypillinen sivu sisältää:
 
+```html
 <div id="siteHeader"></div>
 
-<main>
-    Sivukohtainen sisältö
-</main>
+<main id="pageId"></main>
 
 <div id="siteFooter"></div>
 
-Headeria ja footeria ei kopioida joka HTML-tiedostoon käsin.
+<script
+    type="module"
+    src="../../JavaScript/main.js"
+></script>
+```
+
+Sivun sisältö rakennetaan pääasiassa TypeScript-komponenteilla.
+
+Yhteistä headeria ja footeria ei kopioida käsin jokaiseen HTML-tiedostoon.
 
 ---
 
-## 4. Yhteiset frontend-komponentit
+## 5. Yhteiset frontend-komponentit
 
-TypeScript renderöi toistuvat komponentit DOMiin.
+Uudelleenkäytettävä frontend-toiminnallisuus erotetaan TypeScript-komponenteiksi.
 
-Yhteisiä komponentteja voivat olla esimerkiksi:
+Esimerkkejä:
 
 - Header
-- Navigation
+- Navigaatio
 - Footer
-- Buttons
-- Weather widget
-- Service card
-- Staff card
-- Modal
-- Form field
-- Error message
+- Pikainfokortit
+- Palvelulistat
+- Henkilökuntakortit
+- Sääkomponentti
+- Lomakeosiot
+- Yhteystiedot
+- CTA-osiot
 
-Komponentit sijoitetaan TypeScript/components-kansioon.
+Yhteiset komponentit sijaitsevat:
 
----
+`TypeScript/components/`
 
-## 5. TypeScript-komponenttien vastuut
+Sivukohtaiset komponentit ryhmitellään omiin kansioihinsa.
 
-### header.ts
+Esimerkiksi:
 
-Renderöi sivuston yhteisen headerin ja navigaation.
+`TypeScript/components/booking/`
 
-### footer.ts
+`TypeScript/components/prescription/`
 
-Renderöi yhteisen footerin.
-
-### main.ts
-
-Toimii sivun käynnistyspisteenä.
-
-Main.ts ei sisällä kaikkea sovelluslogiikkaa, vaan käynnistää tarvittavat komponentit ja moduulit.
-
-### weatherApi.ts
-
-Vastaa vain säädatan hakemisesta ulkoisesta APIsta.
-
-### weatherMessages.ts
-
-Sisältää säädatan perusteella muodostettavan viestilogiikan.
-
-Esimerkki:
-
-Hyvä sää:
-"Täydellinen sää viedä koirasi pitkälle kävelylle!"
-
-### weatherTypes.ts
-
-Sisältää sääominaisuuteen liittyvät TypeScript-tyypit ja interfacet.
-
-### weatherUI.ts
-
-Vastaa sää-widgetin DOM-elementeistä ja datan näyttämisestä käyttäjälle.
+`TypeScript/components/services/`
 
 ---
 
-## 6. CSS-rakenne
+## 6. Sivukohtaiset komponentit
+
+Jokainen merkittävä sivu jaetaan pienempiin komponentteihin sen sijaan, että koko sivu rakennettaisiin yhteen suureen tiedostoon.
+
+Esimerkiksi Booking-sivu sisältää:
+
+```text
+booking/
+├── bookingHero.ts
+├── bookingIntro.ts
+├── bookingForm.ts
+└── bookingSidebar.ts
+```
+
+Prescription-sivu sisältää:
+
+```text
+prescription/
+├── prescriptionHero.ts
+├── prescriptionIntro.ts
+├── prescriptionForm.ts
+├── prescriptionSidebar.ts
+└── prescriptionCta.ts
+```
+
+Rakenteen tarkoituksena on pitää tiedostot selkeästi rajattuina ja helpommin ylläpidettävinä.
+
+---
+
+## 7. main.ts
+
+`main.ts` on frontendin pääasiallinen entry point.
+
+Sen vastuu on:
+
+- renderöidä yhteiset komponentit
+- tunnistaa, mikä sivu on avoinna
+- käynnistää kyseisen sivun tarvitsemat komponentit
+
+Sen ei tule sisältää kaikkea sovelluslogiikkaa.
+
+Periaatteellinen rakenne:
+
+```text
+main.ts
+   ↓
+renderHeader()
+   ↓
+renderCurrentPage()
+   ↓
+renderFooter()
+```
+
+Jokainen sivukohtainen renderöintifunktio tarkistaa ensin, löytyykö sivua vastaava elementti DOMista.
+
+Tämän ansiosta samaa käännettyä `main.js`-tiedostoa voidaan käyttää useilla HTML-sivuilla.
+
+---
+
+## 8. DOM-manipulaatio
+
+Frontend käyttää DOM API:a käyttöliittymäelementtien dynaamiseen luomiseen.
+
+Yleisesti käytettyjä metodeja ovat:
+
+- `document.createElement()`
+- `document.getElementById()`
+- `document.querySelector()`
+- `append()`
+- `appendChild()`
+- `textContent`
+- `addEventListener()`
+
+Käyttäjän syöttämä tai API:sta tuleva sisältö lisätään ensisijaisesti `textContent`-ominaisuudella.
+
+`innerHTML`:ää tulee välttää, ellei sen käytölle ole selkeää ja turvallista perustetta.
+
+---
+
+## 9. CSS-rakenne
 
 ### base.css
 
-Sisältää koko Customer-sivuston yhteiset perusasetukset:
+Sisältää globaalit Customer-puolen tyylit, kuten:
 
 - CSS-muuttujat
-- värit
-- fontit
-- body
-- resetit
-- yleiset tekstityylit
+- väripaletin
+- typografian
+- body-tyylit
+- resetoinnit
+- yleiset elementtityylit
 
 ### layout.css
 
-Sisältää koko sivuston yleiset layout-rakenteet.
+Sisältää yhteisiä layout-sääntöjä, kuten:
+
+- containerit
+- sectionit
+- yleiset välit
+- koko sivuston layout-käyttäytymisen
 
 ### CSS/components/
 
-Sisältää yksittäisten uudelleenkäytettävien komponenttien tyylit.
+Sisältää uudelleenkäytettävien komponenttien tyylit.
+
+Esimerkkejä:
+
+- header
+- footer
+- painikkeet
+- pikainfokortit
+- palvelulistat
+- henkilökuntakortit
+- sääkomponentti
 
 ### CSS/pages/
 
-Sisältää vain tietylle sivulle kuuluvat tyylit.
+Sisältää sivukohtaiset tyylit.
+
+Sivun tyylit jaetaan tarvittaessa pienempiin tiedostoihin.
+
+Esimerkki:
+
+```text
+CSS/pages/booking/
+├── booking-hero.css
+├── booking-intro.css
+├── booking-form.css
+└── booking-sidebar.css
+```
 
 ---
 
-## 7. Backend-rakenne
+## 10. TypeScript-käytännöt
 
-Backend rakennetaan modulaarisesti:
+Projektissa käytetään TypeScriptin `strict`-tilaa.
 
+Keskeisiä konfiguraatioperiaatteita:
+
+```text
+target: ES2020
+module: ES2020
+moduleResolution: bundler
+strict: true
+```
+
+Interfaceja ja type-määrittelyjä käytetään silloin, kun datalla on määritelty rakenne.
+
+Esimerkkejä:
+
+- palveludata
+- henkilökuntaprofiilit
+- ajanvarauspyynnöt
+- reseptipyynnöt
+- sää-API:n vastaukset
+
+Frontendissä vältetään `any`-tyyppiä aina kun mahdollista.
+
+---
+
+## 11. Lomakkeet
+
+Booking- ja Prescription-sivuilla on tällä hetkellä frontend-lomakkeet.
+
+Lomakkeissa käytetään semanttisia elementtejä, kuten:
+
+- `form`
+- `fieldset`
+- `legend`
+- `label`
+- `input`
+- `select`
+- `textarea`
+- `button`
+
+Selaimen omaa validointia käytetään soveltuvissa kohdissa muun muassa:
+
+- `required`
+- `type="email"`
+- `type="tel"`
+
+TypeScript tarkistaa lisäksi lomakkeen validiuden ennen käsittelyä.
+
+---
+
+## 12. Ajanvarausdatan kulku
+
+Nykyinen Booking-sivu muodostaa frontendissä rakenteisen ajanvarauspyyntöobjektin.
+
+Tuleva tuotantovirta on suunniteltu näin:
+
+```text
+bookingForm.ts
+      ↓
+POST /api/bookings
+      ↓
+Backend API
+      ↓
+Validointi
+      ↓
+Liiketoimintalogiikka
+      ↓
+Prisma
+      ↓
+PostgreSQL
+      ↓
+EpiVet Admin
+```
+
+Nykyinen frontend-demo ei lähetä oikeita ajanvaraustietoja tuotantotietokantaan.
+
+Ajanvaraustietoja ei tallenneta `localStorageen`.
+
+---
+
+## 13. Reseptipyynnön datavirta
+
+Prescription-sivu noudattaa samaa arkkitehtuuria.
+
+Suunniteltu virta:
+
+```text
+prescriptionForm.ts
+      ↓
+POST /api/prescriptions
+      ↓
+Backend API
+      ↓
+Validointi
+      ↓
+Liiketoimintalogiikka
+      ↓
+Prisma
+      ↓
+PostgreSQL
+      ↓
+EpiVet Admin
+```
+
+Oikeita potilastietoja ei tällä hetkellä lähetetä frontendistä.
+
+---
+
+## 14. Ulkoisten API:en arkkitehtuuri
+
+Ulkoiset API:t erotetaan käyttöliittymälogiikasta aina kun mahdollista.
+
+Nykyinen Open-Meteo-toteutus on jaettu neljään moduuliin:
+
+```text
+weather/
+├── weather.ts
+├── weatherApi.ts
+├── weatherMessages.ts
+└── weatherUI.ts
+```
+
+### weatherApi.ts
+
+Vastaa:
+
+- Open-Meteo-pyynnön muodostamisesta
+- `fetch()`-kutsusta
+- HTTP-vastauksen tarkistamisesta
+- vastauksen muuttamisesta tyypitetyksi dataksi
+- virheen heittämisestä, jos pyyntö epäonnistuu
+
+### weatherMessages.ts
+
+Vastaa:
+
+- Open-Meteon sääkoodien muuttamisesta luettaviksi sääteksteiksi
+- sääsymbolien valinnasta
+- säätilaan perustuvien ulkoiluvinkkien muodostamisesta
+
+### weatherUI.ts
+
+Vastaa:
+
+- sääkomponentin DOM-elementtien luomisesta
+- lämpötilan näyttämisestä
+- sääkuvauksen näyttämisestä
+- tuulen ja tuntuu-kuin-lämpötilan näyttämisestä
+- lataus- ja virhetilojen näyttämisestä
+
+### weather.ts
+
+Koordinoi sääominaisuutta.
+
+Se:
+
+- kutsuu API-moduulia
+- odottaa vastausta `async / await` -rakenteella
+- päivittää käyttöliittymän
+- käsittelee virheet `try / catch` -rakenteella
+
+Yleinen rakenne:
+
+```text
+main.ts
+   ↓
+weather.ts
+   ↓
+weatherApi.ts
+   ↓
+Open-Meteo API
+   ↓
+weatherUI.ts
+```
+
+---
+
+## 15. Virheenkäsittely
+
+Sovelluksen tulee pysyä käyttökelpoisena myös silloin, kun jokin toiminto epäonnistuu.
+
+Nykyisiä esimerkkejä ovat:
+
+- lomakkeiden validointi
+- puuttuvien DOM-elementtien käsittely
+- epäonnistuneet sää-API-pyynnöt
+- virheelliset HTTP-vastaukset
+- puuttuva API-data
+
+API-virheet käsitellään `try / catch` -rakenteella.
+
+Käyttäjälle näytetään ymmärrettävä virheilmoitus sen sijaan, että sovellus kaatuisi.
+
+Odottamattomat tekniset virheet voidaan kehitysvaiheessa kirjata `console.error()`-komennolla.
+
+---
+
+## 16. Aukioloaikojen utility
+
+Aukioloaikojen logiikka sijaitsee erillisessä tiedostossa:
+
+`TypeScript/utils/openingHours.ts`
+
+Utility määrittää nykyisen ISO-viikon ja sen, onko klinikka avoinna parillisen tai parittoman viikon aikataulun perusteella.
+
+Logiikka pidetään erillään etusivun komponentista, koska se on sovelluslogiikkaa eikä visuaalista layoutia.
+
+Pyhäpäiviä ja poikkeusaukioloaikoja ei vielä käsitellä.
+
+---
+
+## 17. Suunniteltu backend-rakenne
+
+Backend ei ole vielä valmis tuotantokomponentti.
+
+Suunniteltu rakenne on modulaarinen:
+
+```text
 backend/
-│
 ├── prisma/
 │   ├── schema.prisma
 │   └── migrations/
@@ -202,6 +569,7 @@ backend/
 │   │   │
 │   │   ├── patient/
 │   │   ├── appointment/
+│   │   ├── prescription/
 │   │   └── visit/
 │   │
 │   ├── middleware/
@@ -209,37 +577,51 @@ backend/
 │   ├── database/
 │   └── utils/
 │
-├── prisma7.config.ts
 ├── package.json
 └── tsconfig.json
+```
+
+Tarkka rakenne voi muuttua backend-kehityksen edetessä.
 
 ---
 
-## 8. Backendin vastuut
+## 18. Suunnitellut backend-vastuut
 
 ### Routes
 
-Määrittelee API-endpointit.
+Määrittävät API-endpointit.
 
-Esimerkiksi:
+Esimerkkejä:
 
+```text
 GET /patients
-
 POST /patients
+POST /bookings
+POST /prescriptions
+```
 
 ### Controller
 
-Ottaa HTTP-pyynnön vastaan ja palauttaa HTTP-vastauksen.
+Vastaanottaa HTTP-pyynnöt ja palauttaa HTTP-vastaukset.
+
+Controllereihin ei tule sijoittaa suuria määriä liiketoimintalogiikkaa.
 
 ### Service
 
 Sisältää sovelluksen varsinaisen liiketoimintalogiikan.
 
+Esimerkkejä:
+
+- ajanvarausten luominen
+- potilaiden luominen
+- reseptipyyntöjen käsittely
+- ajanvarausten päivittäminen
+
 ### Validator
 
-Tarkistaa saapuvan datan ennen käsittelyä.
+Validoi saapuvan datan ennen liiketoimintalogiikkaa.
 
-Myöhemmin validointiin voidaan käyttää Zodia.
+Validointiin voidaan käyttää esimerkiksi Zodia.
 
 ### Types
 
@@ -247,162 +629,251 @@ Sisältää moduuliin liittyvät TypeScript-tyypit.
 
 ### Database
 
-Sisältää tietokantaan ja Prisma Clientiin liittyvän yhteisen logiikan.
+Sisältää yhteisen tietokanta- ja Prisma Client -toiminnallisuuden.
 
 ---
 
-## 9. Prisma-käytännöt
+## 19. Prisma-käytännöt
 
-Prisma käyttää PostgreSQL-tietokantaa.
+Suunniteltu tietokanta käyttää PostgreSQL:ää Prisman kautta.
 
-Prisman model-nimet:
+Prisma-mallien nimet käyttävät `PascalCase`-nimeämistä.
 
-PascalCase
+Esimerkkejä:
 
-Esimerkiksi:
+- `Owner`
+- `Patient`
+- `Appointment`
+- `Visit`
+- `PrescriptionRequest`
 
-Owner
-Patient
-Appointment
-Visit
+Kentät käyttävät `camelCase`-nimeämistä.
 
-Kentät:
+Esimerkkejä:
 
-camelCase
+- `firstName`
+- `lastName`
+- `ownerId`
+- `patientId`
+- `createdAt`
 
-Esimerkiksi:
+Vältä epäselviä lyhenteitä.
 
-firstName
-lastName
-ownerId
-patientId
-createdAt
+Älä käytä:
 
-Lyhenteitä vältetään.
-
-Ei:
-
+```text
 fn
 ln
 patId
 ownr
+```
 
-Vaan:
+Käytä:
 
+```text
 firstName
 lastName
 patientId
 ownerId
+```
 
 ---
 
-## 10. Frontendin ja backendin suhde
+## 20. Frontendin ja backendin suhde
 
-Frontend ei koskaan käytä PostgreSQL-tietokantaa suoraan.
+Frontend ei saa koskaan käyttää PostgreSQL-tietokantaa suoraan.
 
-Rakenne:
+Suunniteltu arkkitehtuuri:
 
-Frontend
-↓
-API
-↓
-Backend
-↓
-Prisma
-↓
-PostgreSQL
+```text
+Customer / Admin
+       ↓
+      API
+       ↓
+    Backend
+       ↓
+     Prisma
+       ↓
+  PostgreSQL
+```
 
-Frontend pyytää tietoa backendin API:lta.
+Frontend pyytää dataa backendin API:lta.
 
-Backend käsittelee pyynnön ja käyttää Prismaa tietokannan kanssa kommunikointiin.
+Backend:
 
----
-
-## 11. Ulkoiset API:t
-
-Ulkoinen API käsitellään erillisen API-moduulin kautta.
-
-Esimerkiksi sääominaisuudessa:
-
-weatherApi.ts
-↓
-Open-Meteo API
-↓
-weatherUI.ts
-
-API-vastauksia käsitellään epäluotettavana ulkoisena datana.
-
-Käyttäjälle tai APIsta saatu sisältö lisätään DOMiin ensisijaisesti textContent-ominaisuudella.
+- validoi pyynnön
+- suorittaa liiketoimintalogiikan
+- kommunikoi tietokannan kanssa
+- palauttaa asianmukaisen vastauksen
 
 ---
 
-## 12. Turvallisuus
+## 21. Tietoturvaperiaatteet
 
-Frontendissä ei säilytetä:
+Frontend-koodiin ei saa tallentaa:
 
 - salasanoja
 - API-salaisuuksia
-- tietokantayhteyden salasanoja
-- oikeaa potilasdataa testitarkoituksessa
+- tietokannan salasanoja
+- autentikointisalaisuuksia
+- oikeita potilastietoja pelkkää testausta varten
 
-.env-tiedosto ei mene GitHubiin.
+Ympäristömuuttujia ei saa commitoida Gitiin.
 
-Kehityksessä käytetään vain keksittyä testidataa.
+`.env`-tiedosto tulee sulkea pois `.gitignore`-tiedostolla.
 
-Oikea potilasdata otetaan käyttöön vasta, kun:
+Kehityksessä käytetään vain kuvitteellista testidataa.
+
+Oikeita asiakas- ja potilastietoja tulee käsitellä vasta, kun tarvittavat tietoturvakontrollit ovat käytössä.
+
+Näihin kuuluvat vähintään:
 
 - autentikointi
-- käyttöoikeudet
-- validointi
-- auditointi
-- varmuuskopiointi
+- käyttöoikeuksien hallinta
+- syötteiden validointi
+- turvallinen salasanojen käsittely
 - HTTPS
-- tuotantoympäristö
-
-ovat kunnossa.
-
----
-
-## 13. Päätössääntö uusille tiedostoille
-
-Kun lisätään uusi ominaisuus, määritellään ensin sen vastuu.
-
-Onko ominaisuus vain yhdelle sivulle?
-
-→ pages
-
-Onko se uudelleenkäytettävä UI-elementti?
-
-→ components
-
-Hakeeko se ulkoista dataa?
-
-→ api / service
-
-Onko kyseessä TypeScript-tyyppi?
-
-→ types
-
-Onko kyseessä yleinen apufunktio?
-
-→ utils
-
-Onko kyseessä tietokannan käsittely?
-
-→ backend / service / database
+- tarvittava audit logging
+- varmuuskopiot
+- turvallinen tietokantakonfiguraatio
+- tuotantoympäristön asianmukainen konfigurointi
 
 ---
 
-## 14. Tavoite
+## 22. Potilas- ja terveystiedot
 
-EpiVetWebin tavoitteena on olla:
+Eläinpotilaiden ja asiakkaiden tietoja tulee käsitellä arkaluonteisena sovellusdatana.
+
+Nykyinen frontend-demo ei tallenna oikeita potilastietoja.
+
+Erityisesti:
+
+- ajanvaraustietoja ei tallenneta frontendin `localStorageen`
+- reseptipyyntöjä ei tallenneta frontendin `localStorageen`
+- oikeita potilastietoja ei saa kovakoodata frontend-tiedostoihin
+- tuotantodata tulee käsitellä backendin kautta
+
+Frontend-koodin tulee sisältää vain käyttöliittymän näyttämiseen tarvittavat tiedot.
+
+---
+
+## 23. Saavutettavuusperiaatteet
+
+Frontendissä tulee noudattaa saavutettavuuden perusperiaatteita.
+
+Näihin kuuluvat:
+
+- semanttinen HTML
+- looginen otsikkohierarkia
+- kuvaavat linkkitekstit
+- lomakkeiden labelit
+- `fieldset` ja `legend` ryhmitellyille lomakekentille
+- merkitykselliset kuvien `alt`-tekstit
+- näppäimistöllä käytettävät interaktiiviset elementit
+- riittävä värikontrasti
+- käyttäjälle näkyvät virheilmoitukset
+
+Saavutettavuus tulee huomioida uusia komponentteja lisättäessä.
+
+---
+
+## 24. Responsiivinen suunnittelu
+
+Customer-käyttöliittymän tulee toimia:
+
+- desktop-näytöillä
+- tabletilla
+- mobiililaitteilla
+
+Layoutissa käytetään CSS Gridiä ja Flexboxia.
+
+Media queryilla säädetään muun muassa:
+
+- sarakkeita
+- välejä
+- typografiaa
+- navigaatiota
+- lomakkeita
+- kortteja
+- säätietoja
+
+Desktop-layoutia ei tule vain pienentää mobiiliin, vaan komponenttien tulee mukautua pienempään näyttöön.
+
+---
+
+## 25. Päätössääntö uusille tiedostoille
+
+Ennen uuden tiedoston lisäämistä määritellään sen vastuu.
+
+### Onko toiminto vain yhdelle sivulle?
+
+Sijoita se kyseisen sivun tai sivukomponentin kansioon.
+
+Esimerkiksi:
+
+`components/booking/`
+
+### Onko kyseessä uudelleenkäytettävä UI-komponentti?
+
+Sijoita se:
+
+`components/`
+
+### Hakeeko se ulkoista dataa?
+
+Käytä erillistä API-moduulia.
+
+Esimerkiksi:
+
+`weatherApi.ts`
+
+### Onko kyseessä yhteinen sovelluslogiikka?
+
+Sijoita se:
+
+`utils/`
+
+### Onko kyseessä backendin liiketoimintalogiikka?
+
+Sijoita se kyseisen backend-moduulin serviceen.
+
+### Kommunikoiko se tietokannan kanssa?
+
+Pidä tietokantayhteydet backendissä.
+
+---
+
+## 26. Kehityssääntö
+
+Uusi toiminnallisuus toteutetaan niin, että yhdellä moduulilla on mahdollisimman selkeä vastuu.
+
+Ennen suuren tiedoston kirjoittamista arvioidaan, tulisiko se jakaa esimerkiksi seuraaviin osiin:
+
+- data
+- API-kommunikaatio
+- liiketoimintalogiikka
+- UI-renderöinti
+- validointi
+- uudelleenkäytettävät utility-funktiot
+
+Tiedostoja ei kuitenkaan pidä jakaa vain tiedostomäärän lisäämiseksi. Jokaisella erillisellä moduulilla tulee olla selkeä vastuu.
+
+---
+
+## 27. Tavoite
+
+EpiVetWebin tulee olla:
 
 - selkeä
 - modulaarinen
-- tyypitetty
-- helposti ylläpidettävä
+- vahvasti tyypitetty
+- ylläpidettävä
+- responsiivinen
+- saavutettava
 - helposti laajennettava
-- turvallisesti rakennettu
-- johdonmukainen sekä frontendissä että backendissä
+- tietoturva huomioiden rakennettu
+- yhtenäinen frontendin ja backendin välillä
 
-Visuaalisesti uuden version tulee säilyttää vanhan EpiVetWeb-version ilme ja värimaailma, mutta tekninen rakenne rakennetaan uudelleen siistimmäksi ja modulaarisemmaksi.
+Nykyinen Customer-frontend säilyttää aiempien EpiVetWeb-versioiden visuaalisen ilmeen ja väripaletin, mutta tekninen rakenne rakennetaan uudelleen selkeämmäksi ja modulaarisemmaksi.
+
+Pitkän aikavälin tavoitteena on yhdistää Customer-verkkosivusto, Admin-käyttöliittymä, backend-API ja PostgreSQL-tietokanta yhdeksi turvalliseksi EpiVet-järjestelmäksi.
