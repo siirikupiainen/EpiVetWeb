@@ -12,6 +12,12 @@ interface AdminUser {
 }
 
 
+interface TopbarAction {
+    id: string;
+    label: string;
+}
+
+
 const currentUser: AdminUser = {
     name: "Erno Miettinen",
     role: "Eläinlääkäri",
@@ -38,14 +44,12 @@ const createUser = (): HTMLDivElement => {
     const user =
         document.createElement("div");
 
-
     user.className =
         "admin-user";
 
 
     const avatar =
         document.createElement("div");
-
 
     avatar.className =
         "admin-user-avatar";
@@ -61,14 +65,12 @@ const createUser = (): HTMLDivElement => {
     const name =
         document.createElement("strong");
 
-
     name.textContent =
         currentUser.name;
 
 
     const role =
         document.createElement("span");
-
 
     role.textContent =
         currentUser.role;
@@ -90,11 +92,34 @@ const createUser = (): HTMLDivElement => {
 };
 
 
+const createActionButton = (
+    action: TopbarAction
+): HTMLButtonElement => {
+    const button =
+        document.createElement("button");
+
+    button.type =
+        "button";
+
+    button.id =
+        action.id;
+
+    button.className =
+        "admin-button admin-button-primary";
+
+    button.textContent =
+        action.label;
+
+
+    return button;
+};
+
+
 export const renderTopbar = (
     title: string,
-    eyebrow = "EpiVet Admin"
+    eyebrow = "EpiVet Admin",
+    action?: TopbarAction
 ): void => {
-
     const target =
         document.getElementById(
             "adminTopbar"
@@ -109,7 +134,6 @@ export const renderTopbar = (
     const header =
         document.createElement("header");
 
-
     header.className =
         "admin-topbar";
 
@@ -121,7 +145,6 @@ export const renderTopbar = (
     const eyebrowElement =
         document.createElement("p");
 
-
     eyebrowElement.className =
         "admin-eyebrow";
 
@@ -132,14 +155,12 @@ export const renderTopbar = (
     const titleElement =
         document.createElement("h1");
 
-
     titleElement.textContent =
         title;
 
 
     const date =
         document.createElement("p");
-
 
     date.className =
         "admin-date";
@@ -155,10 +176,17 @@ export const renderTopbar = (
     );
 
 
-    header.append(
-        heading,
-        createUser()
-    );
+    if (action) {
+        header.append(
+            heading,
+            createActionButton(action)
+        );
+    } else {
+        header.append(
+            heading,
+            createUser()
+        );
+    }
 
 
     target.appendChild(

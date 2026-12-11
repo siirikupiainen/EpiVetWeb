@@ -25,6 +25,11 @@ import {
 } from "./components/dashboard/dashboard.js";
 
 
+import {
+    renderAppointments
+} from "./components/appointments/appointments.js";
+
+
 const renderAdminLayout = (): void => {
     const sidebar =
         document.getElementById(
@@ -57,7 +62,34 @@ const renderDashboardPage = (): void => {
         "Hallintapaneeli"
     );
 
+
     renderDashboard();
+};
+
+
+const renderAppointmentsPage = (): void => {
+    const appointmentsPage =
+        document.getElementById(
+            "appointmentsPage"
+        );
+
+
+    if (!appointmentsPage) {
+        return;
+    }
+
+
+    renderTopbar(
+        "Ajanvaraukset",
+        "Kalenteri",
+        {
+            id: "newAppointmentButton",
+            label: "+ Uusi ajanvaraus"
+        }
+    );
+
+
+    renderAppointments();
 };
 
 
@@ -67,6 +99,8 @@ const initializeAdmin = (): void => {
     renderAdminLayout();
 
     renderDashboardPage();
+
+    renderAppointmentsPage();
 };
 
 

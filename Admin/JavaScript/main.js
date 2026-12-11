@@ -7,6 +7,7 @@ import { renderLogin } from "./components/login/loginForm.js";
 import { renderSidebar } from "./components/sidebar.js";
 import { renderTopbar } from "./components/topbar.js";
 import { renderDashboard } from "./components/dashboard/dashboard.js";
+import { renderAppointments } from "./components/appointments/appointments.js";
 const renderAdminLayout = () => {
     const sidebar = document.getElementById("adminSidebar");
     if (!sidebar) {
@@ -22,9 +23,21 @@ const renderDashboardPage = () => {
     renderTopbar("Hallintapaneeli");
     renderDashboard();
 };
+const renderAppointmentsPage = () => {
+    const appointmentsPage = document.getElementById("appointmentsPage");
+    if (!appointmentsPage) {
+        return;
+    }
+    renderTopbar("Ajanvaraukset", "Kalenteri", {
+        id: "newAppointmentButton",
+        label: "+ Uusi ajanvaraus"
+    });
+    renderAppointments();
+};
 const initializeAdmin = () => {
     renderLogin();
     renderAdminLayout();
     renderDashboardPage();
+    renderAppointmentsPage();
 };
 initializeAdmin();

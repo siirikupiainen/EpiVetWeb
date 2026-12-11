@@ -36,7 +36,19 @@ const createUser = () => {
     user.append(avatar, details);
     return user;
 };
-export const renderTopbar = (title, eyebrow = "EpiVet Admin") => {
+const createActionButton = (action) => {
+    const button = document.createElement("button");
+    button.type =
+        "button";
+    button.id =
+        action.id;
+    button.className =
+        "admin-button admin-button-primary";
+    button.textContent =
+        action.label;
+    return button;
+};
+export const renderTopbar = (title, eyebrow = "EpiVet Admin", action) => {
     const target = document.getElementById("adminTopbar");
     if (!target) {
         return;
@@ -59,6 +71,11 @@ export const renderTopbar = (title, eyebrow = "EpiVet Admin") => {
     date.textContent =
         getCurrentDate();
     heading.append(eyebrowElement, titleElement, date);
-    header.append(heading, createUser());
+    if (action) {
+        header.append(heading, createActionButton(action));
+    }
+    else {
+        header.append(heading, createUser());
+    }
     target.appendChild(header);
 };
