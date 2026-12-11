@@ -1,12 +1,29 @@
-# EpiVetWeb Architecture Plan
+# EpiVetWeb – Architecture Plan
 
 This document defines the structure, naming conventions, coding principles, and architectural decisions used in the EpiVetWeb project.
 
-The goal is to keep the project clear, modular, strongly typed, maintainable, and easy to extend as the application grows from a frontend website into a complete veterinary clinic system.
+EpiVetWeb is being developed for a real veterinary clinic, so the goal is not only to create a functional user interface, but also a long-term, secure, and maintainable system.
+
+The system consists of three main parts:
+
+- Customer website
+- Admin management system
+- backend and database
+
+The goal is to keep the project:
+
+- clear
+- modular
+- strongly typed
+- maintainable
+- easy to test
+- easy to extend
+- secure
+- consistent across the Customer, Admin, and backend parts
 
 ---
 
-## 1. General Coding Principles
+# 1. General Coding Principles
 
 - Variables and functions use `camelCase`.
 - Types and interfaces use `PascalCase`.
@@ -24,40 +41,73 @@ The goal is to keep the project clear, modular, strongly typed, maintainable, an
 - Prefer `textContent` over `innerHTML`.
 - Comments should describe responsibilities or explain why something is done.
 - Git commits should be small and descriptive.
-- Real customer or patient information must not be used as frontend test data.
+- Real customer or patient information must not be used as development test data.
+- Frontend code must not contain production passwords, API secrets, or database credentials.
+- The frontend must never connect directly to the database.
+- Authorization must always be enforced by the backend.
 
 ---
 
-## 2. Project Structure
+# 2. Main Project Architecture
 
-The project is divided into three main areas:
+EpiVetWeb is divided into three main parts:
 
 ```text
 EpiVetWeb/
+├── Customer/
 ├── Admin/
-├── backend/
-└── Customer/
+└── backend/
 ```
 
-### Customer
+## Customer
 
-The public-facing website used by EpiVet customers.
+The public-facing website for customers.
 
-### Admin
+Customer is responsible for:
 
-The future administration interface for clinic staff.
+- presenting the clinic
+- services and pricing
+- staff information
+- customer instructions
+- contact information
+- appointment requests
+- prescription requests
 
-### backend
+## Admin
 
-The future server-side application responsible for the API, business logic, authentication, validation, and database communication.
+The clinic staff interface.
 
-The current working frontend is located mainly inside `Customer`.
+Admin will eventually be responsible for:
+
+- appointment management
+- customer records
+- animal patient records
+- visit records
+- prescription requests
+- medication information
+- supporting clinic staff workflows
+
+## backend
+
+The server-side application.
+
+The backend is responsible for:
+
+- API endpoints
+- authentication
+- authorization
+- validation
+- business logic
+- database communication
+- logging
+- error handling
+- secure data processing
 
 ---
 
-## 3. Customer Frontend Structure
+# 3. Customer Frontend Structure
 
-The Customer application is currently organized approximately as follows:
+The Customer application is organized approximately as follows:
 
 ```text
 Customer/
@@ -131,20 +181,108 @@ Customer/
 │   │
 │   └── main.ts
 │
-├── images/
 ├── package.json
 └── tsconfig.json
 ```
 
-The compiled JavaScript mirrors the TypeScript module structure inside the `JavaScript` directory.
+Compiled JavaScript follows the TypeScript module structure inside the `JavaScript` directory.
 
 ---
 
-## 4. Responsibility of HTML Pages
+# 4. Admin Frontend Structure
 
-HTML files mainly provide the page shell and references to the required CSS and JavaScript files.
+Admin follows the same architectural principles as Customer.
 
-A typical page contains:
+The previous EpiVetWeb Admin version is used as a visual reference, but the technical implementation is being rebuilt with a modular structure.
+
+Current structure:
+
+```text
+Admin/
+├── HTML/
+│   ├── Login/
+│   │   └── login.html
+│   ├── Dashboard/
+│   │   └── dashboard.html
+│   ├── Appointments/
+│   │   └── appointments.html
+│   └── Customers/
+│       └── customers.html
+│
+├── CSS/
+│   ├── base.css
+│   ├── layout.css
+│   │
+│   ├── components/
+│   │   ├── button.css
+│   │   └── form.css
+│   │
+│   └── pages/
+│       ├── login/
+│       │   └── login.css
+│       ├── dashboard/
+│       │   └── dashboard.css
+│       ├── appointments/
+│       │   └── appointments.css
+│       └── customers/
+│           └── customers.css
+│
+├── JavaScript/
+│
+├── TypeScript/
+│   ├── components/
+│   │   ├── login/
+│   │   │   └── loginForm.ts
+│   │   │
+│   │   ├── dashboard/
+│   │   │   └── dashboard.ts
+│   │   │
+│   │   ├── appointments/
+│   │   │   ├── appointments.ts
+│   │   │   ├── appointmentsData.ts
+│   │   │   ├── appointmentsUtils.ts
+│   │   │   ├── appointmentsCalendar.ts
+│   │   │   └── appointmentsModal.ts
+│   │   │
+│   │   ├── customers/
+│   │   │   ├── customers.ts
+│   │   │   ├── customersData.ts
+│   │   │   ├── customersList.ts
+│   │   │   └── customersModal.ts
+│   │   │
+│   │   ├── sidebar.ts
+│   │   └── topbar.ts
+│   │
+│   └── main.ts
+│
+├── package.json
+└── tsconfig.json
+```
+
+This structure will later be extended with modules such as:
+
+```text
+components/
+├── owner/
+├── patient/
+├── visit/
+└── prescriptions/
+```
+
+---
+
+# 5. Responsibility of HTML Pages
+
+HTML files are kept as lightweight as possible.
+
+Their main responsibilities are:
+
+- defining the document structure
+- loading CSS files
+- containing required root elements
+- loading `main.js`
+
+Customer example:
 
 ```html
 <div id="siteHeader"></div>
@@ -159,17 +297,34 @@ A typical page contains:
 ></script>
 ```
 
-Page content is mainly created by TypeScript components.
+Admin example:
 
-The shared header and footer are not manually duplicated in every HTML file.
+```html
+<div id="adminSidebar"></div>
+
+<div class="admin-main">
+
+    <div id="adminTopbar"></div>
+
+    <main id="pageId"></main>
+
+</div>
+
+<script
+    type="module"
+    src="../../JavaScript/main.js"
+></script>
+```
+
+Shared structures are not copied manually into every HTML file.
 
 ---
 
-## 5. Shared Frontend Components
+# 6. Shared Frontend Components
 
-Reusable frontend functionality is separated into TypeScript components.
+Reusable functionality is separated into shared components.
 
-Examples include:
+Customer examples:
 
 - Header
 - Navigation
@@ -177,32 +332,27 @@ Examples include:
 - Quick information cards
 - Service lists
 - Staff cards
-- Weather widget
-- Form sections
-- Contact information
+- Weather component
 - CTA sections
 
-Shared components are stored under:
+Admin examples:
 
-`TypeScript/components/`
+- Sidebar
+- Topbar
+- Buttons
+- Form styles
+- Modal structures
+- Future table and notification components
 
-Page-specific components are grouped into their own folders.
-
-Examples:
-
-`TypeScript/components/booking/`
-
-`TypeScript/components/prescription/`
-
-`TypeScript/components/services/`
+A shared component should be as independent as possible from an individual page.
 
 ---
 
-## 6. Page Components
+# 7. Page-Specific Components
 
-Each major page is divided into smaller components instead of being built in one large file.
+Major pages are divided into smaller modules when they contain multiple responsibilities.
 
-For example, the Booking page contains:
+Customer Booking:
 
 ```text
 booking/
@@ -212,7 +362,7 @@ booking/
 └── bookingSidebar.ts
 ```
 
-The Prescription page contains:
+Customer Prescription:
 
 ```text
 prescription/
@@ -223,43 +373,76 @@ prescription/
 └── prescriptionCta.ts
 ```
 
-The purpose of this structure is to keep files focused and easier to maintain.
+Admin Appointments:
+
+```text
+appointments/
+├── appointments.ts
+├── appointmentsData.ts
+├── appointmentsUtils.ts
+├── appointmentsCalendar.ts
+└── appointmentsModal.ts
+```
+
+Admin Customers:
+
+```text
+customers/
+├── customers.ts
+├── customersData.ts
+├── customersList.ts
+└── customersModal.ts
+```
+
+Files should not be split only to increase the number of files.
+
+Every module should have a clear responsibility.
 
 ---
 
-## 7. main.ts
+# 8. main.ts
 
-`main.ts` is the main frontend entry point.
+Customer and Admin have separate `main.ts` files.
 
-Its responsibility is to:
+`main.ts` acts as the application entry point.
 
-- render shared components
-- detect which page is currently open
-- initialize the components required by that page
+Its responsibilities are:
 
-It should not contain all application logic.
+- detecting the current page
+- initializing the required components
+- initializing shared layout components
 
-Example concept:
+It should not contain application business logic.
+
+General principle:
 
 ```text
 main.ts
    ↓
-renderHeader()
+detect page
    ↓
-renderCurrentPage()
+render shared layout
    ↓
-renderFooter()
+render page-specific component
 ```
 
-Each page renderer first checks whether the corresponding page element exists.
+For example, in Admin:
 
-This allows the same compiled `main.js` file to be used on multiple HTML pages.
+```text
+main.ts
+   ↓
+renderSidebar()
+   ↓
+renderTopbar()
+   ↓
+renderAppointments()
+```
 
 ---
 
-## 8. DOM Manipulation
+# 9. DOM Manipulation
 
-The frontend uses the DOM API to construct interface elements dynamically.
+The frontend uses the DOM API to build interface elements dynamically.
 
 Common methods include:
 
@@ -268,74 +451,63 @@ Common methods include:
 - `document.querySelector()`
 - `append()`
 - `appendChild()`
+- `replaceChildren()`
 - `textContent`
 - `addEventListener()`
 
-User-provided or API-provided content should primarily be inserted using `textContent`.
+User-provided or API-provided content is primarily inserted using `textContent`.
 
-`innerHTML` should be avoided unless there is a clear and safe reason to use it.
+`innerHTML` is avoided especially when content may contain external or user-provided data.
 
 ---
 
-## 9. CSS Structure
+# 10. CSS Structure
 
-### base.css
+Customer and Admin follow the same principle:
 
-Contains global Customer-side styles such as:
+```text
+CSS/
+├── base.css
+├── layout.css
+├── components/
+└── pages/
+```
+
+## base.css
+
+Contains:
 
 - CSS variables
 - color palette
 - typography
-- body styles
 - resets
-- general element styles
+- global styles
 
-### layout.css
+## layout.css
 
-Contains shared layout rules such as:
+Contains:
 
+- shared page structure
 - containers
-- sections
-- general spacing
-- site-wide layout behavior
+- sidebar
+- top bar
+- shared layout rules
 
-### CSS/components/
+## components/
 
-Contains styles for reusable components.
+Contains reusable UI styles.
 
-Examples:
+## pages/
 
-- header
-- footer
-- buttons
-- quick information cards
-- service lists
-- staff cards
-- weather widget
-
-### CSS/pages/
-
-Contains page-specific styles.
-
-Page styles are divided into smaller files where appropriate.
-
-Example:
-
-```text
-CSS/pages/booking/
-├── booking-hero.css
-├── booking-intro.css
-├── booking-form.css
-└── booking-sidebar.css
-```
+Contains styles specific to an individual page.
 
 ---
 
-## 10. TypeScript Conventions
+# 11. TypeScript Conventions
 
-The project uses TypeScript with `strict` mode enabled.
+Customer and Admin use TypeScript `strict` mode.
 
-Important configuration principles include:
+Important settings:
 
 ```text
 target: ES2020
@@ -344,108 +516,315 @@ moduleResolution: bundler
 strict: true
 ```
 
-Interfaces and type definitions are used when data has a defined structure.
+Interfaces and type definitions are used whenever data has a clear structure.
 
-Examples include:
+Examples:
 
-- service data
-- staff profiles
-- booking requests
-- prescription requests
-- weather API responses
+- `Appointment`
+- `AppointmentService`
+- `AppointmentStatus`
+- `Customer`
+- `PetSummary`
+- `BookingRequest`
+- `PrescriptionRequest`
+- `CurrentWeather`
 
-The frontend avoids `any` whenever possible.
-
----
-
-## 11. Forms
-
-The Booking and Prescription pages currently contain frontend forms.
-
-Forms use semantic elements such as:
-
-- `form`
-- `fieldset`
-- `legend`
-- `label`
-- `input`
-- `select`
-- `textarea`
-- `button`
-
-Browser validation is used where appropriate through attributes such as:
-
-- `required`
-- `type="email"`
-- `type="tel"`
-
-TypeScript also checks form validity before processing.
+The `any` type is avoided.
 
 ---
 
-## 12. Booking Data Flow
+# 12. Temporary Frontend Test Data
 
-The current Booking page creates a structured booking request object in the frontend.
+Admin currently uses fictional TypeScript test data during development.
 
-The future production flow is planned as:
+Examples:
 
 ```text
-bookingForm.ts
-      ↓
-POST /api/bookings
-      ↓
-Backend API
-      ↓
-Validation
-      ↓
-Business logic
-      ↓
-Prisma
-      ↓
-PostgreSQL
-      ↓
-EpiVet Admin
+appointmentsData.ts
+customersData.ts
 ```
 
-The current frontend demo does not send real booking information to a production database.
+The purpose of this data is to:
 
-Booking data is not stored in `localStorage`.
+- enable UI development before the backend is ready
+- test views and application logic
+- help define the data structures required by the future API
+
+Test data is not persistent.
+
+Reloading the page restores the original data.
+
+Test data will not be used in production.
 
 ---
 
-## 13. Prescription Request Data Flow
+# 13. Customer Appointment Data Flow
 
-The Prescription page follows the same architecture.
+The current Customer Booking page creates a booking request object in the frontend.
 
-Planned flow:
+Future production flow:
+
+```text
+Customer bookingForm.ts
+        ↓
+POST /api/bookings
+        ↓
+Backend API
+        ↓
+Validation
+        ↓
+Business logic
+        ↓
+Prisma
+        ↓
+PostgreSQL
+        ↓
+Admin appointment calendar
+```
+
+Customer never communicates directly with the database.
+
+---
+
+# 14. Admin Appointment Architecture
+
+The Admin appointment feature is divided into five modules.
+
+## appointmentsData.ts
+
+Currently contains:
+
+- `Appointment` interface
+- service types
+- status types
+- test data
+
+Later, the data will come from the backend.
+
+## appointmentsUtils.ts
+
+Contains:
+
+- date handling
+- ISO week number calculation
+- opening hours logic
+- calendar slot generation
+- service and status labels
+
+## appointmentsCalendar.ts
+
+Responsible for:
+
+- day view
+- week view
+- month view
+- placing appointments into the calendar
+
+Visible calendar rows use 30-minute intervals.
+
+Actual appointment times may still be:
+
+- 09:15
+- 09:45
+- 10:15
+
+Multiple appointments may be displayed within the same time slot.
+
+## appointmentsModal.ts
+
+Responsible for:
+
+- displaying appointment details
+- creating a new appointment
+- warning about appointments outside normal opening hours
+
+## appointments.ts
+
+Coordinates the entire appointment page.
+
+---
+
+# 15. Opening Hours Handling
+
+Customer opening hours logic is located in:
+
+```text
+Customer/TypeScript/utils/openingHours.ts
+```
+
+The corresponding Admin calendar logic is located in:
+
+```text
+Admin/TypeScript/components/appointments/appointmentsUtils.ts
+```
+
+Current schedule:
+
+Odd-numbered weeks:
+
+- Monday
+- Wednesday
+- Friday
+
+Even-numbered weeks:
+
+- Monday
+- Tuesday
+- Wednesday
+- Thursday
+
+Normal opening hours:
+
+```text
+09:15–14:00
+```
+
+Public holidays and exceptional opening hours are not yet handled.
+
+In the future, opening hours should be managed through backend or database data instead of being hard-coded in frontend logic.
+
+---
+
+# 16. Patient Record Frontend Architecture
+
+The patient record system separates the customer/owner from the animal patient.
+
+Current relationship:
+
+```text
+Customer / Owner
+        ↓
+Pet / Patient
+```
+
+Current frontend models:
+
+```text
+Customer
+├── id
+├── name
+├── phone
+├── email
+├── address
+└── pets[]
+```
+
+```text
+PetSummary
+├── id
+├── name
+└── species
+```
+
+The current structure is intended for frontend development.
+
+The final database model will contain more detailed information.
+
+Patient record modules:
+
+## customersData.ts
+
+Contains test customers and pets.
+
+## customersList.ts
+
+Responsible for:
+
+- rendering the customer list
+- search functionality
+- customer selection
+
+## customersModal.ts
+
+Currently responsible for:
+
+- adding a new customer
+- adding the first pet
+
+## customers.ts
+
+Coordinates the entire patient record page.
+
+---
+
+# 17. Future Owner and Patient Record Structure
+
+The next development stage separates the owner and animal patient into their own views.
+
+Planned navigation:
+
+```text
+Patient Records
+      ↓
+Owner
+      ↓
+Animal Patient
+      ↓
+Patient Record
+```
+
+The owner profile may contain:
+
+- name
+- address
+- phone number
+- email
+- animals owned
+- appointments
+
+The animal patient record may contain:
+
+- name
+- species
+- breed
+- sex
+- date of birth
+- identification / microchip
+- weight
+- owner
+- visit history
+- diagnoses
+- examinations
+- medications
+- prescriptions
+- attachments
+- diagnostic imaging
+
+Final fields will be defined before the database model is finalized.
+
+---
+
+# 18. Prescription Request Data Flow
+
+The Customer Prescription page follows a similar architecture.
 
 ```text
 prescriptionForm.ts
-      ↓
+        ↓
 POST /api/prescriptions
-      ↓
+        ↓
 Backend API
-      ↓
+        ↓
 Validation
-      ↓
+        ↓
 Business logic
-      ↓
+        ↓
 Prisma
-      ↓
+        ↓
 PostgreSQL
-      ↓
-EpiVet Admin
+        ↓
+Admin prescription requests
 ```
 
-Real patient information is not currently sent from the frontend.
+The frontend does not store prescription requests in `localStorage`.
 
 ---
 
-## 14. External API Architecture
+# 19. External API Architecture
 
-External APIs should be isolated from UI logic where possible.
+External APIs are separated from UI logic.
 
-The current Open-Meteo implementation is divided into four modules:
+Current Open-Meteo implementation:
 
 ```text
 weather/
@@ -455,100 +834,101 @@ weather/
 └── weatherUI.ts
 ```
 
-### weatherApi.ts
+## weatherApi.ts
 
 Responsible for:
 
-- creating the Open-Meteo request
+- creating the API request
 - calling `fetch()`
 - checking the HTTP response
-- converting the response to typed data
-- throwing errors when the request fails
+- typing the returned data
+- throwing errors
 
-### weatherMessages.ts
-
-Responsible for:
-
-- converting Open-Meteo weather codes into readable descriptions
-- selecting weather symbols
-- creating weather-related outdoor activity messages
-
-### weatherUI.ts
+## weatherMessages.ts
 
 Responsible for:
 
-- creating weather DOM elements
-- displaying temperature
-- displaying weather descriptions
-- displaying wind and apparent temperature
-- showing loading and error states
+- interpreting weather codes
+- weather descriptions
+- symbols
+- outdoor activity tips
 
-### weather.ts
+## weatherUI.ts
 
-Coordinates the weather feature.
+Responsible for the user interface.
 
-It:
+## weather.ts
 
-- calls the API module
-- waits for the response using `async / await`
-- updates the UI
-- handles errors with `try / catch`
-
-The general structure is:
-
-```text
-main.ts
-   ↓
-weather.ts
-   ↓
-weatherApi.ts
-   ↓
-Open-Meteo API
-   ↓
-weatherUI.ts
-```
+Coordinates the API and UI.
 
 ---
 
-## 15. Error Handling
+# 20. Error Handling
 
-The application should remain usable when something fails.
+The application should remain usable when errors occur.
 
-Examples currently include:
+Frontend error handling includes:
 
-- form validation
+- invalid user input
 - missing DOM elements
-- failed weather API requests
+- failed API requests
 - invalid HTTP responses
 - missing API data
+- invalid login credentials in the development version
 
-API errors are caught using `try / catch`.
+Users should receive understandable error messages.
 
-The user receives a readable error message instead of the application crashing.
+Technical errors can be logged during development using:
 
-Unexpected technical details can be logged using `console.error()` during development.
+```ts
+console.error()
+```
 
----
-
-## 16. Opening Hours Utility
-
-Opening-hours logic is separated into:
-
-`TypeScript/utils/openingHours.ts`
-
-The utility determines the current ISO week and whether the clinic is open according to the even/odd week schedule.
-
-This logic is kept outside the homepage component because it represents reusable application logic rather than visual layout.
-
-Holiday and exceptional opening hours are not yet handled.
+Backend error handling will later be centralized in middleware.
 
 ---
 
-## 17. Planned Backend Structure
+# 21. Authentication
 
-The backend is not yet a completed production component.
+The current Admin login is only a frontend development version.
 
-The planned structure is modular:
+It is not considered production-ready authentication.
+
+Production flow:
+
+```text
+Admin Login
+    ↓
+POST /api/auth/login
+    ↓
+Backend
+    ↓
+Credential validation
+    ↓
+Session / token
+    ↓
+Admin
+```
+
+Passwords must not be stored in frontend code.
+
+Passwords will only be stored securely hashed in the backend.
+
+Possible future user roles may include:
+
+- veterinarian
+- veterinary nurse / other staff
+- administrator
+
+The final role structure will be decided based on the client's requirements.
+
+---
+
+# 22. Planned Backend Structure
+
+The backend is not yet production-ready.
+
+Planned structure:
 
 ```text
 backend/
@@ -560,13 +940,8 @@ backend/
 │   ├── server.ts
 │   │
 │   ├── modules/
+│   │   ├── auth/
 │   │   ├── owner/
-│   │   │   ├── ownerRoutes.ts
-│   │   │   ├── ownerController.ts
-│   │   │   ├── ownerService.ts
-│   │   │   ├── ownerValidator.ts
-│   │   │   └── ownerTypes.ts
-│   │   │
 │   │   ├── patient/
 │   │   ├── appointment/
 │   │   ├── prescription/
@@ -581,83 +956,140 @@ backend/
 └── tsconfig.json
 ```
 
-The exact structure may change as backend development progresses.
+The exact structure may change during development.
 
 ---
 
-## 18. Planned Backend Responsibilities
+# 23. Backend Module Structure
 
-### Routes
+A backend module may contain:
 
-Define API endpoints.
+```text
+patient/
+├── patientRoutes.ts
+├── patientController.ts
+├── patientService.ts
+├── patientValidator.ts
+└── patientTypes.ts
+```
+
+## Routes
+
+Defines endpoints.
+
+## Controller
+
+Receives the HTTP request and returns the HTTP response.
+
+## Service
+
+Contains business logic.
+
+## Validator
+
+Validates incoming data.
+
+## Types
+
+Contains TypeScript types related to the module.
+
+---
+
+# 24. API Principles
+
+The frontend communicates with the backend through an HTTP API.
 
 Examples:
 
 ```text
-GET /patients
-POST /patients
-POST /bookings
-POST /prescriptions
+GET /api/patients
+GET /api/patients/:id
+
+POST /api/patients
+PATCH /api/patients/:id
+
+GET /api/appointments
+POST /api/bookings
+
+GET /api/prescriptions
+POST /api/prescriptions
 ```
 
-### Controller
+Final endpoints will be defined during backend development.
 
-Receives HTTP requests and returns HTTP responses.
+The API should use:
 
-Controllers should not contain large amounts of business logic.
-
-### Service
-
-Contains the main business logic.
-
-Examples:
-
-- creating bookings
-- creating patients
-- processing prescription requests
-- updating appointments
-
-### Validator
-
-Validates incoming data before it reaches business logic.
-
-A schema validation library such as Zod may be used.
-
-### Types
-
-Contains TypeScript types related to the module.
-
-### Database
-
-Contains shared database and Prisma Client functionality.
+- appropriate HTTP methods
+- appropriate status codes
+- a consistent error response structure
+- server-side validation
 
 ---
 
-## 19. Prisma Conventions
+# 25. Planned Data Model
 
-The planned database uses PostgreSQL through Prisma.
+Initial main relationship:
 
-Prisma model names use `PascalCase`.
+```text
+Owner
+ └── Patient
+      ├── Appointment
+      ├── Visit
+      └── PrescriptionRequest
+```
+
+Possible additional models:
+
+```text
+User
+Employee
+Service
+Medication
+AuditLog
+Attachment
+```
+
+The data model will not be finalized until EpiVet's real workflows have been reviewed.
+
+---
+
+# 26. Prisma Conventions
+
+The database is planned to use PostgreSQL through Prisma.
+
+Prisma model names use:
+
+```text
+PascalCase
+```
 
 Examples:
 
-- `Owner`
-- `Patient`
-- `Appointment`
-- `Visit`
-- `PrescriptionRequest`
+```text
+Owner
+Patient
+Appointment
+Visit
+PrescriptionRequest
+```
 
-Fields use `camelCase`.
+Fields use:
+
+```text
+camelCase
+```
 
 Examples:
 
-- `firstName`
-- `lastName`
-- `ownerId`
-- `patientId`
-- `createdAt`
+```text
+firstName
+lastName
+ownerId
+patientId
+createdAt
+```
 
-Avoid unclear abbreviations.
+Unclear abbreviations should be avoided.
 
 Do not use:
 
@@ -679,11 +1111,11 @@ ownerId
 
 ---
 
-## 20. Relationship Between Frontend and Backend
+# 27. Relationship Between Frontend and Backend
 
 The frontend must never access PostgreSQL directly.
 
-The intended architecture is:
+Architecture:
 
 ```text
 Customer / Admin
@@ -697,170 +1129,405 @@ Customer / Admin
   PostgreSQL
 ```
 
-The frontend requests data from the backend API.
-
 The backend:
 
-- validates the request
+- authenticates the user when required
+- checks authorization
+- validates input
 - applies business logic
 - communicates with the database
-- returns an appropriate response
+- returns a response
 
 ---
 
-## 21. Security Principles
+# 28. Security Principles
 
-Do not store the following in frontend code:
+Frontend code must not contain:
 
-- passwords
+- production passwords
 - API secrets
 - database passwords
 - authentication secrets
-- real patient information used only for testing
+- real patient data used only for testing
 
-Environment variables must not be committed to Git.
+`.env` files must not be committed to Git.
 
-The `.env` file must be excluded through `.gitignore`.
-
-Only fictional test data should be used during development.
-
-Real customer and patient information should only be handled after the required security controls are implemented.
-
-These include at minimum:
+The production version should include at least:
 
 - authentication
 - authorization
-- input validation
+- server-side validation
 - secure password handling
 - HTTPS
-- audit logging where required
+- secure session/token management
+- restricted database permissions
+- auditing where required
 - backups
-- secure database configuration
-- production environment configuration
+- recovery procedures
+- secure production environment configuration
+
+Hiding something in the frontend is not authorization.
+
+All authorization must be enforced by the backend.
 
 ---
 
-## 22. Patient and Health Data
+# 29. Customer, Owner, and Patient Data
 
-Veterinary patient and customer information must be treated as sensitive application data.
+Animal patient information and owner personal information must be separated in the data model.
 
-The current frontend demo does not store real patient information.
+For example:
 
-In particular:
+```text
+Owner
+├── personal information
+└── patients[]
+```
 
-- booking data is not stored in frontend `localStorage`
-- prescription request data is not stored in frontend `localStorage`
-- real patient data must not be hard-coded into frontend files
-- production data must be processed through the backend
+```text
+Patient
+├── animal information
+├── ownerId
+└── medical history
+```
 
-Frontend code should contain only the information required to display the user interface.
+During development:
+
+- real owner information is not used
+- real patient information is not used
+- information is not stored in `localStorage`
+- fictional test data is used
+
+Production data will be processed through the backend.
 
 ---
 
-## 23. Accessibility Principles
+# 30. Patient Record Architecture Principle
 
-The frontend should follow basic accessibility practices.
+In production, data belonging to the patient register must be stored in a structured and traceable manner.
 
-These include:
+Patient record information must be connectable at minimum to:
+
+- the correct animal patient
+- the correct owner
+- the date of the procedure
+- the user who performed the procedure
+
+Changes to patient information must be controlled.
+
+The system should later support appropriate logging of:
+
+- who handled the data
+- what data was handled
+- when the action occurred
+
+The exact level of auditing will be defined before production use.
+
+---
+
+# 31. Data Retention
+
+Retention rules will be defined for different types of stored information.
+
+Patient records must not be permanently deleted through an ordinary frontend delete button without a separately defined rule.
+
+The backend is responsible for retention and deletion logic.
+
+The frontend does not make final decisions about permanent data deletion.
+
+---
+
+# 32. Backups
+
+The production database must have regular backups.
+
+The backup solution should define:
+
+- backup frequency
+- retention period
+- backup protection
+- restore testing
+- recovery process
+
+Having a backup is not sufficient by itself. Restoration must also be possible and tested.
+
+---
+
+# 33. Logging
+
+The backend should include technical logging.
+
+Logs should not contain unnecessary sensitive information.
+
+Possible log entries include:
+
+- errors
+- authentication attempts
+- server events
+- API errors
+
+Patient data audit logs may be separated from normal technical logs where appropriate.
+
+---
+
+# 34. Accessibility Principles
+
+Customer and Admin interfaces should consider:
 
 - semantic HTML
 - logical heading hierarchy
 - descriptive link text
 - form labels
-- `fieldset` and `legend` for grouped form controls
-- meaningful image `alt` text
-- keyboard-accessible interactive elements
+- `fieldset` and `legend`
+- image `alt` text
+- keyboard accessibility
+- visible focus states
 - sufficient color contrast
-- user-visible error messages
+- user-facing error messages
 
-Accessibility should be considered when new components are added.
+Dynamic modals should use appropriate attributes such as:
+
+```text
+role="dialog"
+aria-modal="true"
+aria-labelledby
+```
 
 ---
 
-## 24. Responsive Design
+# 35. Responsive Design
 
-The Customer interface should remain usable on:
+Both Customer and Admin should work on:
 
 - desktop screens
 - tablets
 - mobile devices
 
-CSS Grid and Flexbox are used for layouts.
+Layouts use:
 
-Media queries are used to adjust:
+- CSS Grid
+- Flexbox
+- media queries
 
-- columns
-- spacing
-- typography
-- navigation
-- forms
-- cards
-- weather information
+Desktop layouts should not simply be scaled down for mobile.
 
-Desktop layouts should not simply be scaled down for mobile. Components should adapt to smaller screens.
+Components should adapt to smaller spaces.
+
+Large Admin views, such as the appointment calendar, may use controlled horizontal scrolling when necessary.
 
 ---
 
-## 25. Decision Rule for New Files
+# 36. Decision Rule for New Files
 
-Before adding a new file, define its responsibility.
+Before creating a new file, define its responsibility.
 
-### Is it specific to one page?
+## Page-specific UI?
 
-Place it under the relevant page or page component folder.
+Place it inside the relevant page component folder.
 
-Example:
+```text
+components/appointments/
+```
 
-`components/booking/`
+## Reusable UI?
 
-### Is it a reusable UI component?
+Place it in shared components.
 
-Place it under:
+```text
+components/
+```
 
-`components/`
+## External data retrieval?
 
-### Does it retrieve external data?
+Use a dedicated API/service module.
 
-Use a dedicated API module.
+## Shared frontend logic?
 
-Example:
+Use:
 
-`weatherApi.ts`
+```text
+utils/
+```
 
-### Does it represent shared application logic?
+## Backend business logic?
 
-Place it under:
+Place it in the module's service.
 
-`utils/`
+## Database operation?
 
-### Is it backend business logic?
-
-Place it inside the relevant backend service module.
-
-### Does it communicate with the database?
-
-Keep the database interaction in the backend.
+Keep it in the backend.
 
 ---
 
-## 26. Development Rule
+# 37. Development Rule
 
-New functionality should be implemented with the smallest reasonable responsibility per module.
+When implementing a new feature, first identify its responsibilities.
 
-Before writing a large file, consider whether it should be separated into:
+Where appropriate, divide the feature into:
 
 - data
+- types
+- UI
 - API communication
-- business logic
-- UI rendering
 - validation
-- reusable utilities
+- business logic
+- utility functions
 
-However, files should not be split only for the sake of creating more files. A separate module should have a clear responsibility.
+The appointment feature already follows this principle:
+
+```text
+appointmentsData.ts
+appointmentsUtils.ts
+appointmentsCalendar.ts
+appointmentsModal.ts
+appointments.ts
+```
+
+The goal is not to maximize the number of files, but to keep responsibilities understandable.
 
 ---
 
-## 27. Goal
+# 38. Testing Principles
+
+As the project grows, automated testing will be added especially to backend business logic.
+
+Areas to be tested include:
+
+- validation
+- authentication
+- authorization
+- appointment logic
+- patient data handling
+- prescription requests
+- database operations
+
+Frontend testing should at minimum cover:
+
+- forms
+- navigation
+- error states
+- responsive behavior
+- important user flows
+
+---
+
+# 39. Development and Production Environments
+
+Development and production environments must remain separate.
+
+Development environment:
+
+- fictional test data
+- local frontend
+- local backend/database later
+- no real customer information
+
+Production environment:
+
+- HTTPS
+- production database
+- authentication
+- authorization
+- backups
+- logging
+- environment variables
+- secure server configuration
+
+---
+
+# 40. Git Principles
+
+The repository must not contain:
+
+- `.env`
+- passwords
+- database credentials
+- API secrets
+- real customer data
+- real patient data
+- `node_modules`
+
+The version control policy for generated JavaScript files will be decided based on the final build and deployment solution.
+
+Commit messages should describe the change.
+
+Examples:
+
+```text
+Add Admin appointment calendar
+Add customer search
+Refactor appointment calendar modules
+Fix Admin login validation
+```
+
+---
+
+# 41. Documentation
+
+The project maintains at least:
+
+```text
+README.md
+README_EN.md
+ARCHITECTURE-FI.md
+ARCHITECTURE.md
+```
+
+README describes:
+
+- what the project does
+- current development status
+- running instructions
+- technologies
+- important production considerations
+
+ARCHITECTURE describes:
+
+- technical structure
+- responsibilities
+- naming conventions
+- data flows
+- security principles
+- planned backend structure
+
+Documentation should be updated whenever the project structure changes.
+
+---
+
+# 42. Long-Term Target Architecture
+
+Final EpiVetWeb target structure:
+
+```text
+Customer
+   │
+   │
+   ▼
+Backend API ◄──────── Admin
+   │
+   │
+   ▼
+Prisma
+   │
+   │
+   ▼
+PostgreSQL
+```
+
+Customer and Admin do not exchange data directly.
+
+Both use the backend API.
+
+The backend acts as the centralized:
+
+- security layer
+- validation layer
+- business logic layer
+- database layer
+
+---
+
+# 43. Goal
 
 EpiVetWeb should be:
 
@@ -870,10 +1537,15 @@ EpiVetWeb should be:
 - maintainable
 - responsive
 - accessible
+- secure
+- testable
+- documented
 - easy to extend
-- secure by design
-- consistent across frontend and backend
+- suitable for production use
+- consistent across Customer, Admin, and backend
 
-The current Customer frontend preserves the visual identity and color palette of the earlier EpiVetWeb versions while rebuilding the technical structure in a cleaner and more modular way.
+The Customer frontend preserves the EpiVet visual identity.
 
-The long-term goal is to connect the Customer website, Admin interface, backend API, and PostgreSQL database into one secure EpiVet system.
+Admin is being rebuilt using the previous EpiVetWeb Admin version as a visual reference, but with a new modular technical architecture.
+
+The long-term goal is to combine the Customer website, Admin management system, backend API, and PostgreSQL database into one secure and practical EpiVet system.

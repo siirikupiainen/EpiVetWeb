@@ -1,18 +1,56 @@
 # EpiVetWeb
 
-EpiVetWeb on Eläinlääkäriasema EpiVetin verkkosivu- ja ajanvarausjärjestelmäprojekti.
+EpiVetWeb on Eläinlääkäriasema EpiVetille kehitettävä verkkosivu-, ajanvaraus- ja klinikan hallintajärjestelmä.
 
-Projektin tavoitteena on rakentaa EpiVetille yhtenäinen verkkopalvelu, jossa asiakas voi tutustua klinikan palveluihin, henkilökuntaan ja ohjeisiin sekä lähettää ajanvaraus- ja reseptipyyntöjä.
+Projektin tavoitteena on rakentaa yksi yhtenäinen järjestelmä, jossa:
 
-Projektia kehitetään myöhemmin myös varsinaiseksi järjestelmäksi, jossa asiakaspuoli, hallintapaneeli ja backend käyttävät yhteistä tietokantaa.
+- asiakas voi tutustua klinikan palveluihin ja henkilökuntaan
+- asiakas voi lähettää ajanvaraus- ja reseptipyyntöjä
+- klinikan henkilökunta voi hallita ajanvarauksia
+- henkilökunta voi käyttää asiakas- ja potilaskortistoa
+- käyntikertomukset ja potilastiedot voidaan myöhemmin tallentaa keskitetysti
+- Customer- ja Admin-käyttöliittymät käyttävät samaa backend-API:a ja tietokantaa
 
-Tämänhetkinen `Customer`-versio toimii samalla Introduction to Web Development -kurssin lopputyönä.
+Projektin Customer-frontendin ensimmäinen toimiva versio toteutettiin Introduction to Web Development -kurssin lopputyön yhteydessä. Kurssiosuus on valmis, mutta EpiVetWebin kehitys jatkuu tuotantokäyttöön tähtäävänä projektina.
 
 ---
 
-## Nykyiset ominaisuudet
+# Projektin kokonaisuus
 
-Asiakassivustolla on tällä hetkellä seuraavat sivut:
+EpiVetWeb muodostuu kolmesta pääosasta:
+
+```text
+EpiVetWeb/
+├── Customer/
+├── Admin/
+└── backend/
+```
+
+## Customer
+
+Asiakkaille tarkoitettu julkinen verkkosivusto.
+
+## Admin
+
+EpiVetin henkilökunnan käyttöön tarkoitettu hallintajärjestelmä.
+
+## backend
+
+Tuleva palvelinpuolen sovellus, joka yhdistää Customer- ja Admin-käyttöliittymät tietokantaan ja vastaa muun muassa:
+
+- autentikoinnista
+- käyttöoikeuksista
+- API-endpointeista
+- validoinnista
+- liiketoimintalogiikasta
+- tietokantayhteyksistä
+- lokituksesta
+
+---
+
+# Customer – nykyiset ominaisuudet
+
+Asiakassivustolla ovat tällä hetkellä:
 
 - Etusivu
 - Meistä
@@ -38,11 +76,95 @@ Sivustolla on lisäksi:
 - käyttäjälle näytettävät virhe- ja tilaviestit
 - Open-Meteo-säärajapinta
 
+Customer-frontend on toimiva, mutta visuaalista viimeistelyä tehdään vielä myöhemmässä vaiheessa.
+
 ---
 
-## Ulkoinen API
+# Admin – nykyinen kehitystilanne
 
-Etusivulla käytetään Open-Meteo Forecast API:a.
+Admin-puoli rakennetaan uudelleen vanhan EpiVetWeb Admin -version visuaalisen ilmeen pohjalta.
+
+Vanhaa versiota käytetään käyttöliittymän referenssinä, mutta tekninen toteutus tehdään uudella modulaarisella TypeScript-rakenteella samalla periaatteella kuin Customer-puoli.
+
+Tällä hetkellä toteutettuna ovat:
+
+## Kirjautuminen
+
+- EpiVet Admin -kirjautumisnäkymä
+- käyttäjätunnus- ja salasanakentät
+- virheviesti väärille tunnuksille
+- väliaikainen frontend-demo-login
+- responsiivinen näkymä
+
+Nykyinen kirjautuminen on vain kehityskäyttöä varten.
+
+Oikea autentikointi toteutetaan myöhemmin backendissä.
+
+## Hallintapaneeli
+
+Hallintapaneeli sisältää:
+
+- yhteisen sidebar-navigaation
+- topbarin
+- käyttäjätiedon
+- nykyisen päivämäärän
+- uuden käyntikertomuksen pikatoiminnon
+- tilastokortit
+- ajanvarausten yhteenvedon
+- reseptipyyntöjen yhteenvedon
+- pikatoiminnot
+
+Tiedot ovat tällä hetkellä testidataa tai placeholder-arvoja.
+
+## Ajanvaraukset
+
+Adminin ajanvarauskalenterissa ovat tällä hetkellä:
+
+- päivänäkymä
+- viikkonäkymä
+- kuukausinäkymä
+- edellinen / seuraava -navigaatio
+- Tänään-painike
+- 30 minuutin kalenteririvit
+- ajanvarausten todelliset kellonajat
+- useiden ajanvarausten näyttäminen samassa aikaikkunassa
+- palvelutyypeittäin erotellut värit
+- klinikan normaalien aukioloaikojen näyttäminen
+- parillisten ja parittomien viikkojen aukioloaikalogiikka
+- aukioloaikojen ulkopuolisten aikojen korostaminen
+- ajanvarauksen tietojen katselu modalissa
+- uuden ajanvarauksen lisääminen
+- varoitus normaalien aukioloaikojen ulkopuolisesta ajanvarauksesta
+
+Nykyiset ajanvaraukset ovat testidataa eivätkä tallennu pysyvästi.
+
+## Potilaskortisto
+
+Potilaskortiston frontend-kehitys on aloitettu.
+
+Tavoiteltuja toimintoja ovat:
+
+- asiakkaiden listaus
+- asiakkaan haku
+- haku nimellä
+- haku puhelinnumerolla
+- haku sähköpostilla
+- haku lemmikin nimellä
+- asiakkaan lemmikkien näyttäminen
+- uuden asiakkaan lisääminen
+- uuden lemmikin lisääminen
+- omistajan oma korttinäkymä
+- yksittäisen eläimen potilaskortti
+- käyntihistorian näyttäminen
+- resepti- ja lääkitystietojen yhdistäminen potilaaseen
+
+Kehitysvaiheessa käytetään vain kuvitteellista testidataa.
+
+---
+
+# Ulkoinen API
+
+Customer-etusivulla käytetään Open-Meteo Forecast API:a.
 
 API:sta haetaan Kauklahden tämänhetkiset säätiedot:
 
@@ -72,7 +194,7 @@ Jos API-kutsu epäonnistuu, käyttäjälle näytetään virheviesti sivuston rik
 
 ---
 
-## Teknologiat
+# Teknologiat
 
 Projektissa käytetään tällä hetkellä:
 
@@ -84,64 +206,62 @@ Projektissa käytetään tällä hetkellä:
 - Fetch API
 - Open-Meteo API
 - Google Maps Embed
-- Git / GitLab
+- Git / GitHub
+- GitLab
 
-CSS-layoutissa käytetään muun muassa:
+Suunniteltu backend-teknologia:
 
-- CSS Grid
-- Flexbox
-- media queryja
-- CSS-muuttujia
+- Node.js
+- TypeScript
+- Express
+- PostgreSQL
+- Prisma
+- Zod
 
----
-
-## Projektin rakenne
-
-```text
-EpiVetWeb/
-├── Admin/
-├── backend/
-└── Customer/
-    ├── CSS/
-    ├── HTML/
-    ├── JavaScript/
-    ├── TypeScript/
-    ├── docs/
-    └── images/
-```
-
-`Customer` sisältää asiakkaalle näkyvän verkkosivuston.
-
-`Admin` on tarkoitettu klinikan henkilökunnan hallintajärjestelmälle.
-
-`backend` tulee myöhemmin yhdistämään asiakaspuolen ja hallintapaneelin tietokantaan.
+Autentikoinnin ja muun backend-teknologian lopulliset ratkaisut määritellään backend-kehityksen yhteydessä.
 
 ---
 
-## TypeScript-rakenne
+# Frontend-rakenne
 
-Sivuston sisältöä rakennetaan TypeScript-komponenteilla.
+Sekä Customer että Admin rakennetaan samalla periaatteella.
 
 ```text
-TypeScript/
-├── components/
-│   ├── about/
-│   ├── booking/
-│   ├── contact/
-│   ├── homepage/
-│   ├── instructions/
-│   ├── prescription/
-│   ├── services/
-│   └── staff/
-├── utils/
-│   └── openingHours.ts
-├── weather/
-│   ├── weather.ts
-│   ├── weatherApi.ts
-│   ├── weatherMessages.ts
-│   └── weatherUI.ts
-└── main.ts
+Customer/
+├── HTML/
+├── CSS/
+│   ├── base.css
+│   ├── layout.css
+│   ├── components/
+│   └── pages/
+├── TypeScript/
+│   ├── components/
+│   ├── utils/
+│   └── main.ts
+└── JavaScript/
 ```
+
+```text
+Admin/
+├── HTML/
+├── CSS/
+│   ├── base.css
+│   ├── layout.css
+│   ├── components/
+│   └── pages/
+├── TypeScript/
+│   ├── components/
+│   └── main.ts
+└── JavaScript/
+```
+
+HTML-tiedostot pidetään mahdollisimman kevyinä.
+
+Sivujen sisältö ja uudelleenkäytettävät komponentit rakennetaan pääasiassa TypeScriptillä.
+
+---
+
+# TypeScript-rakenne
 
 Komponentit käyttävät muun muassa:
 
@@ -158,48 +278,61 @@ Komponentit käyttävät muun muassa:
 
 Tavoitteena on pitää eri vastuut erillään ja välttää yhden suuren JavaScript- tai TypeScript-tiedoston muodostumista.
 
+Esimerkiksi Adminin ajanvarausominaisuus on jaettu erillisiin moduuleihin:
+
+```text
+appointments/
+├── appointmentsData.ts
+├── appointmentsUtils.ts
+├── appointmentsCalendar.ts
+├── appointmentsModal.ts
+└── appointments.ts
+```
+
+Vastuut on jaettu datan, kalenterilogiikan, modalien ja varsinaisen sivun koordinoinnin välillä.
+
 ---
 
-## Sääkomponentin rakenne
+# Sääkomponentin rakenne
 
 Open-Meteo-integraatio on jaettu neljään moduuliin.
 
-### `weatherApi.ts`
+## `weatherApi.ts`
 
 Vastaa API-kutsusta ja API-datan tyypityksestä.
 
-### `weatherMessages.ts`
+## `weatherMessages.ts`
 
 Muuntaa API:n sääkoodeja sääteksteiksi, symboleiksi ja ulkoiluvinkeiksi.
 
-### `weatherUI.ts`
+## `weatherUI.ts`
 
 Rakentaa sääkomponentin DOM-elementit ja päivittää käyttöliittymän.
 
-### `weather.ts`
+## `weather.ts`
 
 Yhdistää API:n ja käyttöliittymän sekä käsittelee API-kutsun onnistumisen ja virhetilanteet.
 
 ---
 
-## Ajanvaraus
+# Customer-ajanvaraus
 
-Ajanvaraussivulla käyttäjä voi täyttää omistajan, lemmikin ja ajanvarauksen tiedot.
+Customer-ajanvaraussivulla käyttäjä voi täyttää omistajan, lemmikin ja ajanvarauksen tiedot.
 
-### Omistajan tiedot
+## Omistajan tiedot
 
 - nimi
 - puhelinnumero
 - sähköposti
 
-### Lemmikin tiedot
+## Lemmikin tiedot
 
 - nimi
 - eläinlaji
 - rotu
 - ikä
 
-### Ajanvarauksen tiedot
+## Ajanvarauksen tiedot
 
 - palvelu
 - toivottu päivä
@@ -209,27 +342,31 @@ Ajanvaraussivulla käyttäjä voi täyttää omistajan, lemmikin ja ajanvaraukse
 
 Lomake validoidaan selaimessa ennen käsittelyä.
 
-Tällä hetkellä `Customer`-versio toimii frontend-demona eikä lähetä asiakkaan tietoja oikeaan tietokantaan.
+Tällä hetkellä Customer-versio muodostaa datasta rakenteisen ajanvarauspyynnön, mutta ei vielä lähetä sitä tuotantotietokantaan.
 
-Tavoiteltu tuotantorakenne:
+Tavoiteltu rakenne:
 
 ```text
-bookingForm.ts
-      ↓
+Customer bookingForm.ts
+        ↓
 POST /api/bookings
-      ↓
+        ↓
 Backend
-      ↓
-Tietokanta
-      ↓
-EpiVet Admin
+        ↓
+Validointi
+        ↓
+Prisma
+        ↓
+PostgreSQL
+        ↓
+Admin ajanvarauskalenteri
 ```
 
 Asiakastietoja ei tallenneta frontendin `localStorageen`.
 
 ---
 
-## Reseptipyyntö
+# Reseptipyyntö
 
 Reseptipyyntölomakkeessa voidaan lähettää uuden reseptin tai reseptin uusinnan pyyntö.
 
@@ -244,34 +381,154 @@ Lomakkeessa kysytään:
 - puhelinnumero
 - uusi resepti / reseptin uusinta
 
-Nykyisessä frontend-versiossa lomake ei vielä lähetä oikeita potilastietoja palvelimelle.
+Nykyisessä frontend-versiossa lomake ei vielä lähetä oikeita tietoja palvelimelle.
 
-Myöhemmin tiedot voidaan lähettää backendille esimerkiksi:
+Suunniteltu rakenne:
 
 ```text
+Customer prescriptionForm.ts
+        ↓
 POST /api/prescriptions
+        ↓
+Backend
+        ↓
+PostgreSQL
+        ↓
+Admin reseptipyynnöt
 ```
 
 ---
 
-## Tietoturva ja potilastiedot
+# Suunniteltu tietomalli
 
-Projektin nykyisessä demo- ja kehitysvaiheessa ei käytetä oikeita asiakas- tai potilastietoja.
+Tietokannan lopullista rakennetta ei ole vielä lukittu.
 
-Erityisesti:
+Alustava kokonaisuus sisältää ainakin:
 
-- oikeita potilastietoja ei tallenneta frontendiin
-- terveystietoja ei tallenneta `localStorageen`
-- lomakkeiden sisältöä ei tällä hetkellä lähetetä oikeaan tuotantotietokantaan
-- kehityksessä käytetään tarvittaessa vain testidataa
+```text
+Owner
+ └── Patient
+      ├── Appointment
+      ├── Visit
+      └── PrescriptionRequest
+```
 
-Varsinaisessa tuotantoversiossa tietojen käsittely toteutetaan backendin ja autentikoidun tietokantayhteyden kautta.
+Mahdollisia muita malleja ovat:
+
+- User
+- Employee
+- Service
+- Medication
+- AuditLog
+
+Tietomalli tarkennetaan ennen backendin varsinaisen tietokantakerroksen toteutusta.
 
 ---
 
-## Projektin käynnistäminen
+# Tietosuoja, potilasasiakirjat ja tuotantokäyttö
 
-Siirry `Customer`-kansioon:
+EpiVetWeb on tarkoitettu oikean eläinlääkäriaseman tuotantokäyttöön, joten tietosuoja ja potilasasiakirjojen käsittely otetaan huomioon jo järjestelmän suunnittelussa.
+
+Eläimen terveystiedot eivät sellaisenaan ole ihmisen erityisiin henkilötietoryhmiin kuuluvia terveystietoja. Järjestelmä sisältää kuitenkin eläimen omistajiin ja haltijoihin liittyviä henkilötietoja, kuten:
+
+- nimi
+- osoite
+- puhelinnumero
+- sähköpostiosoite
+- asiakkuuteen ja palveluihin liittyvät tiedot
+
+Tämän vuoksi henkilötietojen käsittelyssä tulee huomioida GDPR:n ja muun soveltuvan tietosuojalainsäädännön vaatimukset.
+
+Henkilötietojen käsittelyssä huomioitavia periaatteita ovat muun muassa:
+
+- lainmukainen ja läpinäkyvä käsittely
+- käyttötarkoitussidonnaisuus
+- tietojen minimointi
+- tietojen täsmällisyys
+- asianmukaiset säilytysajat
+- luottamuksellisuus
+- tietoturva
+- rekisteröityjen informointi
+
+## Eläinlääkärin potilasasiakirjat
+
+Eläinlääkärinammatin harjoittamisesta annetun lain ja sitä tarkentavan maa- ja metsätalousministeriön asetuksen perusteella eläinlääkärin on laadittava ja säilytettävä tutkimiaan tai hoitamiaan eläimiä koskevat potilasasiakirjat.
+
+Potilasrekisteriin tulee sisältyä vähintään:
+
+- eläimen tai eläinryhmän tunnistamiseen tarvittavat tiedot
+- tarpeelliset esitiedot
+- tehdyt tutkimukset
+- näytteisiin ja kuvantamistutkimuksiin liittyvät tiedot
+- löydökset
+- diagnoosi
+- annettu tai suositeltu hoito
+- lääkitys
+- tutkimus- tai hoitotoimenpiteen päivämäärä
+- toimenpiteen suorittaja
+
+Myös tutkimuksessa tallennetut kuvantamistutkimusten kuvat kuuluvat potilasrekisteriin.
+
+Eläintä koskevat potilasasiakirjat on säilytettävä vähintään kolme vuotta siitä, kun niihin on viimeksi tehty merkintä.
+
+Eläimen omistajalla on oikeus saada omistamaansa eläintä koskevat potilastiedot. Myös eläimen haltijalle tai valtuutetulle henkilölle voidaan asetuksen mukaisesti luovuttaa eläintä koskevat potilasrekisterin tiedot.
+
+Yksityinen eläinlääkäripalvelun tuottaja vastaa toiminnassaan syntyneiden potilasasiakirjojen säilyttämisestä lain edellyttämällä tavalla.
+
+Potilasasiakirjoihin liittyy lisäksi eläinlääkärin ja tehtävään osallistuvien henkilöiden salassapitovelvollisuus.
+
+## Tuotantoversion tekniset vaatimukset
+
+Ennen kuin järjestelmään tallennetaan oikeita asiakas- tai potilastietoja, toteutetaan vähintään:
+
+- turvallinen backend
+- tietokanta
+- käyttäjien autentikointi
+- roolipohjaiset käyttöoikeudet
+- syötteiden palvelinpuolen validointi
+- turvallinen salasanojen tallennus
+- HTTPS
+- session tai tokenien turvallinen käsittely
+- tietokannan käyttöoikeuksien rajaaminen
+- varmuuskopiot
+- palautusmenettely
+- lokitus
+- potilastietoihin kohdistuvien olennaisten toimintojen auditointi
+- henkilötietojen käsittelyn dokumentointi
+- tietosuojaseloste
+- tarpeelliset säilytys- ja poistokäytännöt
+
+Audit loggingin tarkka laajuus määritellään myöhemmin järjestelmän käyttötapojen ja sovellettavien vaatimusten perusteella.
+
+Tuotantojärjestelmään ei tule rakentaa suojausta vain frontendin varaan.
+
+Käyttöoikeudet ja tietojen käsittelyn säännöt tarkistetaan aina backendissä.
+
+---
+
+# Kehitysvaiheen tietoturva
+
+Nykyisessä kehitysversiossa:
+
+- oikeita asiakas- tai potilastietoja ei käytetä
+- kaikki näkyvä asiakasdata on kuvitteellista testidataa
+- tietoja ei tallenneta `localStorageen`
+- Customer-lomakkeita ei vielä lähetetä tuotantotietokantaan
+- Adminin potilaskortisto käyttää testidataa
+- Adminin ajanvarauskalenteri käyttää testidataa
+- Admin-login ei ole tuotantokelpoinen autentikointiratkaisu
+- salasanoja tai muita salaisuuksia ei saa tallentaa frontend-koodiin tuotantoversiossa
+- `.env`-tiedostoja tai muita salaisuuksia ei commitoida Gitiin
+
+---
+
+# Projektin käynnistäminen
+
+Customer ja Admin ovat tällä hetkellä erillisiä TypeScript-projekteja.
+
+## Customer
+
+Siirry Customer-kansioon:
 
 ```bash
 cd Customer
@@ -283,13 +540,13 @@ Käännä TypeScript:
 npx tsc
 ```
 
-TypeScript-lähdekoodi sijaitsee:
+TypeScript:
 
 ```text
 Customer/TypeScript/
 ```
 
-Käännetty JavaScript muodostuu:
+Käännetty JavaScript:
 
 ```text
 Customer/JavaScript/
@@ -303,9 +560,49 @@ Customer/HTML/Homepage/index.html
 
 ---
 
-## TypeScript-konfiguraatio
+## Admin
 
-Projektissa käytetään TypeScriptin `strict`-tilaa.
+Siirry Admin-kansioon:
+
+```bash
+cd Admin
+```
+
+Asenna riippuvuudet tarvittaessa:
+
+```bash
+npm install
+```
+
+Käännä TypeScript:
+
+```bash
+npx tsc
+```
+
+TypeScript:
+
+```text
+Admin/TypeScript/
+```
+
+Käännetty JavaScript:
+
+```text
+Admin/JavaScript/
+```
+
+Adminin kirjautumissivu voidaan avata Live Serverillä:
+
+```text
+Admin/HTML/Login/login.html
+```
+
+---
+
+# TypeScript-konfiguraatio
+
+Customer- ja Admin-projektit käyttävät TypeScriptin `strict`-tilaa.
 
 Keskeisiä asetuksia:
 
@@ -316,51 +613,62 @@ moduleResolution: bundler
 strict: true
 ```
 
-Lähdekansio:
-
-```text
-TypeScript/
-```
-
-JavaScriptin output-kansio:
-
-```text
-JavaScript/
-```
+Tavoitteena on käyttää vahvaa tyypitystä koko frontendissä ja myöhemmin myös backendissä.
 
 ---
 
-## Koodikäytännöt
+# Koodikäytännöt
 
-Projektissa pyritään käyttämään seuraavia käytäntöjä:
+Projektissa käytetään seuraavia käytäntöjä:
 
-- `const` aina kun muuttujaa ei tarvitse muuttaa
+- `const` aina kun muuttujaa ei tarvitse sijoittaa uudelleen
 - `let` vain muuttuville arvoille
-- ei `any`-tyyppiä ilman perusteltua syytä
+- ei `var`-määrittelyä
+- vältetään `any`-tyyppiä
 - camelCase muuttujille ja funktioille
 - PascalCase interfaceille ja type-määrittelyille
 - kebab-case CSS-luokille
 - named exportit
+- yhdellä funktiolla yksi selkeä vastuu
 - erilliset komponentit eri vastuille
 - `textContent` mieluummin kuin `innerHTML`
 - semanttinen HTML
-- lomakkeissa `label`, `fieldset` ja `legend`
+- lomakkeissa labelit ja tarvittaessa `fieldset` / `legend`
 - kuville kuvaavat `alt`-tekstit
 - käyttäjälle näkyvä palaute virhetilanteissa
+- API-kommunikaatio erotetaan UI-logiikasta
+- tietokantayhteyksiä ei tehdä frontendistä
+
+Tiedostoja ei kuitenkaan jaeta vain tiedostomäärän kasvattamiseksi. Jokaisella moduulilla tulee olla selkeä vastuu.
 
 ---
 
-## Responsiivisuus
+# Responsiivisuus ja saavutettavuus
 
-Sivusto on suunniteltu toimimaan:
+Customer- ja Admin-käyttöliittymien tavoitteena on toimia:
 
 - desktop-näytöillä
 - tabletilla
 - mobiilissa
 
-CSS käyttää media queryja sekä Grid- ja Flexbox-rakenteita.
+CSS käyttää muun muassa:
 
-Sivujen sisältö siirtyy pienemmillä näytöillä useista sarakkeista yhteen sarakkeeseen.
+- CSS Grid
+- Flexbox
+- media queryja
+- CSS-muuttujia
+
+Saavutettavuudessa huomioidaan muun muassa:
+
+- semanttinen HTML
+- looginen otsikkohierarkia
+- lomakkeiden labelit
+- näppäimistökäyttö
+- focus-tilat
+- kuvaavat linkkitekstit
+- kuvien alt-tekstit
+- riittävä värikontrasti
+- käyttäjälle ymmärrettävät virheilmoitukset
 
 ---
 
@@ -368,7 +676,9 @@ Sivujen sisältö siirtyy pienemmillä näytöillä useista sarakkeista yhteen s
 
 Tämä osio sisältää EpiVetWebin eri versioissa käytetyt värit.
 
-Kaikkia värejä ei tarvitse käyttää lopullisessa versiossa. Tarkoitus on säilyttää väripaletti referenssinä ja helpottaa yhtenäisen visuaalisen ilmeen rakentamista.
+Tavoitteena on säilyttää alkuperäinen EpiVet-ilme sekä Customer- että Admin-puolella.
+
+Kaikkia värejä ei tarvitse käyttää lopullisessa versiossa.
 
 ---
 
@@ -378,9 +688,9 @@ Kaikkia värejä ei tarvitse käyttää lopullisessa versiossa. Tarkoitus on sä
 |---|---|---|
 | Background | `#10120e` | Päätausta |
 | Old Background | `#14170f` | Vanhemman version päätausta |
-| Deep Background | `#0d100b` | Header, footer ja erittäin tummat alueet |
+| Deep Background | `#0d100b` | Header, footer, sidebar ja erittäin tummat alueet |
 | Surface | `#1f241c` | Kortit, paneelit ja lomakekentät |
-| Dark Green | `#343d2a` | Paneelit, hover-tilat ja osiot |
+| Dark Green | `#343d2a` | Paneelit, aktiiviset tilat ja osiot |
 
 ---
 
@@ -525,36 +835,79 @@ rgba(0, 0, 0, 0.45)
 
 ---
 
-## Projektin tila
+# Projektin tila
 
-Customer-verkkosivusto on toimiva frontend-versio.
+## Customer
+
+Toimiva frontend-versio.
 
 Valmiina ovat muun muassa:
 
-- sivuston pääsivut
+- pääsivut
 - navigaatio
-- responsiivinen käyttöliittymä
+- responsiivisuus
 - TypeScript-komponenttirakenne
-- lomakkeet
-- hinnaston hakutoiminto
+- palvelut ja hinnasto
+- hinnaston haku
+- henkilökuntasivut
+- ohjeet
+- yhteystiedot
+- ajanvarauslomake
+- reseptipyyntölomake
 - aukioloaikojen käsittely
-- ulkoinen Open-Meteo API
+- Open-Meteo API
 - API:n virheenkäsittely
 
-Seuraavissa kehitysvaiheissa tavoitteena ovat:
+Visuaalista viimeistelyä tehdään vielä.
 
+## Admin
+
+Kehitys käynnissä.
+
+Toteutettuna tai parhaillaan rakennettavana:
+
+- kirjautuminen
+- hallintapaneeli
+- yhteinen sidebar
+- yhteinen topbar
+- ajanvarauskalenteri
+- uuden ajanvarauksen lisääminen
+- potilaskortisto
+- asiakashaku
+- asiakkaan lisääminen
+
+Seuraavaksi:
+
+- omistajan kortti
+- eläimen potilaskortti
+- käyntikertomukset
+- reseptipyynnöt
+- Adminin muiden näkymien viimeistely
+
+## Backend
+
+Ei vielä tuotantokäytössä.
+
+Seuraavat suuret vaiheet ovat:
+
+- tietomallin lopullinen suunnittelu
+- PostgreSQL
+- Prisma
 - backend-API
-- tietokantayhteys
-- oikea ajanvarausjärjestelmä
-- reseptipyyntöjen tallennus
-- Admin-hallintapaneeli
-- käyttäjien autentikointi
-- potilas- ja asiakastietojen turvallinen käsittely
+- autentikointi
+- käyttöoikeudet
+- Customer-lomakkeiden yhdistäminen backendiin
+- Adminin yhdistäminen tietokantaan
+- lokitus ja auditointi
+- varmuuskopiot
+- tuotantoympäristö
 
 ---
 
-## Huomio
+# Huomio
 
-EpiVetWeb on edelleen kehityksessä.
+EpiVetWeb on edelleen aktiivisessa kehityksessä.
 
-Nykyistä `Customer`-versiota voidaan käyttää käyttöliittymän, navigaation ja frontend-toiminnallisuuksien demonstrointiin, mutta ajanvaraus- ja reseptipyyntölomakkeita ei vielä tule käyttää oikeiden asiakas- tai potilastietojen lähettämiseen.
+Nykyisiä Customer- ja Admin-versioita voidaan käyttää käyttöliittymän ja toiminnallisuuksien kehittämiseen ja demonstrointiin.
+
+Niihin ei tule syöttää oikeita asiakas-, omistaja- tai potilastietoja ennen kuin backend, tietokanta, autentikointi, käyttöoikeudet ja muut tuotantokäytön tietoturvavaatimukset on toteutettu ja tarkistettu.

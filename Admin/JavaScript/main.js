@@ -8,6 +8,7 @@ import { renderSidebar } from "./components/sidebar.js";
 import { renderTopbar } from "./components/topbar.js";
 import { renderDashboard } from "./components/dashboard/dashboard.js";
 import { renderAppointments } from "./components/appointments/appointments.js";
+import { renderCustomers } from "./components/customers/customers.js";
 const renderAdminLayout = () => {
     const sidebar = document.getElementById("adminSidebar");
     if (!sidebar) {
@@ -34,10 +35,19 @@ const renderAppointmentsPage = () => {
     });
     renderAppointments();
 };
+const renderCustomersPage = () => {
+    const customersPage = document.getElementById("customersPage");
+    if (!customersPage) {
+        return;
+    }
+    renderTopbar("Asiakkaat", "Potilaskortisto");
+    renderCustomers();
+};
 const initializeAdmin = () => {
     renderLogin();
     renderAdminLayout();
     renderDashboardPage();
     renderAppointmentsPage();
+    renderCustomersPage();
 };
 initializeAdmin();

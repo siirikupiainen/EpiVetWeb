@@ -30,6 +30,11 @@ import {
 } from "./components/appointments/appointments.js";
 
 
+import {
+    renderCustomers
+} from "./components/customers/customers.js";
+
+
 const renderAdminLayout = (): void => {
     const sidebar =
         document.getElementById(
@@ -93,6 +98,28 @@ const renderAppointmentsPage = (): void => {
 };
 
 
+const renderCustomersPage = (): void => {
+    const customersPage =
+        document.getElementById(
+            "customersPage"
+        );
+
+
+    if (!customersPage) {
+        return;
+    }
+
+
+    renderTopbar(
+        "Asiakkaat",
+        "Potilaskortisto"
+    );
+
+
+    renderCustomers();
+};
+
+
 const initializeAdmin = (): void => {
     renderLogin();
 
@@ -101,6 +128,8 @@ const initializeAdmin = (): void => {
     renderDashboardPage();
 
     renderAppointmentsPage();
+
+    renderCustomersPage();
 };
 
 
