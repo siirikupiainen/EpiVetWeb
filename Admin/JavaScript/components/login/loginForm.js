@@ -1,0 +1,141 @@
+/*
+    ADMIN LOGIN
+
+    Rakentaa Admin-puolen kirjautumisnäkymän
+    ja käsittelee väliaikaisen frontend-loginin.
+
+    TODO:
+    Korvaa demo-kirjautuminen myöhemmin
+    backendin autentikoinnilla.
+*/
+const DEMO_USERNAME = "erno";
+const DEMO_PASSWORD = "bria";
+const createBrandSection = () => {
+    const section = document.createElement("section");
+    section.className = "login-brand";
+    const content = document.createElement("div");
+    content.className = "login-brand-content";
+    const logo = document.createElement("img");
+    logo.className = "login-logo";
+    logo.src = "../../../images/logo-white.png";
+    logo.alt = "EpiVet logo";
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "admin-eyebrow";
+    eyebrow.textContent = "EpiVet Admin";
+    const heading = document.createElement("h1");
+    heading.textContent = "Klinikan hallinta yhdessä paikassa.";
+    const description = document.createElement("p");
+    description.className = "login-brand-description";
+    description.textContent =
+        "Potilaskortisto, käyntikertomukset, ajanvaraukset ja reseptipyynnöt.";
+    content.append(logo, eyebrow, heading, description);
+    section.appendChild(content);
+    return section;
+};
+const createFormField = (labelText, id, type, autocomplete) => {
+    const field = document.createElement("div");
+    field.className = "form-field";
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = labelText;
+    const input = document.createElement("input");
+    input.type = type;
+    input.id = id;
+    input.name = id;
+    input.required = true;
+    input.autocomplete = autocomplete;
+    field.append(label, input);
+    return field;
+};
+const showLoginError = (errorElement, usernameInput, passwordInput) => {
+    errorElement.textContent =
+        "Käyttäjätunnus tai salasana on väärin.";
+    usernameInput.setAttribute("aria-invalid", "true");
+    passwordInput.setAttribute("aria-invalid", "true");
+    passwordInput.value = "";
+    passwordInput.focus();
+};
+const clearLoginError = (errorElement, usernameInput, passwordInput) => {
+    errorElement.textContent = "";
+    usernameInput.removeAttribute("aria-invalid");
+    passwordInput.removeAttribute("aria-invalid");
+};
+const createLoginPanel = () => {
+    const section = document.createElement("section");
+    section.className = "login-panel";
+    const card = document.createElement("div");
+    card.className = "login-card";
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "admin-eyebrow";
+    eyebrow.textContent = "Henkilökunta";
+    const heading = document.createElement("h2");
+    heading.textContent = "Kirjaudu sisään";
+    const description = document.createElement("p");
+    description.className = "login-description";
+    description.textContent =
+        "Kirjaudu EpiVetin hallintajärjestelmään.";
+    const form = document.createElement("form");
+    form.className = "login-form";
+    form.id = "adminLoginForm";
+    const usernameField = createFormField("Käyttäjätunnus", "username", "text", "username");
+    const passwordField = createFormField("Salasana", "password", "password", "current-password");
+    const usernameInput = usernameField.querySelector("input");
+    const passwordInput = passwordField.querySelector("input");
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.className =
+        "admin-button admin-button-primary login-button";
+    button.textContent = "Kirjaudu sisään";
+    const error = document.createElement("p");
+    error.className = "login-error";
+    error.id = "loginError";
+    error.setAttribute("role", "alert");
+    error.setAttribute("aria-live", "polite");
+    const warning = document.createElement("p");
+    warning.className = "login-warning";
+    warning.textContent =
+        "Kehitysversio: kirjautuminen korvataan myöhemmin palvelinpuolen autentikoinnilla.";
+    form.append(usernameField, passwordField, button, error);
+    if (usernameInput
+        &&
+            passwordInput) {
+        usernameInput.addEventListener("input", () => {
+            clearLoginError(error, usernameInput, passwordInput);
+        });
+        passwordInput.addEventListener("input", () => {
+            clearLoginError(error, usernameInput, passwordInput);
+        });
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const username = usernameInput.value
+                .trim()
+                .toLowerCase();
+            const password = passwordInput.value;
+            if (username !== DEMO_USERNAME
+                ||
+                    password !== DEMO_PASSWORD) {
+                showLoginError(error, usernameInput, passwordInput);
+                return;
+            }
+            window.location.href =
+                "../Dashboard/dashboard.html";
+        });
+    }
+    card.append(eyebrow, heading, description, form, warning);
+    section.appendChild(card);
+    return section;
+};
+export const renderLogin = () => {
+    const loginPage = document.getElementById("loginPage");
+    if (!loginPage) {
+        return;
+    }
+    const layout = document.createElement("div");
+    layout.className = "login-layout";
+    layout.append(createBrandSection(), createLoginPanel());
+    loginPage.appendChild(layout);
+};

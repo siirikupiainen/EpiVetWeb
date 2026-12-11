@@ -1,0 +1,85 @@
+/*
+    ADMIN FORMS
+
+    Admin-puolen yhteiset lomaketyylit.
+*/
+
+
+.form-field {
+    margin-bottom: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.form-field label {
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color:
+        var(--sage-light);
+}
+
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+    width: 100%;
+
+    padding:
+        14px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--off-white);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-field input:hover,
+.form-field textarea:hover,
+.form-field select:hover {
+    border-color:
+        var(--border-strong);
+}
+
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+    border-color:
+        var(--sage);
+
+    background:
+        var(--surface-light);
+}
+
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+    color:
+        rgba(194, 197, 170, 0.45);
+}
+
+
+.form-field input[aria-invalid="true"] {
+    border-color:
+        var(--error);
+}
