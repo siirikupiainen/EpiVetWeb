@@ -9,6 +9,7 @@ import { renderTopbar } from "./components/topbar.js";
 import { renderDashboard } from "./components/dashboard/dashboard.js";
 import { renderAppointments } from "./components/appointments/appointments.js";
 import { renderCustomers } from "./components/customers/customers.js";
+import { renderVisit } from "./components/visit/visit.js";
 const renderAdminLayout = () => {
     const sidebar = document.getElementById("adminSidebar");
     if (!sidebar) {
@@ -43,11 +44,20 @@ const renderCustomersPage = () => {
     renderTopbar("Asiakkaat", "Potilaskortisto");
     renderCustomers();
 };
+const renderVisitPage = () => {
+    const visitPage = document.getElementById("visitPage");
+    if (!visitPage) {
+        return;
+    }
+    renderTopbar("Uusi käyntikertomus", "Käyntikertomus");
+    renderVisit();
+};
 const initializeAdmin = () => {
     renderLogin();
     renderAdminLayout();
     renderDashboardPage();
     renderAppointmentsPage();
     renderCustomersPage();
+    renderVisitPage();
 };
 initializeAdmin();

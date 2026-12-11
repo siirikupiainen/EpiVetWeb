@@ -35,14 +35,22 @@ import {
 } from "./components/customers/customers.js";
 
 
+import {
+    renderVisit
+} from "./components/visit/visit.js";
+
+
 const renderAdminLayout = (): void => {
+
     const sidebar =
         document.getElementById(
             "adminSidebar"
         );
 
 
-    if (!sidebar) {
+    if (
+        !sidebar
+    ) {
         return;
     }
 
@@ -52,13 +60,16 @@ const renderAdminLayout = (): void => {
 
 
 const renderDashboardPage = (): void => {
+
     const dashboard =
         document.getElementById(
             "dashboardPage"
         );
 
 
-    if (!dashboard) {
+    if (
+        !dashboard
+    ) {
         return;
     }
 
@@ -73,13 +84,16 @@ const renderDashboardPage = (): void => {
 
 
 const renderAppointmentsPage = (): void => {
+
     const appointmentsPage =
         document.getElementById(
             "appointmentsPage"
         );
 
 
-    if (!appointmentsPage) {
+    if (
+        !appointmentsPage
+    ) {
         return;
     }
 
@@ -88,8 +102,11 @@ const renderAppointmentsPage = (): void => {
         "Ajanvaraukset",
         "Kalenteri",
         {
-            id: "newAppointmentButton",
-            label: "+ Uusi ajanvaraus"
+            id:
+                "newAppointmentButton",
+
+            label:
+                "+ Uusi ajanvaraus"
         }
     );
 
@@ -99,13 +116,16 @@ const renderAppointmentsPage = (): void => {
 
 
 const renderCustomersPage = (): void => {
+
     const customersPage =
         document.getElementById(
             "customersPage"
         );
 
 
-    if (!customersPage) {
+    if (
+        !customersPage
+    ) {
         return;
     }
 
@@ -120,7 +140,33 @@ const renderCustomersPage = (): void => {
 };
 
 
+const renderVisitPage = (): void => {
+
+    const visitPage =
+        document.getElementById(
+            "visitPage"
+        );
+
+
+    if (
+        !visitPage
+    ) {
+        return;
+    }
+
+
+    renderTopbar(
+        "Uusi käyntikertomus",
+        "Käyntikertomus"
+    );
+
+
+    renderVisit();
+};
+
+
 const initializeAdmin = (): void => {
+
     renderLogin();
 
     renderAdminLayout();
@@ -130,6 +176,8 @@ const initializeAdmin = (): void => {
     renderAppointmentsPage();
 
     renderCustomersPage();
+
+    renderVisitPage();
 };
 
 

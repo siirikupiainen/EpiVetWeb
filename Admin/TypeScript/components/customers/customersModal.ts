@@ -25,6 +25,10 @@ type UpdateHandler =
     () => void;
 
 
+/* =====================================
+   FIELD HELPER
+===================================== */
+
 const createField = (
     labelText: string,
     id: string,
@@ -33,6 +37,7 @@ const createField = (
     wrapper: HTMLDivElement;
     input: HTMLInputElement;
 } => {
+
     const wrapper =
         document.createElement(
             "div"
@@ -92,9 +97,14 @@ const createField = (
 };
 
 
+/* =====================================
+   MODAL
+===================================== */
+
 export const openNewCustomerModal = (
     onUpdate: UpdateHandler
 ): void => {
+
     const backdrop =
         document.createElement(
             "div"
@@ -137,6 +147,10 @@ export const openNewCustomerModal = (
         backdrop.remove();
     };
 
+
+    /* =====================================
+       HEADER
+    ===================================== */
 
     const header =
         document.createElement(
@@ -224,6 +238,10 @@ export const openNewCustomerModal = (
     );
 
 
+    /* =====================================
+       FORM
+    ===================================== */
+
     const form =
         document.createElement(
             "form"
@@ -233,6 +251,8 @@ export const openNewCustomerModal = (
     form.className =
         "customer-form";
 
+
+    /* OWNER */
 
     const ownerHeading =
         document.createElement(
@@ -283,6 +303,8 @@ export const openNewCustomerModal = (
     );
 
 
+    /* PET */
+
     const petHeading =
         document.createElement(
             "h3"
@@ -310,6 +332,10 @@ export const openNewCustomerModal = (
             "customerPetSpecies"
         );
 
+
+    /* =====================================
+       ACTIONS
+    ===================================== */
 
     const actions =
         document.createElement(
@@ -382,15 +408,21 @@ export const openNewCustomerModal = (
     );
 
 
+    /* =====================================
+       SUBMIT
+    ===================================== */
+
     form.addEventListener(
         "submit",
         (event) => {
+
             event.preventDefault();
 
 
             if (
                 !form.checkValidity()
             ) {
+
                 form.reportValidity();
 
                 return;
@@ -430,7 +462,22 @@ export const openNewCustomerModal = (
 
                         species:
                             petSpeciesField.input.value
-                                .trim()
+                                .trim(),
+
+                        birthDate:
+                            "",
+
+                        weight:
+                            "",
+
+                        breed:
+                            "",
+
+                        sex:
+                            "",
+
+                        insurance:
+                            ""
                     }
                 ]
             };
@@ -443,10 +490,15 @@ export const openNewCustomerModal = (
 
             close();
 
+
             onUpdate();
         }
     );
 
+
+    /* =====================================
+       MODAL
+    ===================================== */
 
     modal.append(
         header,
@@ -462,12 +514,14 @@ export const openNewCustomerModal = (
     backdrop.addEventListener(
         "click",
         (event) => {
+
             if (
                 event.target
                 === backdrop
             ) {
                 close();
             }
+
         }
     );
 

@@ -8,6 +8,9 @@
     Korvaa myöhemmin backendin API-kutsulla.
 */
 import { customers, getNextCustomerId, getNextPetId } from "./customersData.js";
+/* =====================================
+   FIELD HELPER
+===================================== */
 const createField = (labelText, id, type = "text") => {
     const wrapper = document.createElement("div");
     wrapper.className =
@@ -32,6 +35,9 @@ const createField = (labelText, id, type = "text") => {
         input
     };
 };
+/* =====================================
+   MODAL
+===================================== */
 export const openNewCustomerModal = (onUpdate) => {
     const backdrop = document.createElement("div");
     backdrop.className =
@@ -45,6 +51,9 @@ export const openNewCustomerModal = (onUpdate) => {
     const close = () => {
         backdrop.remove();
     };
+    /* =====================================
+       HEADER
+    ===================================== */
     const header = document.createElement("div");
     header.className =
         "customer-modal-header";
@@ -70,9 +79,13 @@ export const openNewCustomerModal = (onUpdate) => {
         "×";
     closeButton.addEventListener("click", close);
     header.append(headingContainer, closeButton);
+    /* =====================================
+       FORM
+    ===================================== */
     const form = document.createElement("form");
     form.className =
         "customer-form";
+    /* OWNER */
     const ownerHeading = document.createElement("h3");
     ownerHeading.className =
         "customer-form-section-title";
@@ -83,6 +96,7 @@ export const openNewCustomerModal = (onUpdate) => {
     const emailField = createField("Sähköposti", "customerEmail", "email");
     const addressField = createField("Osoite", "customerAddress");
     addressField.wrapper.classList.add("customer-form-field-full");
+    /* PET */
     const petHeading = document.createElement("h3");
     petHeading.className =
         "customer-form-section-title customer-form-field-full";
@@ -90,6 +104,9 @@ export const openNewCustomerModal = (onUpdate) => {
         "Lemmikin tiedot";
     const petNameField = createField("Lemmikin nimi", "customerPetName");
     const petSpeciesField = createField("Eläinlaji", "customerPetSpecies");
+    /* =====================================
+       ACTIONS
+    ===================================== */
     const actions = document.createElement("div");
     actions.className =
         "customer-modal-actions customer-form-field-full";
@@ -110,6 +127,9 @@ export const openNewCustomerModal = (onUpdate) => {
         "Tallenna asiakas";
     actions.append(cancel, save);
     form.append(ownerHeading, nameField.wrapper, phoneField.wrapper, emailField.wrapper, addressField.wrapper, petHeading, petNameField.wrapper, petSpeciesField.wrapper, actions);
+    /* =====================================
+       SUBMIT
+    ===================================== */
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!form.checkValidity()) {
@@ -132,7 +152,12 @@ export const openNewCustomerModal = (onUpdate) => {
                     name: petNameField.input.value
                         .trim(),
                     species: petSpeciesField.input.value
-                        .trim()
+                        .trim(),
+                    birthDate: "",
+                    weight: "",
+                    breed: "",
+                    sex: "",
+                    insurance: ""
                 }
             ]
         };
@@ -140,6 +165,9 @@ export const openNewCustomerModal = (onUpdate) => {
         close();
         onUpdate();
     });
+    /* =====================================
+       MODAL
+    ===================================== */
     modal.append(header, form);
     backdrop.appendChild(modal);
     backdrop.addEventListener("click", (event) => {

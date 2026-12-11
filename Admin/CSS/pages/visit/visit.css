@@ -1,0 +1,1088 @@
+/*
+    ADMIN VISIT
+
+    Uuden käyntikertomuksen sivu.
+    Ulkoasu perustuu vanhaan EpiVet Admin -versioon.
+*/
+
+
+/* =====================================
+   PAGE
+===================================== */
+
+.visit-page {
+    max-width: 1500px;
+}
+
+
+/* =====================================
+   PAGE HEADING
+===================================== */
+
+.visit-page-heading {
+    margin-bottom: 28px;
+}
+
+
+.visit-page-heading h2 {
+    margin-bottom: 8px;
+
+    font-size:
+        clamp(
+            2rem,
+            3vw,
+            2.8rem
+        );
+
+    letter-spacing:
+        -1.8px;
+}
+
+
+.visit-page-heading
+p:not(.admin-eyebrow) {
+    max-width: 700px;
+
+    line-height: 1.5;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* =====================================
+   PANELS
+===================================== */
+
+.visit-panel {
+    margin-bottom: 24px;
+
+    padding: 30px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+}
+
+
+.visit-panel-header {
+    margin-bottom: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.visit-step {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background:
+        var(--green-dark);
+
+    font-size: 0.85rem;
+
+    font-weight: 800;
+
+    color:
+        var(--camel);
+}
+
+
+.visit-panel-header h3 {
+    margin-bottom: 4px;
+
+    font-size: 1.35rem;
+}
+
+
+.visit-panel-header p {
+    font-size: 0.85rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* =====================================
+   HIDDEN
+===================================== */
+
+.visit-hidden {
+    display: none;
+}
+
+
+/* =====================================
+   OWNER SEARCH
+===================================== */
+
+.owner-search-wrapper {
+    max-width: 680px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.owner-search-wrapper label {
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color:
+        var(--sage-light);
+}
+
+
+.owner-search-wrapper input {
+    width: 100%;
+
+    padding:
+        15px 17px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--off-white);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.owner-search-wrapper input:focus {
+    border-color:
+        var(--sage);
+
+    background:
+        var(--bg-soft);
+}
+
+
+.owner-search-wrapper
+input::placeholder {
+    color:
+        rgba(
+            194,
+            197,
+            170,
+            0.45
+        );
+}
+
+
+/* =====================================
+   OWNER RESULTS
+===================================== */
+
+.owner-search-results {
+    max-width: 850px;
+
+    margin-top: 18px;
+}
+
+
+.visit-empty-state {
+    padding: 22px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        rgba(
+            16,
+            18,
+            14,
+            0.40
+        );
+
+    font-size: 0.88rem;
+
+    color:
+        var(--sage);
+}
+
+
+.visit-empty-state strong {
+    color:
+        var(--off-white);
+}
+
+
+.visit-selected-owner {
+    border-style:
+        solid;
+
+    border-color:
+        rgba(
+            166,
+            138,
+            100,
+            0.30
+        );
+}
+
+
+.owner-result-card {
+    width: 100%;
+
+    padding:
+        18px 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(
+            200px,
+            1fr
+        )
+        minmax(
+            130px,
+            0.5fr
+        )
+        auto;
+
+    gap: 20px;
+
+    align-items: center;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--bg);
+
+    color:
+        var(--off-white);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.owner-result-card
++ .owner-result-card {
+    margin-top: 10px;
+}
+
+
+.owner-result-card:hover {
+    transform:
+        translateY(-2px);
+
+    background:
+        var(--bg-soft);
+
+    border-color:
+        var(--border-strong);
+}
+
+
+.owner-result-card:focus-visible {
+    outline:
+        2px solid var(--sage);
+
+    outline-offset:
+        3px;
+}
+
+
+.owner-result-main strong {
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+
+.owner-result-main span,
+.owner-result-phone {
+    font-size: 0.82rem;
+
+    color:
+        var(--sage);
+}
+
+
+.owner-result-select {
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    color:
+        var(--camel);
+}
+
+
+/* =====================================
+   PET SELECTION
+===================================== */
+
+.pet-selection-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap: 14px;
+}
+
+
+.pet-select-card {
+    min-height: 155px;
+
+    padding: 22px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--bg);
+
+    color:
+        var(--off-white);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.pet-select-card:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        var(--bg-soft);
+
+    border-color:
+        var(--border-strong);
+}
+
+
+.pet-select-card:focus-visible {
+    outline:
+        2px solid var(--sage);
+
+    outline-offset:
+        3px;
+}
+
+
+.pet-select-card.selected {
+    border-color:
+        var(--camel);
+
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.18
+        );
+}
+
+
+.pet-select-card strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 1.1rem;
+}
+
+
+.pet-select-card p {
+    font-size: 0.82rem;
+
+    line-height: 1.5;
+
+    color:
+        var(--sage);
+}
+
+
+.pet-select-card span {
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    color:
+        var(--camel);
+}
+
+
+/* =====================================
+   FORM SECTIONS
+===================================== */
+
+.visit-form-section {
+    padding:
+        30px 0;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.visit-form-section:first-child {
+    padding-top: 0;
+
+    border-top: 0;
+}
+
+
+.visit-form-section-heading {
+    margin-bottom: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.visit-form-section-heading h4 {
+    font-size: 1.08rem;
+}
+
+
+.auto-filled-label {
+    padding:
+        5px 9px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.24
+        );
+
+    font-size: 0.68rem;
+
+    font-weight: 700;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* =====================================
+   FORM GRID
+===================================== */
+
+.visit-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:
+        18px 22px;
+}
+
+
+.form-field-full {
+    grid-column:
+        1 / -1;
+}
+
+
+.visit-form-section
+.form-field {
+    margin-bottom: 18px;
+}
+
+
+.visit-form-section
+textarea {
+    min-height: 110px;
+}
+
+
+.visit-report-textarea {
+    min-height:
+        260px
+        !important;
+}
+
+
+.field-help {
+    margin-top: 2px;
+
+    font-size: 0.7rem;
+
+    line-height: 1.4;
+
+    color:
+        var(--sage);
+}
+
+
+/* READ ONLY */
+
+.visit-form
+input[readonly] {
+    cursor:
+        default;
+
+    background:
+        rgba(
+            16,
+            18,
+            14,
+            0.70
+        );
+
+    color:
+        var(--sage-light);
+}
+
+
+/* =====================================
+   ACTIONS
+===================================== */
+
+.visit-form-actions {
+    padding-top: 30px;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.visit-development-note {
+    margin-top: 15px;
+
+    text-align: right;
+
+    font-size: 0.76rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* =====================================
+   STATUS
+===================================== */
+
+.visit-form-status {
+    min-height: 20px;
+
+    margin-top: 16px;
+
+    text-align: right;
+
+    font-size: 0.8rem;
+}
+
+
+.visit-form-status-info {
+    color:
+        var(--sage);
+}
+
+
+.visit-form-status-success {
+    color:
+        var(--sage-light);
+}
+
+
+.visit-form-status-error {
+    color:
+        var(--error);
+}
+
+
+/* =====================================
+   PRINT PREVIEW AREA
+===================================== */
+
+.print-preview-section {
+    margin-top: 35px;
+
+    padding: 30px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        #20221f;
+}
+
+
+.print-preview-toolbar {
+    max-width: 850px;
+
+    margin:
+        0 auto 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    gap: 30px;
+}
+
+
+/* =====================================
+   PRINT DOCUMENT
+===================================== */
+
+.visit-print-document {
+    width: 100%;
+
+    max-width: 850px;
+
+    min-height: 1100px;
+
+    margin:
+        0 auto;
+
+    padding:
+        70px 75px;
+
+    background:
+        #ffffff;
+
+    color:
+        #111111;
+
+    box-shadow:
+        0 18px 45px
+        rgba(
+            0,
+            0,
+            0,
+            0.25
+        );
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    line-height: 1.45;
+}
+
+
+.print-document-header {
+    padding-bottom: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    border-bottom:
+        2px solid #222222;
+}
+
+
+.print-logo {
+    width: 70px;
+
+    height: auto;
+}
+
+
+.print-company {
+    text-align: right;
+}
+
+
+.print-company strong,
+.print-company span {
+    display: block;
+}
+
+
+.print-company strong {
+    margin-bottom: 4px;
+
+    font-size: 1.1rem;
+}
+
+
+.print-company span {
+    font-size: 0.82rem;
+
+    color:
+        #555555;
+}
+
+
+/* =====================================
+   PRINT INFORMATION
+===================================== */
+
+.print-info-block {
+    padding:
+        24px 0;
+
+    border-bottom:
+        1px solid #cccccc;
+}
+
+
+.print-info-block p {
+    margin:
+        4px 0;
+}
+
+
+.print-info-block strong {
+    display: inline-block;
+
+    min-width: 150px;
+}
+
+
+.print-pet-data {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap:
+        4px 30px;
+}
+
+
+/* =====================================
+   PRINT TEXT
+===================================== */
+
+.print-text-block {
+    padding:
+        25px 0;
+
+    border-bottom:
+        1px solid #dddddd;
+}
+
+
+.print-text-block h3 {
+    margin-bottom: 10px;
+
+    font-size: 1rem;
+}
+
+
+.print-text-block p {
+    min-height: 40px;
+
+    white-space:
+        pre-wrap;
+}
+
+
+/* =====================================
+   PRINT FOOTER
+===================================== */
+
+.print-document-footer {
+    margin-top: 45px;
+
+    padding-top: 20px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top:
+        1px solid #cccccc;
+
+    font-size: 0.82rem;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .pet-selection-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(
+                    0,
+                    1fr
+                )
+            );
+    }
+
+
+    .visit-print-document {
+        padding:
+            45px 40px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .visit-panel {
+        padding: 22px;
+    }
+
+
+    .owner-result-card {
+        grid-template-columns:
+            1fr;
+
+        gap: 8px;
+    }
+
+
+    .owner-result-select {
+        margin-top: 4px;
+    }
+
+
+    .pet-selection-grid,
+    .visit-form-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .form-field-full {
+        grid-column:
+            auto;
+    }
+
+
+    .visit-form-actions {
+        flex-direction:
+            column;
+    }
+
+
+    .visit-form-actions
+    .admin-button {
+        width: 100%;
+    }
+
+
+    .visit-development-note,
+    .visit-form-status {
+        text-align:
+            left;
+    }
+
+
+    .print-preview-toolbar {
+        align-items:
+            stretch;
+
+        flex-direction:
+            column;
+    }
+
+
+    .visit-print-document {
+        min-height: 0;
+
+        padding:
+            30px 22px;
+    }
+
+
+    .print-pet-data {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .print-document-footer {
+        flex-direction:
+            column;
+
+        gap: 6px;
+    }
+
+}
+
+
+/* =====================================
+   PRINT
+===================================== */
+
+@media print {
+
+    body {
+        background:
+            #ffffff
+            !important;
+    }
+
+
+    .admin-sidebar,
+    .admin-topbar,
+    .visit-page-heading,
+    .visit-panel,
+    .print-preview-toolbar,
+    .admin-demo-warning {
+        display:
+            none
+            !important;
+    }
+
+
+    .admin-main {
+        margin:
+            0
+            !important;
+    }
+
+
+    .admin-content,
+    .visit-page,
+    .print-preview-section {
+        margin:
+            0
+            !important;
+
+        padding:
+            0
+            !important;
+
+        max-width:
+            none
+            !important;
+
+        border:
+            0
+            !important;
+
+        background:
+            #ffffff
+            !important;
+    }
+
+
+    .print-preview-section {
+        display:
+            block
+            !important;
+    }
+
+
+    .visit-print-document {
+        width: 100%;
+
+        max-width: none;
+
+        min-height: 0;
+
+        margin: 0;
+
+        padding:
+            20mm 18mm;
+
+        box-shadow:
+            none;
+    }
+
+}
