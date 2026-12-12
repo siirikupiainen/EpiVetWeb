@@ -36,6 +36,26 @@ import {
 
 
 import {
+    renderOwner
+} from "./components/customers/owner.js";
+
+
+import {
+    getCurrentOwner
+} from "./components/customers/ownerData.js";
+
+
+import {
+    renderPatient
+} from "./components/customers/patient.js";
+
+
+import {
+    getCurrentPatientContext
+} from "./components/customers/patientData.js";
+
+
+import {
     renderVisit
 } from "./components/visit/visit.js";
 
@@ -45,164 +65,335 @@ import {
 } from "./components/prescriptions/prescriptions.js";
 
 
-const renderAdminLayout = (): void => {
-    const sidebar =
-        document.getElementById(
-            "adminSidebar"
-        );
+/* =====================================
+   SHARED LAYOUT
+===================================== */
+
+const renderAdminLayout =
+    (): void => {
+
+        const sidebar =
+            document.getElementById(
+                "adminSidebar"
+            );
 
 
-    if (!sidebar) {
-        return;
-    }
-
-
-    renderSidebar();
-};
-
-
-const renderDashboardPage = (): void => {
-    const dashboard =
-        document.getElementById(
-            "dashboardPage"
-        );
-
-
-    if (!dashboard) {
-        return;
-    }
-
-
-    renderTopbar(
-        "Hallintapaneeli",
-        "EpiVet Admin",
-        {
-            showUser: true
+        if (
+            !sidebar
+        ) {
+            return;
         }
-    );
 
 
-    renderDashboard();
-};
+        renderSidebar();
+    };
 
 
-const renderAppointmentsPage = (): void => {
-    const appointmentsPage =
-        document.getElementById(
-            "appointmentsPage"
-        );
+/* =====================================
+   DASHBOARD
+===================================== */
+
+const renderDashboardPage =
+    (): void => {
+
+        const dashboard =
+            document.getElementById(
+                "dashboardPage"
+            );
 
 
-    if (!appointmentsPage) {
-        return;
-    }
+        if (
+            !dashboard
+        ) {
+            return;
+        }
 
 
-    renderTopbar(
-        "Ajanvaraukset",
-        "Kalenteri",
-        {
-            action: {
-                id:
-                    "newAppointmentButton",
-
-                label:
-                    "+ Uusi ajanvaraus"
+        renderTopbar(
+            "Hallintapaneeli",
+            "EpiVet Admin",
+            {
+                showUser: true
             }
+        );
+
+
+        renderDashboard();
+    };
+
+
+/* =====================================
+   APPOINTMENTS
+===================================== */
+
+const renderAppointmentsPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "appointmentsPage"
+            );
+
+
+        if (
+            !page
+        ) {
+            return;
         }
-    );
 
 
-    renderAppointments();
-};
+        renderTopbar(
+            "Ajanvaraukset",
+            "Kalenteri",
+            {
+                action: {
+                    id:
+                        "newAppointmentButton",
 
-
-const renderCustomersPage = (): void => {
-    const customersPage =
-        document.getElementById(
-            "customersPage"
+                    label:
+                        "+ Uusi ajanvaraus"
+                }
+            }
         );
 
 
-    if (!customersPage) {
-        return;
-    }
+        renderAppointments();
+    };
 
 
-    renderTopbar(
-        "Asiakkaat",
-        "Potilaskortisto"
-    );
+/* =====================================
+   CUSTOMERS
+===================================== */
+
+const renderCustomersPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "customersPage"
+            );
 
 
-    renderCustomers();
-};
+        if (
+            !page
+        ) {
+            return;
+        }
 
 
-const renderVisitPage = (): void => {
-    const visitPage =
-        document.getElementById(
-            "visitPage"
+        renderTopbar(
+            "Asiakkaat",
+            "Potilaskortisto"
         );
 
 
-    if (!visitPage) {
-        return;
-    }
+        renderCustomers();
+    };
 
 
-    renderTopbar(
-        "Uusi käyntikertomus",
-        "Käyntikertomus"
-    );
+/* =====================================
+   OWNER
+===================================== */
+
+const renderOwnerPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "ownerPage"
+            );
 
 
-    renderVisit();
-};
+        if (
+            !page
+        ) {
+            return;
+        }
 
 
-const renderPrescriptionsPage = (): void => {
-    const prescriptionsPage =
-        document.getElementById(
-            "prescriptionsPage"
+        const owner =
+            getCurrentOwner();
+
+
+        if (
+            owner
+        ) {
+
+            renderTopbar(
+                owner.name,
+                "Potilaskortisto"
+            );
+
+        } else {
+
+            renderTopbar(
+                "Omistajaa ei löytynyt",
+                "Potilaskortisto"
+            );
+        }
+
+
+        renderOwner();
+    };
+
+
+/* =====================================
+   PATIENT
+===================================== */
+
+const renderPatientPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "patientPage"
+            );
+
+
+        if (
+            !page
+        ) {
+            return;
+        }
+
+
+        const context =
+            getCurrentPatientContext();
+
+
+        if (
+            context
+        ) {
+
+            renderTopbar(
+                context.patient.name,
+                "Potilaskortti",
+                {
+                    action: {
+                        id:
+                            "newPatientVisitButton",
+
+                        label:
+                            "+ Uusi käyntikertomus"
+                    }
+                }
+            );
+
+
+            const button =
+                document.getElementById(
+                    "newPatientVisitButton"
+                );
+
+
+            button
+                ?.addEventListener(
+                    "click",
+                    () => {
+
+                        window.location.href =
+                            `../Visit/visit.html?patientId=${context.patient.id}`;
+                    }
+                );
+
+        } else {
+
+            renderTopbar(
+                "Potilasta ei löytynyt",
+                "Potilaskortti"
+            );
+        }
+
+
+        renderPatient();
+    };
+
+
+/* =====================================
+   VISIT
+===================================== */
+
+const renderVisitPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "visitPage"
+            );
+
+
+        if (
+            !page
+        ) {
+            return;
+        }
+
+
+        renderTopbar(
+            "Uusi käyntikertomus",
+            "Käyntikertomus"
         );
 
 
-    if (!prescriptionsPage) {
-        return;
-    }
+        renderVisit();
+    };
 
 
-    /*
-        Vanhan EpiVet Adminin reseptisivulla
-        topbarissa ei ollut käyttäjäkorttia.
-    */
+/* =====================================
+   PRESCRIPTIONS
+===================================== */
 
-    renderTopbar(
-        "Reseptipyynnöt",
-        "Reseptit"
-    );
+const renderPrescriptionsPage =
+    (): void => {
 
-
-    renderPrescriptions();
-};
+        const page =
+            document.getElementById(
+                "prescriptionsPage"
+            );
 
 
-const initializeAdmin = (): void => {
-    renderLogin();
+        if (
+            !page
+        ) {
+            return;
+        }
 
-    renderAdminLayout();
 
-    renderDashboardPage();
+        renderTopbar(
+            "Reseptipyynnöt",
+            "Reseptit"
+        );
 
-    renderAppointmentsPage();
 
-    renderCustomersPage();
+        renderPrescriptions();
+    };
 
-    renderVisitPage();
 
-    renderPrescriptionsPage();
-};
+/* =====================================
+   INITIALIZE
+===================================== */
+
+const initializeAdmin =
+    (): void => {
+
+        renderLogin();
+
+        renderAdminLayout();
+
+        renderDashboardPage();
+
+        renderAppointmentsPage();
+
+        renderCustomersPage();
+
+        renderOwnerPage();
+
+        renderPatientPage();
+
+        renderVisitPage();
+
+        renderPrescriptionsPage();
+    };
 
 
 initializeAdmin();

@@ -9,8 +9,15 @@ import { renderTopbar } from "./components/topbar.js";
 import { renderDashboard } from "./components/dashboard/dashboard.js";
 import { renderAppointments } from "./components/appointments/appointments.js";
 import { renderCustomers } from "./components/customers/customers.js";
+import { renderOwner } from "./components/customers/owner.js";
+import { getCurrentOwner } from "./components/customers/ownerData.js";
+import { renderPatient } from "./components/customers/patient.js";
+import { getCurrentPatientContext } from "./components/customers/patientData.js";
 import { renderVisit } from "./components/visit/visit.js";
 import { renderPrescriptions } from "./components/prescriptions/prescriptions.js";
+/* =====================================
+   SHARED LAYOUT
+===================================== */
 const renderAdminLayout = () => {
     const sidebar = document.getElementById("adminSidebar");
     if (!sidebar) {
@@ -18,6 +25,9 @@ const renderAdminLayout = () => {
     }
     renderSidebar();
 };
+/* =====================================
+   DASHBOARD
+===================================== */
 const renderDashboardPage = () => {
     const dashboard = document.getElementById("dashboardPage");
     if (!dashboard) {
@@ -28,9 +38,12 @@ const renderDashboardPage = () => {
     });
     renderDashboard();
 };
+/* =====================================
+   APPOINTMENTS
+===================================== */
 const renderAppointmentsPage = () => {
-    const appointmentsPage = document.getElementById("appointmentsPage");
-    if (!appointmentsPage) {
+    const page = document.getElementById("appointmentsPage");
+    if (!page) {
         return;
     }
     renderTopbar("Ajanvaraukset", "Kalenteri", {
@@ -41,40 +54,95 @@ const renderAppointmentsPage = () => {
     });
     renderAppointments();
 };
+/* =====================================
+   CUSTOMERS
+===================================== */
 const renderCustomersPage = () => {
-    const customersPage = document.getElementById("customersPage");
-    if (!customersPage) {
+    const page = document.getElementById("customersPage");
+    if (!page) {
         return;
     }
     renderTopbar("Asiakkaat", "Potilaskortisto");
     renderCustomers();
 };
+/* =====================================
+   OWNER
+===================================== */
+const renderOwnerPage = () => {
+    const page = document.getElementById("ownerPage");
+    if (!page) {
+        return;
+    }
+    const owner = getCurrentOwner();
+    if (owner) {
+        renderTopbar(owner.name, "Potilaskortisto");
+    }
+    else {
+        renderTopbar("Omistajaa ei löytynyt", "Potilaskortisto");
+    }
+    renderOwner();
+};
+/* =====================================
+   PATIENT
+===================================== */
+const renderPatientPage = () => {
+    const page = document.getElementById("patientPage");
+    if (!page) {
+        return;
+    }
+    const context = getCurrentPatientContext();
+    if (context) {
+        renderTopbar(context.patient.name, "Potilaskortti", {
+            action: {
+                id: "newPatientVisitButton",
+                label: "+ Uusi käyntikertomus"
+            }
+        });
+        const button = document.getElementById("newPatientVisitButton");
+        button
+            ?.addEventListener("click", () => {
+            window.location.href =
+                `../Visit/visit.html?patientId=${context.patient.id}`;
+        });
+    }
+    else {
+        renderTopbar("Potilasta ei löytynyt", "Potilaskortti");
+    }
+    renderPatient();
+};
+/* =====================================
+   VISIT
+===================================== */
 const renderVisitPage = () => {
-    const visitPage = document.getElementById("visitPage");
-    if (!visitPage) {
+    const page = document.getElementById("visitPage");
+    if (!page) {
         return;
     }
     renderTopbar("Uusi käyntikertomus", "Käyntikertomus");
     renderVisit();
 };
+/* =====================================
+   PRESCRIPTIONS
+===================================== */
 const renderPrescriptionsPage = () => {
-    const prescriptionsPage = document.getElementById("prescriptionsPage");
-    if (!prescriptionsPage) {
+    const page = document.getElementById("prescriptionsPage");
+    if (!page) {
         return;
     }
-    /*
-        Vanhan EpiVet Adminin reseptisivulla
-        topbarissa ei ollut käyttäjäkorttia.
-    */
     renderTopbar("Reseptipyynnöt", "Reseptit");
     renderPrescriptions();
 };
+/* =====================================
+   INITIALIZE
+===================================== */
 const initializeAdmin = () => {
     renderLogin();
     renderAdminLayout();
     renderDashboardPage();
     renderAppointmentsPage();
     renderCustomersPage();
+    renderOwnerPage();
+    renderPatientPage();
     renderVisitPage();
     renderPrescriptionsPage();
 };

@@ -1,0 +1,126 @@
+/*
+    ADMIN TABLE
+
+    Admin-puolen yhteinen taulukkotyyli.
+*/
+
+
+/* =========================================
+   TABLE WRAPPER
+========================================= */
+
+.admin-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.admin-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: auto;
+}
+
+
+.admin-table th,
+.admin-table td {
+    padding:
+        16px 18px;
+
+    text-align: left;
+
+    vertical-align: middle;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.admin-table th {
+    background:
+        rgba(
+            16,
+            18,
+            14,
+            0.35
+        );
+
+    font-size: 0.68rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.9px;
+
+    color:
+        var(--sage);
+}
+
+
+.admin-table td {
+    font-size: 0.86rem;
+
+    line-height: 1.45;
+
+    color:
+        var(--sage-light);
+}
+
+
+.admin-table td strong {
+    color:
+        var(--off-white);
+}
+
+
+.admin-table tbody tr {
+    transition:
+        background 0.2s ease;
+}
+
+
+.admin-table tbody tr:hover {
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.03
+        );
+}
+
+
+.admin-table tbody
+tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .admin-table {
+        min-width: 700px;
+    }
+
+}

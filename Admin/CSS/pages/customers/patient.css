@@ -1,0 +1,384 @@
+/*
+    ADMIN PATIENT
+
+    Varsinaisen eläinpotilaan
+    potilaskorttinäkymä.
+
+    Potilaskortti kuuluu
+    Potilaskortisto-kokonaisuuteen.
+*/
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.admin-topbar
+.admin-button {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.patient-back-link {
+    display: inline-flex;
+
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   INFO CARDS
+========================================= */
+
+.admin-info-card {
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.admin-info-card:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-light);
+}
+
+
+/* =========================================
+   SECTION ACTIONS
+========================================= */
+
+.patient-section-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   VISIT HISTORY
+========================================= */
+
+.admin-section
+.admin-table-wrapper {
+    margin-top: 5px;
+}
+
+
+.admin-section
+.admin-table td:first-child {
+    white-space: nowrap;
+}
+
+
+.patient-table-link {
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font: inherit;
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color:
+        var(--camel);
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.patient-table-link:hover {
+    color:
+        var(--white);
+}
+
+
+.patient-table-link:focus-visible {
+    outline:
+        2px solid var(--sage);
+
+    outline-offset:
+        3px;
+}
+
+
+/* =========================================
+   EMPTY HISTORY
+========================================= */
+
+.patient-empty-history {
+    padding:
+        45px 25px;
+
+    text-align: center;
+}
+
+
+.patient-empty-history strong {
+    display: block;
+
+    margin-bottom: 7px;
+}
+
+
+.patient-empty-history p {
+    font-size: 0.82rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* =========================================
+   VISIT MODAL
+========================================= */
+
+.patient-modal-backdrop {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    padding: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(
+            5,
+            6,
+            4,
+            0.78
+        );
+}
+
+
+.patient-modal {
+    width:
+        min(
+            720px,
+            100%
+        );
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+}
+
+
+.patient-modal-header {
+    margin-bottom: 24px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.patient-modal-header h2 {
+    font-size: 1.6rem;
+
+    letter-spacing:
+        -1px;
+}
+
+
+.patient-modal-close {
+    width: 38px;
+    height: 38px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+
+    cursor: pointer;
+
+    font-size: 1.4rem;
+
+    color:
+        var(--off-white);
+}
+
+
+.patient-modal-close:hover {
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-light);
+}
+
+
+/* =========================================
+   VISIT DETAILS
+========================================= */
+
+.patient-visit-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap: 12px;
+}
+
+
+.patient-visit-text {
+    margin-top: 18px;
+
+    padding: 18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+}
+
+
+.patient-visit-text h3 {
+    margin-bottom: 10px;
+
+    font-size: 0.82rem;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.8px;
+
+    color:
+        var(--sage);
+}
+
+
+.patient-visit-text p {
+    line-height: 1.6;
+
+    white-space:
+        pre-wrap;
+
+    color:
+        var(--sage-light);
+}
+
+
+/* =========================================
+   NOT FOUND
+========================================= */
+
+.patient-not-found {
+    max-width: 600px;
+
+    margin:
+        80px auto;
+
+    padding: 35px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+
+    text-align: center;
+}
+
+
+.patient-not-found h2 {
+    margin-bottom: 10px;
+}
+
+
+.patient-not-found p {
+    margin-bottom: 24px;
+
+    color:
+        var(--sage);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .admin-topbar
+    .admin-button {
+        width: 100%;
+    }
+
+
+    .patient-section-actions {
+        width: 100%;
+
+        align-items:
+            stretch;
+
+        flex-direction:
+            column;
+    }
+
+
+    .patient-section-actions
+    .admin-button {
+        width: 100%;
+    }
+
+
+    .patient-visit-details {
+        grid-template-columns:
+            1fr;
+    }
+
+}
