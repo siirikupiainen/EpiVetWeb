@@ -40,17 +40,19 @@ import {
 } from "./components/visit/visit.js";
 
 
-const renderAdminLayout = (): void => {
+import {
+    renderPrescriptions
+} from "./components/prescriptions/prescriptions.js";
 
+
+const renderAdminLayout = (): void => {
     const sidebar =
         document.getElementById(
             "adminSidebar"
         );
 
 
-    if (
-        !sidebar
-    ) {
+    if (!sidebar) {
         return;
     }
 
@@ -60,22 +62,23 @@ const renderAdminLayout = (): void => {
 
 
 const renderDashboardPage = (): void => {
-
     const dashboard =
         document.getElementById(
             "dashboardPage"
         );
 
 
-    if (
-        !dashboard
-    ) {
+    if (!dashboard) {
         return;
     }
 
 
     renderTopbar(
-        "Hallintapaneeli"
+        "Hallintapaneeli",
+        "EpiVet Admin",
+        {
+            showUser: true
+        }
     );
 
 
@@ -84,16 +87,13 @@ const renderDashboardPage = (): void => {
 
 
 const renderAppointmentsPage = (): void => {
-
     const appointmentsPage =
         document.getElementById(
             "appointmentsPage"
         );
 
 
-    if (
-        !appointmentsPage
-    ) {
+    if (!appointmentsPage) {
         return;
     }
 
@@ -102,11 +102,13 @@ const renderAppointmentsPage = (): void => {
         "Ajanvaraukset",
         "Kalenteri",
         {
-            id:
-                "newAppointmentButton",
+            action: {
+                id:
+                    "newAppointmentButton",
 
-            label:
-                "+ Uusi ajanvaraus"
+                label:
+                    "+ Uusi ajanvaraus"
+            }
         }
     );
 
@@ -116,16 +118,13 @@ const renderAppointmentsPage = (): void => {
 
 
 const renderCustomersPage = (): void => {
-
     const customersPage =
         document.getElementById(
             "customersPage"
         );
 
 
-    if (
-        !customersPage
-    ) {
+    if (!customersPage) {
         return;
     }
 
@@ -141,16 +140,13 @@ const renderCustomersPage = (): void => {
 
 
 const renderVisitPage = (): void => {
-
     const visitPage =
         document.getElementById(
             "visitPage"
         );
 
 
-    if (
-        !visitPage
-    ) {
+    if (!visitPage) {
         return;
     }
 
@@ -165,8 +161,34 @@ const renderVisitPage = (): void => {
 };
 
 
-const initializeAdmin = (): void => {
+const renderPrescriptionsPage = (): void => {
+    const prescriptionsPage =
+        document.getElementById(
+            "prescriptionsPage"
+        );
 
+
+    if (!prescriptionsPage) {
+        return;
+    }
+
+
+    /*
+        Vanhan EpiVet Adminin reseptisivulla
+        topbarissa ei ollut käyttäjäkorttia.
+    */
+
+    renderTopbar(
+        "Reseptipyynnöt",
+        "Reseptit"
+    );
+
+
+    renderPrescriptions();
+};
+
+
+const initializeAdmin = (): void => {
     renderLogin();
 
     renderAdminLayout();
@@ -178,6 +200,8 @@ const initializeAdmin = (): void => {
     renderCustomersPage();
 
     renderVisitPage();
+
+    renderPrescriptionsPage();
 };
 
 

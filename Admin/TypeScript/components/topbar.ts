@@ -2,6 +2,11 @@
     ADMIN TOPBAR
 
     Luo Admin-puolen yhteisen yläpalkin.
+
+    Topbar voi näyttää joko:
+    - käyttäjätiedot
+    - sivukohtaisen toimintopainikkeen
+    - tai pelkän otsikkoalueen
 */
 
 
@@ -15,6 +20,12 @@ interface AdminUser {
 interface TopbarAction {
     id: string;
     label: string;
+}
+
+
+interface TopbarOptions {
+    action?: TopbarAction;
+    showUser?: boolean;
 }
 
 
@@ -42,35 +53,50 @@ const getCurrentDate = (): string => {
 
 const createUser = (): HTMLDivElement => {
     const user =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     user.className =
         "admin-user";
 
 
     const avatar =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     avatar.className =
         "admin-user-avatar";
+
 
     avatar.textContent =
         currentUser.initials;
 
 
     const details =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     const name =
-        document.createElement("strong");
+        document.createElement(
+            "strong"
+        );
+
 
     name.textContent =
         currentUser.name;
 
 
     const role =
-        document.createElement("span");
+        document.createElement(
+            "span"
+        );
+
 
     role.textContent =
         currentUser.role;
@@ -96,16 +122,22 @@ const createActionButton = (
     action: TopbarAction
 ): HTMLButtonElement => {
     const button =
-        document.createElement("button");
+        document.createElement(
+            "button"
+        );
+
 
     button.type =
         "button";
 
+
     button.id =
         action.id;
 
+
     button.className =
         "admin-button admin-button-primary";
+
 
     button.textContent =
         action.label;
@@ -118,7 +150,7 @@ const createActionButton = (
 export const renderTopbar = (
     title: string,
     eyebrow = "EpiVet Admin",
-    action?: TopbarAction
+    options: TopbarOptions = {}
 ): void => {
     const target =
         document.getElementById(
@@ -132,38 +164,54 @@ export const renderTopbar = (
 
 
     const header =
-        document.createElement("header");
+        document.createElement(
+            "header"
+        );
+
 
     header.className =
         "admin-topbar";
 
 
     const heading =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     const eyebrowElement =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
+
 
     eyebrowElement.className =
         "admin-eyebrow";
+
 
     eyebrowElement.textContent =
         eyebrow;
 
 
     const titleElement =
-        document.createElement("h1");
+        document.createElement(
+            "h1"
+        );
+
 
     titleElement.textContent =
         title;
 
 
     const date =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
+
 
     date.className =
         "admin-date";
+
 
     date.textContent =
         getCurrentDate();
@@ -176,14 +224,24 @@ export const renderTopbar = (
     );
 
 
-    if (action) {
-        header.append(
-            heading,
-            createActionButton(action)
+    header.appendChild(
+        heading
+    );
+
+
+    if (
+        options.action
+    ) {
+        header.appendChild(
+            createActionButton(
+                options.action
+            )
         );
-    } else {
-        header.append(
-            heading,
+
+    } else if (
+        options.showUser
+    ) {
+        header.appendChild(
             createUser()
         );
     }

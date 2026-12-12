@@ -1,0 +1,972 @@
+/*
+    ADMIN PRESCRIPTIONS
+
+    Ulkoasu perustuu alkuperäiseen
+    EpiVet Admin -reseptipyyntösivuun.
+*/
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.admin-page-heading {
+    margin-bottom: 28px;
+}
+
+
+.admin-page-heading .admin-eyebrow {
+    margin-bottom: 10px;
+}
+
+
+.admin-page-heading h2 {
+    margin: 0 0 10px;
+
+    font-size: 1.65rem;
+
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+}
+
+
+.admin-page-heading
+p:not(.admin-eyebrow) {
+    max-width: 760px;
+
+    margin: 0;
+
+    font-size: 0.88rem;
+
+    line-height: 1.55;
+
+    color: var(--sage-light);
+}
+
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.prescription-toolbar {
+    margin-bottom: 28px;
+}
+
+
+.prescription-filter-buttons {
+    display: inline-flex;
+
+    padding: 4px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 10px;
+
+    background: var(--surface);
+}
+
+
+.prescription-filter-button {
+    padding:
+        9px 14px;
+
+    border: 0;
+
+    border-radius: 7px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 0.78rem;
+
+    font-weight: 700;
+
+    color: var(--sage);
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.prescription-filter-button:hover {
+    color: var(--white);
+}
+
+
+.prescription-filter-button.active {
+    background: var(--green-dark);
+
+    color: var(--white);
+}
+
+
+/* =========================================
+   COLUMN HEADERS
+========================================= */
+
+.prescription-list-head {
+    padding:
+        0 20px 11px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.05fr
+        1.05fr
+        1.05fr
+        0.75fr
+        0.75fr
+        0.9fr;
+
+    gap: 18px;
+}
+
+
+.prescription-list-head span {
+    font-size: 0.65rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    color: var(--sage);
+}
+
+
+/* =========================================
+   LIST
+========================================= */
+
+.prescription-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.prescription-list-card {
+    position: relative;
+
+    width: 100%;
+
+    padding:
+        18px 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.05fr
+        1.05fr
+        1.05fr
+        0.75fr
+        0.75fr
+        0.9fr;
+
+    align-items: center;
+
+    gap: 18px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background: var(--surface);
+
+    color:
+        var(--off-white);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.prescription-list-card:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-light);
+}
+
+
+.prescription-list-card:focus-visible {
+    outline:
+        2px solid var(--olive);
+
+    outline-offset: 2px;
+}
+
+
+.prescription-card-column {
+    min-width: 0;
+}
+
+
+.prescription-card-column strong {
+    display: block;
+
+    overflow: hidden;
+
+    font-size: 0.88rem;
+
+    color: var(--off-white);
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+
+.prescription-card-sub {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 0.72rem;
+
+    color: var(--sage);
+}
+
+
+/* =========================================
+   NEW BADGE
+========================================= */
+
+.prescription-new-badge {
+    position: absolute;
+
+    top: 7px;
+    right: 9px;
+
+    padding:
+        3px 7px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(146, 102, 57, 0.32);
+
+    font-size: 0.58rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    color: #e0b685;
+}
+
+
+/* =========================================
+   STATUS / DECISION
+========================================= */
+
+.prescription-status,
+.prescription-decision {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    padding:
+        6px 9px;
+
+    border-radius: 999px;
+
+    font-size: 0.66rem;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+.prescription-status-pending {
+    background:
+        rgba(146, 102, 57, 0.22);
+
+    color: #e0b685;
+}
+
+
+.prescription-status-processing {
+    background:
+        rgba(92, 75, 112, 0.42);
+
+    color: #c6b2dc;
+}
+
+
+.prescription-status-completed {
+    background:
+        rgba(103, 108, 75, 0.36);
+
+    color: var(--sage-light);
+}
+
+
+.prescription-decision-pending {
+    background:
+        rgba(166, 138, 100, 0.15);
+
+    color: var(--sand);
+}
+
+
+.prescription-decision-approved {
+    background:
+        rgba(68, 108, 67, 0.35);
+
+    color: #b9d7b3;
+}
+
+
+.prescription-decision-rejected {
+    background:
+        rgba(135, 47, 47, 0.25);
+
+    color: #e0aaa5;
+}
+
+
+/* =========================================
+   EMPTY
+========================================= */
+
+.prescription-empty {
+    padding: 40px 25px;
+
+    border:
+        1px dashed var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--surface);
+
+    text-align: center;
+}
+
+
+.prescription-empty strong {
+    display: block;
+
+    margin-bottom: 7px;
+}
+
+
+.prescription-empty p {
+    font-size: 0.8rem;
+
+    color: var(--sage);
+}
+
+
+.prescription-hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   MODAL BACKDROP
+========================================= */
+
+.prescription-modal-backdrop {
+    position: fixed;
+
+    inset: 0;
+
+    padding: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(5, 6, 4, 0.82);
+
+    z-index: 1000;
+}
+
+
+/* =========================================
+   MODALS
+========================================= */
+
+.prescription-modal,
+.rejection-modal {
+    width: 100%;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    background: var(--surface);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0, 0, 0, 0.45);
+}
+
+
+.prescription-modal {
+    max-width: 820px;
+}
+
+
+.rejection-modal {
+    max-width: 560px;
+}
+
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.prescription-modal-header {
+    margin-bottom: 25px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.prescription-modal-header h2 {
+    font-size: 1.65rem;
+
+    letter-spacing: -1px;
+}
+
+
+.prescription-modal-close {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 1.5rem;
+
+    color: var(--sage-light);
+}
+
+
+.prescription-modal-close:hover {
+    background:
+        rgba(255, 255, 255, 0.04);
+
+    color: var(--white);
+}
+
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.prescription-summary {
+    margin-bottom: 16px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap: 12px;
+}
+
+
+.prescription-summary > div {
+    padding: 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: var(--bg);
+}
+
+
+.prescription-summary span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 0.67rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    color: var(--sage);
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.prescription-timeline {
+    margin-bottom: 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 10px;
+}
+
+
+.prescription-timeline-item {
+    padding: 14px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        rgba(16, 18, 14, 0.65);
+}
+
+
+.prescription-timeline-item span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.7px;
+
+    color: var(--sage);
+}
+
+
+.prescription-timeline-item strong {
+    font-size: 0.82rem;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.prescription-modal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap: 12px;
+}
+
+
+.prescription-detail {
+    min-height: 88px;
+
+    padding: 16px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: var(--bg);
+}
+
+
+.prescription-detail-full {
+    grid-column:
+        1 / -1;
+}
+
+
+.prescription-detail span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 0.67rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    color: var(--sage);
+}
+
+
+.prescription-detail strong {
+    display: block;
+
+    font-size: 0.9rem;
+
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+}
+
+
+/* =========================================
+   PATIENT CONNECTION
+========================================= */
+
+.prescription-patient-link-wrap {
+    grid-column:
+        1 / -1;
+
+    margin-top: -2px;
+
+    padding:
+        0 4px 4px;
+}
+
+
+.prescription-patient-link-wrap span,
+.prescription-patient-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    color: var(--camel);
+
+    text-decoration: none;
+}
+
+
+.prescription-patient-link:hover {
+    color: var(--off-white);
+}
+
+
+/* =========================================
+   REJECTION
+========================================= */
+
+.prescription-rejection {
+    border-color:
+        rgba(180, 80, 80, 0.28);
+
+    background:
+        rgba(135, 47, 47, 0.10);
+}
+
+
+.prescription-rejection strong {
+    color: #e0aaa5;
+}
+
+
+/* =========================================
+   FEE
+========================================= */
+
+.prescription-fee-info {
+    margin-top: 18px;
+
+    padding: 16px;
+
+    border-left:
+        3px solid var(--camel);
+
+    background:
+        rgba(166, 138, 100, 0.08);
+}
+
+
+.prescription-fee-info strong {
+    display: block;
+
+    margin-bottom: 4px;
+}
+
+
+.prescription-fee-info p {
+    font-size: 0.8rem;
+
+    line-height: 1.5;
+
+    color: var(--sage-light);
+}
+
+
+.prescription-fee-info small {
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 0.67rem;
+
+    line-height: 1.4;
+
+    color: var(--sage);
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.prescription-modal-actions {
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+.prescription-reject-button {
+    border-color:
+        rgba(180, 80, 80, 0.32);
+
+    color: #e0aaa5;
+}
+
+
+.prescription-reject-confirm {
+    background: #6d3936;
+
+    color: #ffffff;
+}
+
+
+.prescription-reject-confirm:hover {
+    background: #81433f;
+}
+
+
+/* =========================================
+   REJECTION FORM
+========================================= */
+
+.rejection-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+    color: var(--sage-light);
+}
+
+
+.rejection-textarea {
+    width: 100%;
+
+    padding: 14px;
+
+    resize: vertical;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: var(--bg);
+
+    color: var(--off-white);
+
+    line-height: 1.5;
+}
+
+
+.rejection-textarea:focus {
+    border-color: #9b6762;
+}
+
+
+.rejection-textarea::placeholder {
+    color:
+        rgba(
+            194,
+            197,
+            170,
+            0.45
+        );
+}
+
+
+.rejection-error {
+    min-height: 20px;
+
+    margin-top: 8px;
+
+    font-size: 0.75rem;
+
+    color: var(--error);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .prescription-list-head {
+        display: none;
+    }
+
+
+    .prescription-list-card {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .admin-page-heading {
+        margin-bottom: 22px;
+    }
+
+
+    .prescription-toolbar {
+        margin-bottom: 22px;
+    }
+
+
+    .prescription-filter-buttons {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+
+    .prescription-filter-button {
+        white-space: nowrap;
+    }
+
+
+    .prescription-list-card {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .prescription-modal-backdrop {
+        padding: 15px;
+    }
+
+
+    .prescription-modal,
+    .rejection-modal {
+        padding: 22px;
+    }
+
+
+    .prescription-summary,
+    .prescription-timeline,
+    .prescription-modal-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .prescription-detail-full,
+    .prescription-patient-link-wrap {
+        grid-column:
+            auto;
+    }
+
+
+    .prescription-modal-actions {
+        flex-direction:
+            column;
+    }
+
+
+    .prescription-modal-actions
+    .admin-button {
+        width: 100%;
+    }
+
+}

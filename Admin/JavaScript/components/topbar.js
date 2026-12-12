@@ -2,6 +2,11 @@
     ADMIN TOPBAR
 
     Luo Admin-puolen yhteisen yläpalkin.
+
+    Topbar voi näyttää joko:
+    - käyttäjätiedot
+    - sivukohtaisen toimintopainikkeen
+    - tai pelkän otsikkoalueen
 */
 const currentUser = {
     name: "Erno Miettinen",
@@ -48,7 +53,7 @@ const createActionButton = (action) => {
         action.label;
     return button;
 };
-export const renderTopbar = (title, eyebrow = "EpiVet Admin", action) => {
+export const renderTopbar = (title, eyebrow = "EpiVet Admin", options = {}) => {
     const target = document.getElementById("adminTopbar");
     if (!target) {
         return;
@@ -71,11 +76,12 @@ export const renderTopbar = (title, eyebrow = "EpiVet Admin", action) => {
     date.textContent =
         getCurrentDate();
     heading.append(eyebrowElement, titleElement, date);
-    if (action) {
-        header.append(heading, createActionButton(action));
+    header.appendChild(heading);
+    if (options.action) {
+        header.appendChild(createActionButton(options.action));
     }
-    else {
-        header.append(heading, createUser());
+    else if (options.showUser) {
+        header.appendChild(createUser());
     }
     target.appendChild(header);
 };

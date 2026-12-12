@@ -10,6 +10,7 @@ import { renderDashboard } from "./components/dashboard/dashboard.js";
 import { renderAppointments } from "./components/appointments/appointments.js";
 import { renderCustomers } from "./components/customers/customers.js";
 import { renderVisit } from "./components/visit/visit.js";
+import { renderPrescriptions } from "./components/prescriptions/prescriptions.js";
 const renderAdminLayout = () => {
     const sidebar = document.getElementById("adminSidebar");
     if (!sidebar) {
@@ -22,7 +23,9 @@ const renderDashboardPage = () => {
     if (!dashboard) {
         return;
     }
-    renderTopbar("Hallintapaneeli");
+    renderTopbar("Hallintapaneeli", "EpiVet Admin", {
+        showUser: true
+    });
     renderDashboard();
 };
 const renderAppointmentsPage = () => {
@@ -31,8 +34,10 @@ const renderAppointmentsPage = () => {
         return;
     }
     renderTopbar("Ajanvaraukset", "Kalenteri", {
-        id: "newAppointmentButton",
-        label: "+ Uusi ajanvaraus"
+        action: {
+            id: "newAppointmentButton",
+            label: "+ Uusi ajanvaraus"
+        }
     });
     renderAppointments();
 };
@@ -52,6 +57,18 @@ const renderVisitPage = () => {
     renderTopbar("Uusi käyntikertomus", "Käyntikertomus");
     renderVisit();
 };
+const renderPrescriptionsPage = () => {
+    const prescriptionsPage = document.getElementById("prescriptionsPage");
+    if (!prescriptionsPage) {
+        return;
+    }
+    /*
+        Vanhan EpiVet Adminin reseptisivulla
+        topbarissa ei ollut käyttäjäkorttia.
+    */
+    renderTopbar("Reseptipyynnöt", "Reseptit");
+    renderPrescriptions();
+};
 const initializeAdmin = () => {
     renderLogin();
     renderAdminLayout();
@@ -59,5 +76,6 @@ const initializeAdmin = () => {
     renderAppointmentsPage();
     renderCustomersPage();
     renderVisitPage();
+    renderPrescriptionsPage();
 };
 initializeAdmin();
