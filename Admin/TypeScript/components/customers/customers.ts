@@ -3,6 +3,9 @@
 
     Potilaskortiston asiakaslista,
     haku ja uuden asiakkaan lisääminen.
+
+    Asiakkaan klikkaaminen avaa suoraan
+    omistajan oman korttinäkymän.
 */
 
 
@@ -12,8 +15,7 @@ import {
 
 
 import type {
-    Customer,
-    PetSummary
+    Customer
 } from "./customersData.js";
 
 
@@ -29,7 +31,7 @@ import {
 
 
 /* =====================================
-   NAVIGATION
+   OWNER NAVIGATION
 ===================================== */
 
 const openOwner = (
@@ -38,424 +40,6 @@ const openOwner = (
 
     window.location.href =
         `owner.html?ownerId=${owner.id}`;
-};
-
-
-const openPatient = (
-    pet: PetSummary
-): void => {
-
-    window.location.href =
-        `patient.html?patientId=${pet.id}`;
-};
-
-
-/* =====================================
-   CUSTOMER PREVIEW
-===================================== */
-
-const openCustomerPreview = (
-    customer: Customer
-): void => {
-
-    const backdrop =
-        document.createElement(
-            "div"
-        );
-
-
-    backdrop.className =
-        "customer-modal-backdrop";
-
-
-    const modal =
-        document.createElement(
-            "div"
-        );
-
-
-    modal.className =
-        "customer-modal";
-
-
-    modal.setAttribute(
-        "role",
-        "dialog"
-    );
-
-
-    modal.setAttribute(
-        "aria-modal",
-        "true"
-    );
-
-
-    const close =
-        (): void => {
-
-            backdrop.remove();
-        };
-
-
-    const header =
-        document.createElement(
-            "div"
-        );
-
-
-    header.className =
-        "customer-modal-header";
-
-
-    const headingContainer =
-        document.createElement(
-            "div"
-        );
-
-
-    const eyebrow =
-        document.createElement(
-            "p"
-        );
-
-
-    eyebrow.className =
-        "admin-eyebrow";
-
-
-    eyebrow.textContent =
-        "Asiakas";
-
-
-    const heading =
-        document.createElement(
-            "h2"
-        );
-
-
-    heading.textContent =
-        customer.name;
-
-
-    headingContainer.append(
-        eyebrow,
-        heading
-    );
-
-
-    const closeButton =
-        document.createElement(
-            "button"
-        );
-
-
-    closeButton.type =
-        "button";
-
-
-    closeButton.className =
-        "customer-modal-close";
-
-
-    closeButton.textContent =
-        "×";
-
-
-    closeButton.setAttribute(
-        "aria-label",
-        "Sulje"
-    );
-
-
-    closeButton.addEventListener(
-        "click",
-        close
-    );
-
-
-    header.append(
-        headingContainer,
-        closeButton
-    );
-
-
-    const information =
-        document.createElement(
-            "div"
-        );
-
-
-    information.className =
-        "customer-preview-grid";
-
-
-    const values = [
-        [
-            "Puhelin",
-            customer.phone
-        ],
-        [
-            "Sähköposti",
-            customer.email
-        ],
-        [
-            "Osoite",
-            customer.address
-        ],
-        [
-            "Lemmikkejä",
-            String(
-                customer.pets.length
-            )
-        ]
-    ];
-
-
-    values.forEach(
-        (
-            [
-                labelText,
-                valueText
-            ]
-        ) => {
-
-            const card =
-                document.createElement(
-                    "div"
-                );
-
-
-            card.className =
-                "customer-preview-card";
-
-
-            const label =
-                document.createElement(
-                    "span"
-                );
-
-
-            label.textContent =
-                labelText;
-
-
-            const value =
-                document.createElement(
-                    "strong"
-                );
-
-
-            value.textContent =
-                valueText;
-
-
-            card.append(
-                label,
-                value
-            );
-
-
-            information.appendChild(
-                card
-            );
-        }
-    );
-
-
-    /* OWNER BUTTON */
-
-    const ownerActions =
-        document.createElement(
-            "div"
-        );
-
-
-    ownerActions.className =
-        "customer-preview-owner-actions";
-
-
-    const openOwnerButton =
-        document.createElement(
-            "button"
-        );
-
-
-    openOwnerButton.type =
-        "button";
-
-
-    openOwnerButton.className =
-        "admin-button admin-button-secondary";
-
-
-    openOwnerButton.textContent =
-        "Avaa omistajakortti";
-
-
-    openOwnerButton.addEventListener(
-        "click",
-        () => {
-
-            openOwner(
-                customer
-            );
-        }
-    );
-
-
-    ownerActions.appendChild(
-        openOwnerButton
-    );
-
-
-    /* PETS */
-
-    const petsHeading =
-        document.createElement(
-            "h3"
-        );
-
-
-    petsHeading.className =
-        "customer-preview-pets-heading";
-
-
-    petsHeading.textContent =
-        "Lemmikit";
-
-
-    const pets =
-        document.createElement(
-            "div"
-        );
-
-
-    pets.className =
-        "customer-preview-pets";
-
-
-    customer.pets.forEach(
-        (pet) => {
-
-            const card =
-                document.createElement(
-                    "button"
-                );
-
-
-            card.type =
-                "button";
-
-
-            card.className =
-                "customer-preview-pet customer-preview-pet-button";
-
-
-            const name =
-                document.createElement(
-                    "strong"
-                );
-
-
-            name.textContent =
-                pet.name;
-
-
-            const species =
-                document.createElement(
-                    "span"
-                );
-
-
-            species.textContent =
-                pet.species;
-
-
-            const action =
-                document.createElement(
-                    "span"
-                );
-
-
-            action.className =
-                "customer-preview-pet-action";
-
-
-            action.textContent =
-                "Avaa potilaskortti →";
-
-
-            card.append(
-                name,
-                species,
-                action
-            );
-
-
-            card.addEventListener(
-                "click",
-                () => {
-
-                    openPatient(
-                        pet
-                    );
-                }
-            );
-
-
-            pets.appendChild(
-                card
-            );
-        }
-    );
-
-
-    const notice =
-        document.createElement(
-            "p"
-        );
-
-
-    notice.className =
-        "customer-preview-notice";
-
-
-    notice.textContent =
-        "Valitse omistajakortti tai lemmikin potilaskortti.";
-
-
-    modal.append(
-        header,
-        information,
-        ownerActions,
-        petsHeading,
-        pets,
-        notice
-    );
-
-
-    backdrop.appendChild(
-        modal
-    );
-
-
-    backdrop.addEventListener(
-        "click",
-        (event) => {
-
-            if (
-                event.target
-                === backdrop
-            ) {
-                close();
-            }
-        }
-    );
-
-
-    document.body.appendChild(
-        backdrop
-    );
 };
 
 
@@ -478,6 +62,10 @@ export const renderCustomers =
             return;
         }
 
+
+        /* =====================================
+           PAGE HEADING
+        ===================================== */
 
         const heading =
             document.createElement(
@@ -529,6 +117,10 @@ export const renderCustomers =
             description
         );
 
+
+        /* =====================================
+           TOOLBAR
+        ===================================== */
 
         const toolbar =
             document.createElement(
@@ -624,6 +216,10 @@ export const renderCustomers =
         );
 
 
+        /* =====================================
+           COLUMN HEADERS
+        ===================================== */
+
         const listHead =
             document.createElement(
                 "div"
@@ -659,6 +255,10 @@ export const renderCustomers =
         );
 
 
+        /* =====================================
+           CUSTOMER LIST
+        ===================================== */
+
         const list =
             document.createElement(
                 "section"
@@ -668,6 +268,10 @@ export const renderCustomers =
         list.className =
             "customers-list";
 
+
+        /* =====================================
+           EMPTY STATE
+        ===================================== */
 
         const empty =
             document.createElement(
@@ -705,6 +309,10 @@ export const renderCustomers =
         );
 
 
+        /* =====================================
+           DEVELOPMENT WARNING
+        ===================================== */
+
         const warning =
             document.createElement(
                 "div"
@@ -741,6 +349,10 @@ export const renderCustomers =
         );
 
 
+        /* =====================================
+           PAGE
+        ===================================== */
+
         page.append(
             heading,
             toolbar,
@@ -750,6 +362,10 @@ export const renderCustomers =
             warning
         );
 
+
+        /* =====================================
+           REFRESH LIST
+        ===================================== */
 
         const refresh =
             (): void => {
@@ -765,16 +381,24 @@ export const renderCustomers =
                     list,
                     empty,
                     filtered,
-                    openCustomerPreview
+                    openOwner
                 );
             };
 
+
+        /* =====================================
+           SEARCH
+        ===================================== */
 
         searchInput.addEventListener(
             "input",
             refresh
         );
 
+
+        /* =====================================
+           ADD CUSTOMER
+        ===================================== */
 
         addButton.addEventListener(
             "click",
@@ -786,6 +410,10 @@ export const renderCustomers =
             }
         );
 
+
+        /* =====================================
+           INITIAL RENDER
+        ===================================== */
 
         refresh();
     };

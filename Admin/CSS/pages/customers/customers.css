@@ -2,11 +2,14 @@
     ADMIN CUSTOMERS
 
     Potilaskortiston asiakaslistan,
-    haun ja asiakasmodalien tyylit.
+    haun ja uuden asiakkaan
+    lisäämisen tyylit.
 */
 
 
-/* PAGE HEADING */
+/* =========================================
+   PAGE HEADING
+========================================= */
 
 .customers-heading {
     margin-bottom: 30px;
@@ -22,7 +25,8 @@
 }
 
 
-.customers-heading > p:not(.admin-eyebrow) {
+.customers-heading
+> p:not(.admin-eyebrow) {
     max-width: 720px;
 
     line-height: 1.5;
@@ -32,7 +36,9 @@
 }
 
 
-/* TOOLBAR */
+/* =========================================
+   TOOLBAR
+========================================= */
 
 .customers-toolbar {
     margin-bottom: 24px;
@@ -46,7 +52,9 @@
 }
 
 
-/* SEARCH */
+/* =========================================
+   SEARCH
+========================================= */
 
 .customers-search {
     width: 100%;
@@ -124,7 +132,9 @@
 }
 
 
-/* COLUMN HEADERS */
+/* =========================================
+   COLUMN HEADERS
+========================================= */
 
 .customers-list-head {
     padding:
@@ -156,7 +166,9 @@
 }
 
 
-/* LIST */
+/* =========================================
+   LIST
+========================================= */
 
 .customers-list {
     display: flex;
@@ -167,7 +179,9 @@
 }
 
 
-/* CUSTOMER CARD */
+/* =========================================
+   CUSTOMER CARD
+========================================= */
 
 .customer-card {
     width: 100%;
@@ -236,7 +250,9 @@
 }
 
 
-/* COLUMNS */
+/* =========================================
+   COLUMNS
+========================================= */
 
 .customer-card-column {
     min-width: 0;
@@ -281,7 +297,9 @@
 }
 
 
-/* PET BADGES */
+/* =========================================
+   PET BADGES
+========================================= */
 
 .customer-pets {
     display: flex;
@@ -324,7 +342,9 @@
 }
 
 
-/* EMPTY */
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .customers-empty {
     padding:
@@ -365,7 +385,9 @@
 }
 
 
-/* MODAL */
+/* =========================================
+   NEW CUSTOMER MODAL
+========================================= */
 
 .customer-modal-backdrop {
     position: fixed;
@@ -445,10 +467,25 @@
     cursor: pointer;
 
     font-size: 1.4rem;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
 
-/* NEW CUSTOMER FORM */
+.customer-modal-close:hover {
+    border-color:
+        var(--border-strong);
+
+    background:
+        var(--surface-light);
+}
+
+
+/* =========================================
+   NEW CUSTOMER FORM
+========================================= */
 
 .customer-form {
     display: grid;
@@ -456,7 +493,10 @@
     grid-template-columns:
         repeat(
             2,
-            minmax(0, 1fr)
+            minmax(
+                0,
+                1fr
+            )
         );
 
     gap: 12px;
@@ -536,14 +576,21 @@
 
     color:
         var(--off-white);
+
+    font: inherit;
 }
 
 
-.customer-form-field input:focus {
+.customer-form-field
+input:focus {
     border-color:
         var(--olive);
 }
 
+
+/* =========================================
+   MODAL ACTIONS
+========================================= */
 
 .customer-modal-actions {
     margin-top: 10px;
@@ -556,130 +603,9 @@
 }
 
 
-/* CUSTOMER PREVIEW */
-
-.customer-preview-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(0, 1fr)
-        );
-
-    gap: 12px;
-}
-
-
-.customer-preview-card {
-    padding: 16px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-}
-
-
-.customer-preview-card span {
-    display: block;
-
-    margin-bottom: 6px;
-
-    font-size: 0.67rem;
-
-    font-weight: 800;
-
-    text-transform: uppercase;
-
-    color:
-        var(--sage);
-}
-
-
-.customer-preview-card strong {
-    overflow-wrap:
-        anywhere;
-}
-
-
-.customer-preview-pets-heading {
-    margin-top: 24px;
-    margin-bottom: 12px;
-}
-
-
-.customer-preview-pets {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(0, 1fr)
-        );
-
-    gap: 10px;
-}
-
-
-.customer-preview-pet {
-    padding: 15px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-}
-
-
-.customer-preview-pet strong,
-.customer-preview-pet span {
-    display: block;
-}
-
-
-.customer-preview-pet span {
-    margin-top: 4px;
-
-    font-size: 0.75rem;
-
-    color:
-        var(--sage);
-}
-
-
-.customer-preview-notice {
-    margin-top: 24px;
-
-    padding: 14px;
-
-    border-left:
-        3px solid var(--camel);
-
-    background:
-        rgba(
-            166,
-            138,
-            100,
-            0.08
-        );
-
-    font-size: 0.8rem;
-
-    line-height: 1.5;
-
-    color:
-        var(--sage-light);
-}
-
-
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 1050px) {
 
@@ -692,7 +618,10 @@
         grid-template-columns:
             repeat(
                 2,
-                minmax(0, 1fr)
+                minmax(
+                    0,
+                    1fr
+                )
             );
     }
 
@@ -711,8 +640,7 @@
 
 
     .customers-search {
-        max-width:
-            none;
+        max-width: none;
     }
 
 
@@ -728,9 +656,7 @@
     }
 
 
-    .customer-form,
-    .customer-preview-grid,
-    .customer-preview-pets {
+    .customer-form {
         grid-template-columns:
             1fr;
     }

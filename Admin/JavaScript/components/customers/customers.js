@@ -3,154 +3,19 @@
 
     Potilaskortiston asiakaslista,
     haku ja uuden asiakkaan lisääminen.
+
+    Asiakkaan klikkaaminen avaa suoraan
+    omistajan oman korttinäkymän.
 */
 import { customers } from "./customersData.js";
 import { filterCustomers, renderCustomerList } from "./customersList.js";
 import { openNewCustomerModal } from "./customersModal.js";
 /* =====================================
-   NAVIGATION
+   OWNER NAVIGATION
 ===================================== */
 const openOwner = (owner) => {
     window.location.href =
         `owner.html?ownerId=${owner.id}`;
-};
-const openPatient = (pet) => {
-    window.location.href =
-        `patient.html?patientId=${pet.id}`;
-};
-/* =====================================
-   CUSTOMER PREVIEW
-===================================== */
-const openCustomerPreview = (customer) => {
-    const backdrop = document.createElement("div");
-    backdrop.className =
-        "customer-modal-backdrop";
-    const modal = document.createElement("div");
-    modal.className =
-        "customer-modal";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    const close = () => {
-        backdrop.remove();
-    };
-    const header = document.createElement("div");
-    header.className =
-        "customer-modal-header";
-    const headingContainer = document.createElement("div");
-    const eyebrow = document.createElement("p");
-    eyebrow.className =
-        "admin-eyebrow";
-    eyebrow.textContent =
-        "Asiakas";
-    const heading = document.createElement("h2");
-    heading.textContent =
-        customer.name;
-    headingContainer.append(eyebrow, heading);
-    const closeButton = document.createElement("button");
-    closeButton.type =
-        "button";
-    closeButton.className =
-        "customer-modal-close";
-    closeButton.textContent =
-        "×";
-    closeButton.setAttribute("aria-label", "Sulje");
-    closeButton.addEventListener("click", close);
-    header.append(headingContainer, closeButton);
-    const information = document.createElement("div");
-    information.className =
-        "customer-preview-grid";
-    const values = [
-        [
-            "Puhelin",
-            customer.phone
-        ],
-        [
-            "Sähköposti",
-            customer.email
-        ],
-        [
-            "Osoite",
-            customer.address
-        ],
-        [
-            "Lemmikkejä",
-            String(customer.pets.length)
-        ]
-    ];
-    values.forEach(([labelText, valueText]) => {
-        const card = document.createElement("div");
-        card.className =
-            "customer-preview-card";
-        const label = document.createElement("span");
-        label.textContent =
-            labelText;
-        const value = document.createElement("strong");
-        value.textContent =
-            valueText;
-        card.append(label, value);
-        information.appendChild(card);
-    });
-    /* OWNER BUTTON */
-    const ownerActions = document.createElement("div");
-    ownerActions.className =
-        "customer-preview-owner-actions";
-    const openOwnerButton = document.createElement("button");
-    openOwnerButton.type =
-        "button";
-    openOwnerButton.className =
-        "admin-button admin-button-secondary";
-    openOwnerButton.textContent =
-        "Avaa omistajakortti";
-    openOwnerButton.addEventListener("click", () => {
-        openOwner(customer);
-    });
-    ownerActions.appendChild(openOwnerButton);
-    /* PETS */
-    const petsHeading = document.createElement("h3");
-    petsHeading.className =
-        "customer-preview-pets-heading";
-    petsHeading.textContent =
-        "Lemmikit";
-    const pets = document.createElement("div");
-    pets.className =
-        "customer-preview-pets";
-    customer.pets.forEach((pet) => {
-        const card = document.createElement("button");
-        card.type =
-            "button";
-        card.className =
-            "customer-preview-pet customer-preview-pet-button";
-        const name = document.createElement("strong");
-        name.textContent =
-            pet.name;
-        const species = document.createElement("span");
-        species.textContent =
-            pet.species;
-        const action = document.createElement("span");
-        action.className =
-            "customer-preview-pet-action";
-        action.textContent =
-            "Avaa potilaskortti →";
-        card.append(name, species, action);
-        card.addEventListener("click", () => {
-            openPatient(pet);
-        });
-        pets.appendChild(card);
-    });
-    const notice = document.createElement("p");
-    notice.className =
-        "customer-preview-notice";
-    notice.textContent =
-        "Valitse omistajakortti tai lemmikin potilaskortti.";
-    modal.append(header, information, ownerActions, petsHeading, pets, notice);
-    backdrop.appendChild(modal);
-    backdrop.addEventListener("click", (event) => {
-        if (event.target
-            === backdrop) {
-            close();
-        }
-    });
-    document.body.appendChild(backdrop);
 };
 /* =====================================
    PAGE
@@ -160,6 +25,9 @@ export const renderCustomers = () => {
     if (!page) {
         return;
     }
+    /* =====================================
+       PAGE HEADING
+    ===================================== */
     const heading = document.createElement("section");
     heading.className =
         "customers-heading";
@@ -175,6 +43,9 @@ export const renderCustomers = () => {
     description.textContent =
         "Hae asiakas nimellä, puhelinnumerolla, sähköpostilla tai lemmikin nimellä.";
     heading.append(eyebrow, title, description);
+    /* =====================================
+       TOOLBAR
+    ===================================== */
     const toolbar = document.createElement("section");
     toolbar.className =
         "customers-toolbar";
@@ -208,6 +79,9 @@ export const renderCustomers = () => {
     addButton.textContent =
         "+ Uusi asiakas";
     toolbar.append(search, addButton);
+    /* =====================================
+       COLUMN HEADERS
+    ===================================== */
     const listHead = document.createElement("div");
     listHead.className =
         "customers-list-head";
@@ -222,9 +96,15 @@ export const renderCustomers = () => {
             text;
         listHead.appendChild(span);
     });
+    /* =====================================
+       CUSTOMER LIST
+    ===================================== */
     const list = document.createElement("section");
     list.className =
         "customers-list";
+    /* =====================================
+       EMPTY STATE
+    ===================================== */
     const empty = document.createElement("div");
     empty.className =
         "customers-empty customers-hidden";
@@ -235,6 +115,9 @@ export const renderCustomers = () => {
     emptyText.textContent =
         "Tarkista hakusana tai lisää uusi asiakas.";
     empty.append(emptyHeading, emptyText);
+    /* =====================================
+       DEVELOPMENT WARNING
+    ===================================== */
     const warning = document.createElement("div");
     warning.className =
         "admin-demo-warning";
@@ -245,14 +128,29 @@ export const renderCustomers = () => {
     warningText.textContent =
         "Sivulla käytetään tällä hetkellä vain testitietoja. Tiedot eivät vielä tallennu tietokantaan.";
     warning.append(warningHeading, warningText);
+    /* =====================================
+       PAGE
+    ===================================== */
     page.append(heading, toolbar, listHead, list, empty, warning);
+    /* =====================================
+       REFRESH LIST
+    ===================================== */
     const refresh = () => {
         const filtered = filterCustomers(customers, searchInput.value);
-        renderCustomerList(list, empty, filtered, openCustomerPreview);
+        renderCustomerList(list, empty, filtered, openOwner);
     };
+    /* =====================================
+       SEARCH
+    ===================================== */
     searchInput.addEventListener("input", refresh);
+    /* =====================================
+       ADD CUSTOMER
+    ===================================== */
     addButton.addEventListener("click", () => {
         openNewCustomerModal(refresh);
     });
+    /* =====================================
+       INITIAL RENDER
+    ===================================== */
     refresh();
 };
