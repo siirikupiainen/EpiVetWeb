@@ -2,9 +2,6 @@
     ADMIN OWNER
 
     Omistajan oma korttinäkymä.
-
-    Ulkoasu perustuu vanhan
-    EpiVet Adminin owner.html-sivuun.
 */
 
 
@@ -29,6 +26,70 @@
     align-items: center;
 
     gap: 10px;
+}
+
+
+.owner-section-actions
+.admin-button {
+    width: 168px;
+
+    min-height: 46px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        0 16px;
+}
+
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+.owner-edit-button {
+    border:
+        1px solid
+        rgba(
+            163,
+            172,
+            133,
+            0.22
+        );
+
+    background:
+        rgba(
+            65,
+            72,
+            52,
+            0.72
+        );
+
+    color:
+        var(--off-white);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.owner-edit-button:hover {
+    transform:
+        translateY(-1px);
+
+    border-color:
+        var(--brown-light);
+
+    background:
+        var(--brown);
+
+    color:
+        var(--white);
 }
 
 
@@ -57,21 +118,23 @@
 ========================================= */
 
 .owner-pet-card {
-    min-height: 165px;
+    min-height: 120px;
 
-    padding: 22px;
+    padding:
+        20px 22px;
 
     display: grid;
 
     grid-template-columns:
-        auto 1fr;
+        38px
+        minmax(
+            0,
+            1fr
+        );
 
-    grid-template-rows:
-        1fr auto;
+    align-items: center;
 
     column-gap: 16px;
-
-    row-gap: 20px;
 
     border:
         1px solid var(--border);
@@ -85,10 +148,15 @@
     color:
         var(--off-white);
 
+    cursor: pointer;
+
+    text-decoration: none;
+
     transition:
         transform 0.2s ease,
         border-color 0.2s ease,
-        background 0.2s ease;
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 
@@ -97,14 +165,29 @@
         translateY(-3px);
 
     border-color:
-        var(--border-strong);
+        rgba(
+            163,
+            172,
+            133,
+            0.42
+        );
 
     background:
         var(--surface-light);
+
+    box-shadow:
+        0 7px 18px
+        rgba(
+            0,
+            0,
+            0,
+            0.16
+        );
 }
 
 
-.owner-pet-card:focus-visible {
+.owner-pet-card:focus-visible,
+.owner-table-row:focus-visible {
     outline:
         2px solid var(--sage);
 
@@ -147,12 +230,20 @@
    PET CONTENT
 ========================================= */
 
+.owner-pet-card > div {
+    min-width: 0;
+}
+
+
 .owner-pet-card strong {
     display: block;
 
-    margin-bottom: 6px;
+    margin-bottom: 5px;
 
-    font-size: 1.05rem;
+    font-size: 1rem;
+
+    color:
+        var(--off-white);
 }
 
 
@@ -160,8 +251,6 @@
     margin: 0;
 
     font-size: 0.8rem;
-
-    line-height: 1.45;
 
     color:
         var(--sage-light);
@@ -174,23 +263,173 @@ div > span {
 
     margin-top: 5px;
 
-    font-size: 0.74rem;
+    font-size: 0.73rem;
 
     color:
         var(--sage);
 }
 
 
-.owner-pet-open {
-    grid-column:
-        1 / -1;
+/* =========================================
+   TABLE
+========================================= */
 
-    font-size: 0.75rem;
+.owner-table-wrapper {
+    width: 100%;
 
-    font-weight: 700;
+    overflow-x: auto;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+}
+
+
+.owner-table {
+    width: 100%;
+
+    border-collapse:
+        collapse;
+}
+
+
+.owner-table th,
+.owner-table td {
+    padding:
+        15px 18px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.owner-table th {
+    font-size: 0.67rem;
+
+    font-weight: 800;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.8px;
 
     color:
-        var(--camel);
+        var(--sage);
+}
+
+
+.owner-table td {
+    font-size: 0.84rem;
+
+    color:
+        var(--sage-light);
+}
+
+
+.owner-table tbody
+tr:last-child td {
+    border-bottom: 0;
+}
+
+
+.owner-table-row {
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease;
+}
+
+
+.owner-table-row:hover {
+    background:
+        var(--surface-light);
+}
+
+
+/* =========================================
+   BILLING SUMMARY
+========================================= */
+
+.billing-summary {
+    margin-bottom: 18px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 16px;
+}
+
+
+/* =========================================
+   INVOICE STATUS
+========================================= */
+
+.invoice-status {
+    display: inline-flex;
+
+    padding:
+        5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 0.68rem;
+
+    font-weight: 700;
+}
+
+
+.invoice-status-open {
+    background:
+        rgba(
+            166,
+            138,
+            100,
+            0.18
+        );
+
+    color:
+        var(--sand);
+}
+
+
+.invoice-status-paid {
+    background:
+        rgba(
+            70,
+            88,
+            63,
+            0.30
+        );
+
+    color:
+        var(--sage-light);
+}
+
+
+.invoice-status-overdue {
+    background:
+        rgba(
+            135,
+            47,
+            47,
+            0.23
+        );
+
+    color:
+        #e1aaa5;
 }
 
 
@@ -198,20 +437,8 @@ div > span {
    EMPTY
 ========================================= */
 
-.owner-empty-pets {
-    grid-column:
-        1 / -1;
-
+.owner-empty-state {
     padding: 35px;
-
-    border:
-        1px dashed var(--border);
-
-    border-radius:
-        var(--radius-small);
-
-    background:
-        var(--surface);
 
     text-align: center;
 
@@ -284,19 +511,9 @@ div > span {
 }
 
 
-.owner-modal-header h2 {
-    font-size: 1.55rem;
-
-    letter-spacing:
-        -1px;
-}
-
-
 .owner-modal-close {
     width: 38px;
     height: 38px;
-
-    flex-shrink: 0;
 
     border:
         1px solid var(--border);
@@ -306,26 +523,17 @@ div > span {
     background:
         var(--bg);
 
+    color:
+        var(--off-white);
+
     cursor: pointer;
 
     font-size: 1.4rem;
-
-    color:
-        var(--off-white);
-}
-
-
-.owner-modal-close:hover {
-    border-color:
-        var(--border-strong);
-
-    background:
-        var(--surface-light);
 }
 
 
 /* =========================================
-   OWNER FORM
+   FORM
 ========================================= */
 
 .owner-form {
@@ -334,10 +542,7 @@ div > span {
     grid-template-columns:
         repeat(
             2,
-            minmax(
-                0,
-                1fr
-            )
+            minmax(0, 1fr)
         );
 
     gap: 12px;
@@ -345,8 +550,6 @@ div > span {
 
 
 .owner-form-field {
-    min-width: 0;
-
     padding: 16px;
 
     border:
@@ -374,9 +577,8 @@ div > span {
 
     font-weight: 800;
 
-    text-transform: uppercase;
-
-    letter-spacing: 0.7px;
+    text-transform:
+        uppercase;
 
     color:
         var(--sage);
@@ -403,8 +605,6 @@ div > span {
 
     color:
         var(--off-white);
-
-    font: inherit;
 }
 
 
@@ -431,57 +631,17 @@ input:focus {
 
 
 /* =========================================
-   NOT FOUND
-========================================= */
-
-.owner-not-found {
-    max-width: 600px;
-
-    margin:
-        80px auto;
-
-    padding: 35px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius);
-
-    background:
-        var(--surface);
-
-    text-align: center;
-}
-
-
-.owner-not-found h2 {
-    margin-bottom: 10px;
-}
-
-
-.owner-not-found p {
-    margin-bottom: 24px;
-
-    color:
-        var(--sage);
-}
-
-
-/* =========================================
    RESPONSIVE
 ========================================= */
 
 @media (max-width: 1000px) {
 
-    .owner-pets-grid {
+    .owner-pets-grid,
+    .billing-summary {
         grid-template-columns:
             repeat(
                 2,
-                minmax(
-                    0,
-                    1fr
-                )
+                minmax(0, 1fr)
             );
     }
 
@@ -505,7 +665,8 @@ input:focus {
     }
 
 
-    .owner-pets-grid {
+    .owner-pets-grid,
+    .billing-summary {
         grid-template-columns:
             1fr;
     }
@@ -532,6 +693,11 @@ input:focus {
     .owner-modal-actions
     .admin-button {
         width: 100%;
+    }
+
+
+    .owner-table {
+        min-width: 700px;
     }
 
 }

@@ -1,9 +1,8 @@
 /*
     ADMIN CUSTOMERS
 
-    Potilaskortiston asiakaslistan,
-    haun ja uuden asiakkaan
-    lisäämisen tyylit.
+    Potilaskortiston asiakaslistan
+    ja haun tyylit.
 */
 
 
@@ -343,7 +342,7 @@
 
 
 /* =========================================
-   EMPTY STATE
+   EMPTY
 ========================================= */
 
 .customers-empty {
@@ -386,224 +385,6 @@
 
 
 /* =========================================
-   NEW CUSTOMER MODAL
-========================================= */
-
-.customer-modal-backdrop {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 1000;
-
-    padding: 25px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    background:
-        rgba(
-            5,
-            6,
-            4,
-            0.78
-        );
-}
-
-
-.customer-modal {
-    width:
-        min(
-            700px,
-            100%
-        );
-
-    max-height: 90vh;
-
-    overflow-y: auto;
-
-    padding: 28px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius);
-
-    background:
-        var(--surface);
-}
-
-
-.customer-modal-header {
-    margin-bottom: 24px;
-
-    display: flex;
-
-    align-items: flex-start;
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-
-.customer-modal-close {
-    width: 38px;
-    height: 38px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-
-    color:
-        var(--white);
-
-    cursor: pointer;
-
-    font-size: 1.4rem;
-
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-}
-
-
-.customer-modal-close:hover {
-    border-color:
-        var(--border-strong);
-
-    background:
-        var(--surface-light);
-}
-
-
-/* =========================================
-   NEW CUSTOMER FORM
-========================================= */
-
-.customer-form {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(
-                0,
-                1fr
-            )
-        );
-
-    gap: 12px;
-}
-
-
-.customer-form-section-title {
-    grid-column:
-        1 / -1;
-
-    margin-top: 8px;
-    margin-bottom: 4px;
-
-    font-size: 1rem;
-
-    color:
-        var(--off-white);
-}
-
-
-.customer-form-field {
-    min-width: 0;
-
-    padding: 16px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-}
-
-
-.customer-form-field-full {
-    grid-column:
-        1 / -1;
-}
-
-
-.customer-form-field label {
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 0.67rem;
-
-    font-weight: 800;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.7px;
-
-    color:
-        var(--sage);
-}
-
-
-.customer-form-field input {
-    width: 100%;
-
-    min-height: 42px;
-
-    padding:
-        10px 11px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 7px;
-
-    outline: none;
-
-    background:
-        var(--surface);
-
-    color:
-        var(--off-white);
-
-    font: inherit;
-}
-
-
-.customer-form-field
-input:focus {
-    border-color:
-        var(--olive);
-}
-
-
-/* =========================================
-   MODAL ACTIONS
-========================================= */
-
-.customer-modal-actions {
-    margin-top: 10px;
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-}
-
-
-/* =========================================
    RESPONSIVE
 ========================================= */
 
@@ -618,10 +399,7 @@ input:focus {
         grid-template-columns:
             repeat(
                 2,
-                minmax(
-                    0,
-                    1fr
-                )
+                minmax(0, 1fr)
             );
     }
 
@@ -631,11 +409,9 @@ input:focus {
 @media (max-width: 700px) {
 
     .customers-toolbar {
-        flex-direction:
-            column;
+        flex-direction: column;
 
-        align-items:
-            stretch;
+        align-items: stretch;
     }
 
 
@@ -653,31 +429,6 @@ input:focus {
     .customer-card {
         grid-template-columns:
             1fr;
-    }
-
-
-    .customer-form {
-        grid-template-columns:
-            1fr;
-    }
-
-
-    .customer-form-field-full,
-    .customer-form-section-title {
-        grid-column:
-            auto;
-    }
-
-
-    .customer-modal-actions {
-        flex-direction:
-            column;
-    }
-
-
-    .customer-modal-actions
-    .admin-button {
-        width: 100%;
     }
 
 }

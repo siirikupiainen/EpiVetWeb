@@ -1,15 +1,13 @@
 /*
     CUSTOMERS PAGE
 
-    Potilaskortiston asiakaslista,
-    haku ja uuden asiakkaan lisääminen.
+    Potilaskortiston asiakaslista ja haku.
 
     Asiakkaan klikkaaminen avaa suoraan
     omistajan oman korttinäkymän.
 */
 import { customers } from "./customersData.js";
 import { filterCustomers, renderCustomerList } from "./customersList.js";
-import { openNewCustomerModal } from "./customersModal.js";
 /* =====================================
    OWNER NAVIGATION
 ===================================== */
@@ -71,9 +69,9 @@ export const renderCustomers = () => {
     searchInput.autocomplete =
         "off";
     search.append(searchLabel, searchInput);
-    const addButton = document.createElement("button");
-    addButton.type =
-        "button";
+    const addButton = document.createElement("a");
+    addButton.href =
+        "new-customer.html";
     addButton.className =
         "admin-button admin-button-primary";
     addButton.textContent =
@@ -97,14 +95,11 @@ export const renderCustomers = () => {
         listHead.appendChild(span);
     });
     /* =====================================
-       CUSTOMER LIST
+       LIST
     ===================================== */
     const list = document.createElement("section");
     list.className =
         "customers-list";
-    /* =====================================
-       EMPTY STATE
-    ===================================== */
     const empty = document.createElement("div");
     empty.className =
         "customers-empty customers-hidden";
@@ -115,42 +110,14 @@ export const renderCustomers = () => {
     emptyText.textContent =
         "Tarkista hakusana tai lisää uusi asiakas.";
     empty.append(emptyHeading, emptyText);
+    page.append(heading, toolbar, listHead, list, empty);
     /* =====================================
-       DEVELOPMENT WARNING
-    ===================================== */
-    const warning = document.createElement("div");
-    warning.className =
-        "admin-demo-warning";
-    const warningHeading = document.createElement("strong");
-    warningHeading.textContent =
-        "Kehitysversio";
-    const warningText = document.createElement("p");
-    warningText.textContent =
-        "Sivulla käytetään tällä hetkellä vain testitietoja. Tiedot eivät vielä tallennu tietokantaan.";
-    warning.append(warningHeading, warningText);
-    /* =====================================
-       PAGE
-    ===================================== */
-    page.append(heading, toolbar, listHead, list, empty, warning);
-    /* =====================================
-       REFRESH LIST
+       REFRESH
     ===================================== */
     const refresh = () => {
         const filtered = filterCustomers(customers, searchInput.value);
         renderCustomerList(list, empty, filtered, openOwner);
     };
-    /* =====================================
-       SEARCH
-    ===================================== */
     searchInput.addEventListener("input", refresh);
-    /* =====================================
-       ADD CUSTOMER
-    ===================================== */
-    addButton.addEventListener("click", () => {
-        openNewCustomerModal(refresh);
-    });
-    /* =====================================
-       INITIAL RENDER
-    ===================================== */
     refresh();
 };

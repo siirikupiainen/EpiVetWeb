@@ -11,7 +11,7 @@ import { getNextPetId } from "./customersData.js";
 /* =====================================
    FIELD
 ===================================== */
-const createField = (labelText, id, value = "", type = "text", required = true) => {
+const createField = (labelText, id, value = "", type = "text", required = true, placeholder = "") => {
     const wrapper = document.createElement("div");
     wrapper.className =
         "owner-form-field";
@@ -31,6 +31,8 @@ const createField = (labelText, id, value = "", type = "text", required = true) 
         value;
     input.required =
         required;
+    input.placeholder =
+        placeholder;
     wrapper.append(label, input);
     return {
         wrapper,
@@ -99,10 +101,10 @@ export const openEditOwnerModal = (owner, onUpdate) => {
     const form = document.createElement("form");
     form.className =
         "owner-form";
-    const name = createField("Nimi", "editOwnerName", owner.name);
-    const phone = createField("Puhelin", "editOwnerPhone", owner.phone, "tel");
-    const email = createField("Sähköposti", "editOwnerEmail", owner.email, "email");
-    const address = createField("Osoite", "editOwnerAddress", owner.address);
+    const name = createField("Nimi", "editOwnerName", owner.name, "text", true, "Esim. Testi Asiakas");
+    const phone = createField("Puhelin", "editOwnerPhone", owner.phone, "tel", true, "Esim. 050 123 4567");
+    const email = createField("Sähköposti", "editOwnerEmail", owner.email, "email", true, "Esim. asiakas@example.com");
+    const address = createField("Osoite", "editOwnerAddress", owner.address, "text", true, "Esim. Testitie 1, 02780 Espoo");
     address.wrapper.classList.add("owner-form-field-full");
     const actions = document.createElement("div");
     actions.className =
@@ -156,13 +158,13 @@ export const openAddPetModal = (owner, onUpdate) => {
     const form = document.createElement("form");
     form.className =
         "owner-form";
-    const name = createField("Nimi", "newPetName");
-    const species = createField("Eläinlaji", "newPetSpecies");
-    const breed = createField("Rotu", "newPetBreed", "", "text", false);
-    const birthDate = createField("Syntymäaika", "newPetBirthDate", "", "text", false);
-    const sex = createField("Sukupuoli", "newPetSex", "", "text", false);
-    const weight = createField("Paino", "newPetWeight", "", "text", false);
-    const insurance = createField("Vakuutus", "newPetInsurance", "", "text", false);
+    const name = createField("Nimi", "newPetName", "", "text", true, "Esim. Hertta");
+    const species = createField("Eläinlaji", "newPetSpecies", "", "text", true, "Esim. Koira");
+    const breed = createField("Rotu", "newPetBreed", "", "text", false, "Esim. Schipperke");
+    const birthDate = createField("Syntymäaika", "newPetBirthDate", "", "text", false, "Esim. 28.11.2016");
+    const sex = createField("Sukupuoli", "newPetSex", "", "text", false, "Esim. leikattu narttu");
+    const weight = createField("Paino", "newPetWeight", "", "text", false, "Esim. 7,1 kg");
+    const insurance = createField("Vakuutus", "newPetInsurance", "", "text", false, "Esim. Agria");
     insurance.wrapper.classList.add("owner-form-field-full");
     const actions = document.createElement("div");
     actions.className =

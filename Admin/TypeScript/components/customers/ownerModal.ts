@@ -33,7 +33,8 @@ const createField = (
     id: string,
     value = "",
     type = "text",
-    required = true
+    required = true,
+    placeholder = ""
 ): {
     wrapper: HTMLDivElement;
     input: HTMLInputElement;
@@ -87,6 +88,10 @@ const createField = (
 
     input.required =
         required;
+
+
+    input.placeholder =
+        placeholder;
 
 
     wrapper.append(
@@ -310,7 +315,10 @@ export const openEditOwnerModal = (
         createField(
             "Nimi",
             "editOwnerName",
-            owner.name
+            owner.name,
+            "text",
+            true,
+            "Esim. Testi Asiakas"
         );
 
 
@@ -319,7 +327,9 @@ export const openEditOwnerModal = (
             "Puhelin",
             "editOwnerPhone",
             owner.phone,
-            "tel"
+            "tel",
+            true,
+            "Esim. 050 123 4567"
         );
 
 
@@ -328,7 +338,9 @@ export const openEditOwnerModal = (
             "Sähköposti",
             "editOwnerEmail",
             owner.email,
-            "email"
+            "email",
+            true,
+            "Esim. asiakas@example.com"
         );
 
 
@@ -336,7 +348,10 @@ export const openEditOwnerModal = (
         createField(
             "Osoite",
             "editOwnerAddress",
-            owner.address
+            owner.address,
+            "text",
+            true,
+            "Esim. Testitie 1, 02780 Espoo"
         );
 
 
@@ -498,14 +513,22 @@ export const openAddPetModal = (
     const name =
         createField(
             "Nimi",
-            "newPetName"
+            "newPetName",
+            "",
+            "text",
+            true,
+            "Esim. Hertta"
         );
 
 
     const species =
         createField(
             "Eläinlaji",
-            "newPetSpecies"
+            "newPetSpecies",
+            "",
+            "text",
+            true,
+            "Esim. Koira"
         );
 
 
@@ -515,7 +538,8 @@ export const openAddPetModal = (
             "newPetBreed",
             "",
             "text",
-            false
+            false,
+            "Esim. Schipperke"
         );
 
 
@@ -525,7 +549,8 @@ export const openAddPetModal = (
             "newPetBirthDate",
             "",
             "text",
-            false
+            false,
+            "Esim. 28.11.2016"
         );
 
 
@@ -535,7 +560,8 @@ export const openAddPetModal = (
             "newPetSex",
             "",
             "text",
-            false
+            false,
+            "Esim. leikattu narttu"
         );
 
 
@@ -545,7 +571,8 @@ export const openAddPetModal = (
             "newPetWeight",
             "",
             "text",
-            false
+            false,
+            "Esim. 7,1 kg"
         );
 
 
@@ -555,7 +582,8 @@ export const openAddPetModal = (
             "newPetInsurance",
             "",
             "text",
-            false
+            false,
+            "Esim. Agria"
         );
 
 

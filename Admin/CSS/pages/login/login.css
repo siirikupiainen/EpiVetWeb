@@ -11,6 +11,10 @@
 }
 
 
+/* =========================================
+   LAYOUT
+========================================= */
+
 .login-layout {
     min-height: 100vh;
 
@@ -22,7 +26,9 @@
 }
 
 
-/* BRAND / IMAGE SIDE */
+/* =========================================
+   BRAND / IMAGE SIDE
+========================================= */
 
 .login-brand {
     min-height: 100vh;
@@ -49,8 +55,7 @@
 
 
 .login-brand-content {
-    max-width:
-        620px;
+    max-width: 620px;
 }
 
 
@@ -61,17 +66,14 @@
 
     height: auto;
 
-    margin-bottom:
-        35px;
+    margin-bottom: 35px;
 }
 
 
 .login-brand h1 {
-    margin-bottom:
-        20px;
+    margin-bottom: 20px;
 
-    max-width:
-        700px;
+    max-width: 700px;
 
     font-size:
         clamp(
@@ -80,34 +82,32 @@
             5.5rem
         );
 
-    line-height:
-        0.95;
+    line-height: 0.95;
 
-    letter-spacing:
-        -4px;
+    letter-spacing: -4px;
 }
 
 
 .login-brand-description {
-    max-width:
-        500px;
+    margin-bottom: 150px;
 
-    font-size:
-        1.1rem;
+    max-width: 500px;
 
-    line-height:
-        1.6;
+    font-size: 1.1rem;
+
+    line-height: 1.6;
 
     color:
         var(--sage-light);
 }
 
 
-/* LOGIN SIDE */
+/* =========================================
+   LOGIN SIDE
+========================================= */
 
 .login-panel {
-    padding:
-        40px;
+    padding: 40px;
 
     display: flex;
 
@@ -122,34 +122,32 @@
 .login-card {
     width: 100%;
 
-    max-width:
-        430px;
+    max-width: 430px;
 }
 
 
 .login-card h2 {
-    margin-bottom:
-        12px;
+    margin-bottom: 12px;
 
-    font-size:
-        2.6rem;
+    font-size: 2.6rem;
 
-    letter-spacing:
-        -2px;
+    letter-spacing: -2px;
 }
 
 
 .login-description {
-    margin-bottom:
-        35px;
+    margin-bottom: 35px;
 
-    line-height:
-        1.6;
+    line-height: 1.6;
 
     color:
         var(--sage-light);
 }
 
+
+/* =========================================
+   FORM
+========================================= */
 
 .login-form {
     width: 100%;
@@ -159,25 +157,22 @@
 .login-button {
     width: 100%;
 
-    margin-top:
-        8px;
+    margin-top: 8px;
 }
 
 
-/* ERROR */
+/* =========================================
+   ERROR
+========================================= */
 
 .login-error {
-    min-height:
-        20px;
+    min-height: 20px;
 
-    margin-top:
-        16px;
+    margin-top: 16px;
 
-    font-size:
-        0.82rem;
+    font-size: 0.82rem;
 
-    line-height:
-        1.5;
+    line-height: 1.5;
 
     color:
         var(--error);
@@ -185,38 +180,13 @@
 
 
 .login-error:empty {
-    margin-top:
-        0;
+    margin-top: 0;
 }
 
 
-/* DEVELOPMENT NOTICE */
-
-.login-warning {
-    margin-top:
-        22px;
-
-    padding:
-        15px;
-
-    border-left:
-        3px solid var(--camel);
-
-    background:
-        rgba(166, 138, 100, 0.08);
-
-    font-size:
-        0.85rem;
-
-    line-height:
-        1.5;
-
-    color:
-        var(--sage-light);
-}
-
-
-/* MOBILE */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -227,8 +197,7 @@
 
 
     .login-brand {
-        min-height:
-            420px;
+        min-height: 420px;
 
         padding:
             50px 35px;
@@ -246,8 +215,7 @@
 
 
     .login-panel {
-        min-height:
-            600px;
+        min-height: 600px;
 
         padding:
             60px 30px;
@@ -256,11 +224,14 @@
 }
 
 
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 550px) {
 
     .login-brand {
-        min-height:
-            340px;
+        min-height: 340px;
 
         padding:
             35px 22px;
@@ -268,35 +239,28 @@
 
 
     .login-logo {
-        width:
-            65px;
+        width: 65px;
 
-        margin-bottom:
-            24px;
+        margin-bottom: 24px;
     }
 
 
     .login-brand h1 {
-        margin-bottom:
-            15px;
+        margin-bottom: 15px;
 
-        font-size:
-            2.7rem;
+        font-size: 2.7rem;
 
-        letter-spacing:
-            -2.5px;
+        letter-spacing: -2.5px;
     }
 
 
     .login-brand-description {
-        font-size:
-            0.95rem;
+        font-size: 0.95rem;
     }
 
 
     .login-panel {
-        min-height:
-            auto;
+        min-height: auto;
 
         padding:
             50px 22px;
@@ -304,8 +268,7 @@
 
 
     .login-card h2 {
-        font-size:
-            2.2rem;
+        font-size: 2.2rem;
     }
 
 }

@@ -14,38 +14,82 @@ const DEMO_USERNAME = "erno";
 const DEMO_PASSWORD = "bria";
 
 
+/* =====================================
+   BRAND SECTION
+===================================== */
+
 const createBrandSection = (): HTMLElement => {
-    const section = document.createElement("section");
-
-    section.className = "login-brand";
-
-
-    const content = document.createElement("div");
-
-    content.className = "login-brand-content";
+    const section =
+        document.createElement(
+            "section"
+        );
 
 
-    const logo = document.createElement("img");
-
-    logo.className = "login-logo";
-    logo.src = "../../../images/logo-white.png";
-    logo.alt = "EpiVet logo";
+    section.className =
+        "login-brand";
 
 
-    const eyebrow = document.createElement("p");
-
-    eyebrow.className = "admin-eyebrow";
-    eyebrow.textContent = "EpiVet Admin";
-
-
-    const heading = document.createElement("h1");
-
-    heading.textContent = "Klinikan hallinta yhdessä paikassa.";
+    const content =
+        document.createElement(
+            "div"
+        );
 
 
-    const description = document.createElement("p");
+    content.className =
+        "login-brand-content";
 
-    description.className = "login-brand-description";
+
+    const logo =
+        document.createElement(
+            "img"
+        );
+
+
+    logo.className =
+        "login-logo";
+
+
+    logo.src =
+        "../../../images/logo-white.png";
+
+
+    logo.alt =
+        "EpiVet logo";
+
+
+    const eyebrow =
+        document.createElement(
+            "p"
+        );
+
+
+    eyebrow.className =
+        "admin-eyebrow";
+
+
+    eyebrow.textContent =
+        "EpiVet Admin";
+
+
+    const heading =
+        document.createElement(
+            "h1"
+        );
+
+
+    heading.textContent =
+        "Klinikan hallintapaneeli";
+
+
+    const description =
+        document.createElement(
+            "p"
+        );
+
+
+    description.className =
+        "login-brand-description";
+
 
     description.textContent =
         "Potilaskortisto, käyntikertomukset, ajanvaraukset ja reseptipyynnöt.";
@@ -59,11 +103,18 @@ const createBrandSection = (): HTMLElement => {
     );
 
 
-    section.appendChild(content);
+    section.appendChild(
+        content
+    );
+
 
     return section;
 };
 
+
+/* =====================================
+   FORM FIELD
+===================================== */
 
 const createFormField = (
     labelText: string,
@@ -71,25 +122,54 @@ const createFormField = (
     type: "text" | "password",
     autocomplete: HTMLInputElement["autocomplete"]
 ): HTMLDivElement => {
-
-    const field = document.createElement("div");
-
-    field.className = "form-field";
-
-
-    const label = document.createElement("label");
-
-    label.htmlFor = id;
-    label.textContent = labelText;
+    const field =
+        document.createElement(
+            "div"
+        );
 
 
-    const input = document.createElement("input");
+    field.className =
+        "form-field";
 
-    input.type = type;
-    input.id = id;
-    input.name = id;
-    input.required = true;
-    input.autocomplete = autocomplete;
+
+    const label =
+        document.createElement(
+            "label"
+        );
+
+
+    label.htmlFor =
+        id;
+
+
+    label.textContent =
+        labelText;
+
+
+    const input =
+        document.createElement(
+            "input"
+        );
+
+
+    input.type =
+        type;
+
+
+    input.id =
+        id;
+
+
+    input.name =
+        id;
+
+
+    input.required =
+        true;
+
+
+    input.autocomplete =
+        autocomplete;
 
 
     field.append(
@@ -102,26 +182,34 @@ const createFormField = (
 };
 
 
+/* =====================================
+   ERROR HANDLING
+===================================== */
+
 const showLoginError = (
     errorElement: HTMLParagraphElement,
     usernameInput: HTMLInputElement,
     passwordInput: HTMLInputElement
 ): void => {
-
     errorElement.textContent =
         "Käyttäjätunnus tai salasana on väärin.";
+
 
     usernameInput.setAttribute(
         "aria-invalid",
         "true"
     );
 
+
     passwordInput.setAttribute(
         "aria-invalid",
         "true"
     );
 
-    passwordInput.value = "";
+
+    passwordInput.value =
+        "";
+
 
     passwordInput.focus();
 };
@@ -132,12 +220,14 @@ const clearLoginError = (
     usernameInput: HTMLInputElement,
     passwordInput: HTMLInputElement
 ): void => {
+    errorElement.textContent =
+        "";
 
-    errorElement.textContent = "";
 
     usernameInput.removeAttribute(
         "aria-invalid"
     );
+
 
     passwordInput.removeAttribute(
         "aria-invalid"
@@ -145,102 +235,157 @@ const clearLoginError = (
 };
 
 
+/* =====================================
+   LOGIN PANEL
+===================================== */
+
 const createLoginPanel = (): HTMLElement => {
-    const section = document.createElement("section");
-
-    section.className = "login-panel";
-
-
-    const card = document.createElement("div");
-
-    card.className = "login-card";
+    const section =
+        document.createElement(
+            "section"
+        );
 
 
-    const eyebrow = document.createElement("p");
-
-    eyebrow.className = "admin-eyebrow";
-    eyebrow.textContent = "Henkilökunta";
+    section.className =
+        "login-panel";
 
 
-    const heading = document.createElement("h2");
+    const card =
+        document.createElement(
+            "div"
+        );
 
-    heading.textContent = "Kirjaudu sisään";
+
+    card.className =
+        "login-card";
 
 
-    const description = document.createElement("p");
+    const eyebrow =
+        document.createElement(
+            "p"
+        );
 
-    description.className = "login-description";
+
+    eyebrow.className =
+        "admin-eyebrow";
+
+
+    eyebrow.textContent =
+        "Henkilökunta";
+
+
+    const heading =
+        document.createElement(
+            "h2"
+        );
+
+
+    heading.textContent =
+        "Kirjaudu sisään";
+
+
+    const description =
+        document.createElement(
+            "p"
+        );
+
+
+    description.className =
+        "login-description";
+
 
     description.textContent =
-        "Kirjaudu EpiVetin hallintajärjestelmään.";
+        "Kirjaudu EpiVetin hallintajärjestelmään";
 
 
-    const form = document.createElement("form");
-
-    form.className = "login-form";
-    form.id = "adminLoginForm";
-
-
-    const usernameField = createFormField(
-        "Käyttäjätunnus",
-        "username",
-        "text",
-        "username"
-    );
+    const form =
+        document.createElement(
+            "form"
+        );
 
 
-    const passwordField = createFormField(
-        "Salasana",
-        "password",
-        "password",
-        "current-password"
-    );
+    form.className =
+        "login-form";
+
+
+    form.id =
+        "adminLoginForm";
+
+
+    const usernameField =
+        createFormField(
+            "Käyttäjätunnus",
+            "username",
+            "text",
+            "username"
+        );
+
+
+    const passwordField =
+        createFormField(
+            "Salasana",
+            "password",
+            "password",
+            "current-password"
+        );
 
 
     const usernameInput =
-        usernameField.querySelector<HTMLInputElement>(
-            "input"
-        );
+        usernameField
+            .querySelector<HTMLInputElement>(
+                "input"
+            );
 
 
     const passwordInput =
-        passwordField.querySelector<HTMLInputElement>(
-            "input"
+        passwordField
+            .querySelector<HTMLInputElement>(
+                "input"
+            );
+
+
+    const button =
+        document.createElement(
+            "button"
         );
 
 
-    const button = document.createElement("button");
+    button.type =
+        "submit";
 
-    button.type = "submit";
 
     button.className =
         "admin-button admin-button-primary login-button";
 
-    button.textContent = "Kirjaudu sisään";
+
+    button.textContent =
+        "Kirjaudu sisään";
 
 
-    const error = document.createElement("p");
+    const error =
+        document.createElement(
+            "p"
+        );
 
-    error.className = "login-error";
-    error.id = "loginError";
+
+    error.className =
+        "login-error";
+
+
+    error.id =
+        "loginError";
+
 
     error.setAttribute(
         "role",
         "alert"
     );
 
+
     error.setAttribute(
         "aria-live",
         "polite"
     );
-
-
-    const warning = document.createElement("p");
-
-    warning.className = "login-warning";
-
-    warning.textContent =
-        "Kehitysversio: kirjautuminen korvataan myöhemmin palvelinpuolen autentikoinnilla.";
 
 
     form.append(
@@ -256,7 +401,6 @@ const createLoginPanel = (): HTMLElement => {
         &&
         passwordInput
     ) {
-
         usernameInput.addEventListener(
             "input",
             () => {
@@ -284,12 +428,12 @@ const createLoginPanel = (): HTMLElement => {
         form.addEventListener(
             "submit",
             (event) => {
-
                 event.preventDefault();
 
 
-                if (!form.checkValidity()) {
-
+                if (
+                    !form.checkValidity()
+                ) {
                     form.reportValidity();
 
                     return;
@@ -307,16 +451,18 @@ const createLoginPanel = (): HTMLElement => {
 
 
                 if (
-                    username !== DEMO_USERNAME
+                    username
+                    !== DEMO_USERNAME
                     ||
-                    password !== DEMO_PASSWORD
+                    password
+                    !== DEMO_PASSWORD
                 ) {
-
                     showLoginError(
                         error,
                         usernameInput,
                         passwordInput
                     );
+
 
                     return;
                 }
@@ -333,16 +479,22 @@ const createLoginPanel = (): HTMLElement => {
         eyebrow,
         heading,
         description,
-        form,
-        warning
+        form
     );
 
 
-    section.appendChild(card);
+    section.appendChild(
+        card
+    );
+
 
     return section;
 };
 
+
+/* =====================================
+   RENDER
+===================================== */
 
 export const renderLogin = (): void => {
     const loginPage =
@@ -351,15 +503,21 @@ export const renderLogin = (): void => {
         );
 
 
-    if (!loginPage) {
+    if (
+        !loginPage
+    ) {
         return;
     }
 
 
     const layout =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
-    layout.className = "login-layout";
+
+    layout.className =
+        "login-layout";
 
 
     layout.append(
@@ -368,5 +526,7 @@ export const renderLogin = (): void => {
     );
 
 
-    loginPage.appendChild(layout);
+    loginPage.appendChild(
+        layout
+    );
 };

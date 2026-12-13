@@ -12,83 +12,47 @@ interface DashboardStat {
     label: string;
     value: string;
     description: string;
-}
-
-
-interface QuickAction {
-    title: string;
-    description: string;
-    symbol: string;
     href: string;
 }
 
 
 const dashboardStats: DashboardStat[] = [
     {
-        label: "Tänään",
-        value: "0",
-        description: "ajanvarausta"
-    },
-    {
         label: "Reseptit",
         value: "0",
-        description: "käsittelemätöntä pyyntöä"
+        description: "käsittelemätöntä pyyntöä",
+        href: "../Prescriptions/prescriptions.html"
     },
     {
         label: "Potilaskortisto",
         value: "–",
-        description: "rekisteröityä lemmikkiä"
+        description: "rekisteröityä lemmikkiä",
+        href: "../Customers/customers.html"
     },
     {
         label: "Käyntikertomukset",
         value: "0",
-        description: "tänään kirjattua"
-    }
-];
-
-
-const quickActions: QuickAction[] = [
-    {
-        title: "Uusi käyntikertomus",
-        description:
-            "Hae omistaja ja valitse lemmikki.",
-        symbol: "+",
+        description: "tänään kirjattua",
         href: "../Visit/visit.html"
     },
     {
-        title: "Potilaskortisto",
-        description:
-            "Hae omistaja tai lemmikki.",
-        symbol: "⌕",
-        href: "../Customers/customers.html"
-    },
-    {
-        title: "Uusi asiakas",
-        description:
-            "Lisää omistaja ja lemmikki.",
-        symbol: "+",
-        href: "../Customers/customers.html"
-    },
-    {
-        title: "Ajanvaraukset",
-        description:
-            "Tarkastele ajanvarauksia.",
-        symbol: "◷",
-        href: "../Appointments/appointments.html"
-    },
-    {
-        title: "Reseptipyynnöt",
-        description:
-            "Tarkista käsittelyä odottavat pyynnöt.",
-        symbol: "Rx",
-        href: "../Prescriptions/prescriptions.html"
+        label: "Uusi asiakas",
+        value: "+",
+        description: "lisää asiakas ja lemmikki",
+        href: "../Customers/new-customer.html"
     }
 ];
 
 
+/* =====================================
+   MAIN ACTION
+===================================== */
+
 const createVisitAction = (): HTMLElement => {
     const section =
-        document.createElement("section");
+        document.createElement(
+            "section"
+        );
 
 
     section.className =
@@ -96,22 +60,29 @@ const createVisitAction = (): HTMLElement => {
 
 
     const content =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     const eyebrow =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
 
 
     eyebrow.className =
         "admin-eyebrow";
+
 
     eyebrow.textContent =
         "Käyntikertomus";
 
 
     const heading =
-        document.createElement("h2");
+        document.createElement(
+            "h2"
+        );
 
 
     heading.textContent =
@@ -119,7 +90,9 @@ const createVisitAction = (): HTMLElement => {
 
 
     const description =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
 
 
     description.textContent =
@@ -134,14 +107,18 @@ const createVisitAction = (): HTMLElement => {
 
 
     const button =
-        document.createElement("a");
+        document.createElement(
+            "a"
+        );
 
 
     button.href =
         "../Visit/visit.html";
 
+
     button.className =
         "admin-button admin-button-primary visit-action-button";
+
 
     button.textContent =
         "+ Uusi käyntikertomus";
@@ -157,17 +134,24 @@ const createVisitAction = (): HTMLElement => {
 };
 
 
+/* =====================================
+   STAT / NAVIGATION CARDS
+===================================== */
+
 const createStats = (): HTMLElement => {
     const section =
-        document.createElement("section");
+        document.createElement(
+            "section"
+        );
 
 
     section.className =
         "admin-stats";
 
+
     section.setAttribute(
         "aria-label",
-        "Yhteenveto"
+        "Yhteenveto ja pikatoiminnot"
     );
 
 
@@ -175,37 +159,51 @@ const createStats = (): HTMLElement => {
         (stat) => {
 
             const card =
-                document.createElement("article");
+                document.createElement(
+                    "a"
+                );
 
 
             card.className =
                 "stat-card";
 
 
+            card.href =
+                stat.href;
+
+
             const label =
-                document.createElement("span");
+                document.createElement(
+                    "span"
+                );
 
 
             label.className =
                 "stat-label";
+
 
             label.textContent =
                 stat.label;
 
 
             const value =
-                document.createElement("strong");
+                document.createElement(
+                    "strong"
+                );
 
 
             value.className =
                 "stat-value";
+
 
             value.textContent =
                 stat.value;
 
 
             const description =
-                document.createElement("p");
+                document.createElement(
+                    "p"
+                );
 
 
             description.textContent =
@@ -222,7 +220,6 @@ const createStats = (): HTMLElement => {
             section.appendChild(
                 card
             );
-
         }
     );
 
@@ -231,25 +228,43 @@ const createStats = (): HTMLElement => {
 };
 
 
+/* =====================================
+   DASHBOARD PANEL
+===================================== */
+
 const createEmptyPanel = (
     eyebrowText: string,
     headingText: string,
     linkText: string,
     href: string,
     emptyTitle: string,
-    emptyDescription: string
+    emptyDescription: string,
+    className?: string
 ): HTMLDivElement => {
 
     const panel =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     panel.className =
         "admin-panel";
 
 
+    if (
+        className
+    ) {
+        panel.classList.add(
+            className
+        );
+    }
+
+
     const header =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     header.className =
@@ -257,22 +272,29 @@ const createEmptyPanel = (
 
 
     const headingContainer =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     const eyebrow =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
 
 
     eyebrow.className =
         "admin-eyebrow";
+
 
     eyebrow.textContent =
         eyebrowText;
 
 
     const heading =
-        document.createElement("h2");
+        document.createElement(
+            "h2"
+        );
 
 
     heading.textContent =
@@ -286,14 +308,18 @@ const createEmptyPanel = (
 
 
     const link =
-        document.createElement("a");
+        document.createElement(
+            "a"
+        );
 
 
     link.className =
         "admin-text-link";
 
+
     link.href =
         href;
+
 
     link.textContent =
         linkText;
@@ -306,7 +332,9 @@ const createEmptyPanel = (
 
 
     const empty =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
 
     empty.className =
@@ -314,7 +342,9 @@ const createEmptyPanel = (
 
 
     const emptyHeading =
-        document.createElement("strong");
+        document.createElement(
+            "strong"
+        );
 
 
     emptyHeading.textContent =
@@ -322,7 +352,9 @@ const createEmptyPanel = (
 
 
     const description =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
 
 
     description.textContent =
@@ -345,148 +377,15 @@ const createEmptyPanel = (
 };
 
 
-const createQuickActions = (): HTMLDivElement => {
-    const panel =
-        document.createElement("div");
-
-
-    panel.className =
-        "admin-panel dashboard-actions-panel";
-
-
-    const header =
-        document.createElement("div");
-
-
-    header.className =
-        "admin-panel-header";
-
-
-    const headingContainer =
-        document.createElement("div");
-
-
-    const eyebrow =
-        document.createElement("p");
-
-
-    eyebrow.className =
-        "admin-eyebrow";
-
-    eyebrow.textContent =
-        "Pikatoiminnot";
-
-
-    const heading =
-        document.createElement("h2");
-
-
-    heading.textContent =
-        "Mitä haluat tehdä?";
-
-
-    headingContainer.append(
-        eyebrow,
-        heading
-    );
-
-
-    header.appendChild(
-        headingContainer
-    );
-
-
-    const actions =
-        document.createElement("div");
-
-
-    actions.className =
-        "quick-actions";
-
-
-    quickActions.forEach(
-        (action) => {
-
-            const link =
-                document.createElement("a");
-
-
-            link.className =
-                "admin-action-card";
-
-            link.href =
-                action.href;
-
-
-            const symbol =
-                document.createElement("span");
-
-
-            symbol.className =
-                "action-symbol";
-
-            symbol.textContent =
-                action.symbol;
-
-            symbol.setAttribute(
-                "aria-hidden",
-                "true"
-            );
-
-
-            const content =
-                document.createElement("div");
-
-
-            const title =
-                document.createElement("strong");
-
-
-            title.textContent =
-                action.title;
-
-
-            const description =
-                document.createElement("p");
-
-
-            description.textContent =
-                action.description;
-
-
-            content.append(
-                title,
-                description
-            );
-
-
-            link.append(
-                symbol,
-                content
-            );
-
-
-            actions.appendChild(
-                link
-            );
-
-        }
-    );
-
-
-    panel.append(
-        header,
-        actions
-    );
-
-
-    return panel;
-};
-
+/* =====================================
+   DASHBOARD GRID
+===================================== */
 
 const createDashboardGrid = (): HTMLElement => {
     const section =
-        document.createElement("section");
+        document.createElement(
+            "section"
+        );
 
 
     section.className =
@@ -500,25 +399,26 @@ const createDashboardGrid = (): HTMLElement => {
             "Näytä kaikki →",
             "../Appointments/appointments.html",
             "Ei ajanvarauksia",
-            "Ajanvaraukset näkyvät tässä, kun järjestelmä yhdistetään tietokantaan."
+            "Ajanvaraukset näkyvät tässä, kun järjestelmä yhdistetään tietokantaan.",
+            "dashboard-appointments-panel"
         );
 
 
     const prescriptions =
         createEmptyPanel(
-            "Reseptit",
+            "Reseptipyynnöt",
             "Uudet pyynnöt",
             "Näytä kaikki →",
             "../Prescriptions/prescriptions.html",
             "Ei uusia reseptipyyntöjä",
-            "Verkkosivulta saapuneet reseptipyynnöt näkyvät myöhemmin tässä."
+            "Verkkosivulta saapuneet reseptipyynnöt näkyvät myöhemmin tässä.",
+            "dashboard-prescriptions-panel"
         );
 
 
     section.append(
         appointments,
-        prescriptions,
-        createQuickActions()
+        prescriptions
     );
 
 
@@ -526,40 +426,9 @@ const createDashboardGrid = (): HTMLElement => {
 };
 
 
-const createDemoWarning = (): HTMLDivElement => {
-    const warning =
-        document.createElement("div");
-
-
-    warning.className =
-        "admin-demo-warning";
-
-
-    const heading =
-        document.createElement("strong");
-
-
-    heading.textContent =
-        "Kehitysversio";
-
-
-    const description =
-        document.createElement("p");
-
-
-    description.textContent =
-        "Oikeaa tietokantaa ja käyttäjätunnistusta ei ole vielä käytössä. Älä lisää järjestelmään oikeita potilas- tai asiakastietoja.";
-
-
-    warning.append(
-        heading,
-        description
-    );
-
-
-    return warning;
-};
-
+/* =====================================
+   RENDER
+===================================== */
 
 export const renderDashboard = (): void => {
     const dashboardPage =
@@ -568,7 +437,9 @@ export const renderDashboard = (): void => {
         );
 
 
-    if (!dashboardPage) {
+    if (
+        !dashboardPage
+    ) {
         return;
     }
 
@@ -576,7 +447,6 @@ export const renderDashboard = (): void => {
     dashboardPage.append(
         createVisitAction(),
         createStats(),
-        createDashboardGrid(),
-        createDemoWarning()
+        createDashboardGrid()
     );
 };

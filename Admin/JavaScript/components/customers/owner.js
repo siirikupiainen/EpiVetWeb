@@ -3,10 +3,13 @@
 
     Omistajan oma korttinäkymä.
 
-    Rakenne perustuu vanhaan
-    EpiVet Admin owner.html -sivuun.
+    Näyttää:
+    - omistajan tiedot
+    - lemmikit
+    - kaikkien lemmikkien käyntihistorian
+    - maksujen ja laskutuksen yhteenvedon
 */
-import { getCurrentOwner } from "./ownerData.js";
+import { getCurrentOwner, getInvoiceStatusLabel, getLatestOwnerPayment, getOwnerInvoices, getOwnerOpenBalance, getOwnerOverdueBalance, getOwnerVisits, formatEuro } from "./ownerData.js";
 import { openAddPetModal, openEditOwnerModal } from "./ownerModal.js";
 /* =====================================
    INFO CARD
@@ -59,6 +62,7 @@ const createPetCard = (pet) => {
         "owner-pet-card";
     card.href =
         `patient.html?patientId=${pet.id}`;
+    card.setAttribute("aria-label", `Avaa potilaskortti: ${pet.name}`);
     const icon = document.createElement("span");
     icon.className =
         "owner-pet-symbol";
@@ -74,28 +78,159 @@ const createPetCard = (pet) => {
         pet.species,
         pet.breed
     ].filter((value) => value !== "");
-    const firstLine = details.join(" · ");
     information.textContent =
-        firstLine;
+        details.join(" · ");
+    content.append(name, information);
     if (pet.birthDate) {
         const birthDate = document.createElement("span");
         birthDate.textContent =
             pet.birthDate;
-        content.append(name, information, birthDate);
+        content.appendChild(birthDate);
     }
-    else {
-        content.append(name, information);
-    }
-    const action = document.createElement("span");
-    action.className =
-        "owner-pet-open";
-    action.textContent =
-        "Avaa potilaskortti →";
-    card.append(icon, content, action);
+    card.append(icon, content);
     return card;
 };
 /* =====================================
-   PAGE CONTENT
+   VISIT HISTORY
+===================================== */
+const createVisitHistory = (ownerId) => {
+    const wrapper = document.createElement("div");
+    wrapper.className =
+        "owner-table-wrapper";
+    const visits = getOwnerVisits(ownerId);
+    if (visits.length === 0) {
+        const empty = document.createElement("div");
+        empty.className =
+            "owner-empty-state";
+        empty.textContent =
+            "Asiakkaalla ei ole vielä käyntihistoriaa.";
+        wrapper.appendChild(empty);
+        return wrapper;
+    }
+    const table = document.createElement("table");
+    table.className =
+        "owner-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    [
+        "Päivämäärä",
+        "Lemmikki",
+        "Käynnin syy",
+        "Eläinlääkäri"
+    ].forEach((text) => {
+        const cell = document.createElement("th");
+        cell.textContent =
+            text;
+        headRow.appendChild(cell);
+    });
+    head.appendChild(headRow);
+    const body = document.createElement("tbody");
+    visits.forEach((visit) => {
+        const row = document.createElement("tr");
+        row.className =
+            "owner-table-row";
+        row.tabIndex =
+            0;
+        const openPatient = () => {
+            window.location.href =
+                `patient.html?patientId=${visit.patientId}`;
+        };
+        row.addEventListener("click", openPatient);
+        row.addEventListener("keydown", (event) => {
+            if (event.key
+                === "Enter"
+                ||
+                    event.key
+                        === " ") {
+                event.preventDefault();
+                openPatient();
+            }
+        });
+        [
+            visit.date,
+            visit.patientName,
+            visit.reason,
+            visit.veterinarian
+        ].forEach((text) => {
+            const cell = document.createElement("td");
+            cell.textContent =
+                text;
+            row.appendChild(cell);
+        });
+        body.appendChild(row);
+    });
+    table.append(head, body);
+    wrapper.appendChild(table);
+    return wrapper;
+};
+/* =====================================
+   INVOICE TABLE
+===================================== */
+const createInvoiceTable = (ownerId) => {
+    const wrapper = document.createElement("div");
+    wrapper.className =
+        "owner-table-wrapper";
+    const invoices = getOwnerInvoices(ownerId);
+    if (invoices.length === 0) {
+        const empty = document.createElement("div");
+        empty.className =
+            "owner-empty-state";
+        empty.textContent =
+            "Asiakkaalla ei ole laskuja.";
+        wrapper.appendChild(empty);
+        return wrapper;
+    }
+    const table = document.createElement("table");
+    table.className =
+        "owner-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    [
+        "Lasku",
+        "Päivä",
+        "Lemmikki",
+        "Summa",
+        "Eräpäivä",
+        "Tila"
+    ].forEach((text) => {
+        const cell = document.createElement("th");
+        cell.textContent =
+            text;
+        headRow.appendChild(cell);
+    });
+    head.appendChild(headRow);
+    const body = document.createElement("tbody");
+    invoices.forEach((invoice) => {
+        const row = document.createElement("tr");
+        const values = [
+            `#${invoice.invoiceNumber}`,
+            invoice.issueDate,
+            invoice.patientName,
+            formatEuro(invoice.total),
+            invoice.dueDate
+        ];
+        values.forEach((text) => {
+            const cell = document.createElement("td");
+            cell.textContent =
+                text;
+            row.appendChild(cell);
+        });
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className =
+            `invoice-status invoice-status-${invoice.status}`;
+        status.textContent =
+            getInvoiceStatusLabel(invoice.status);
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+        body.appendChild(row);
+    });
+    table.append(head, body);
+    wrapper.appendChild(table);
+    return wrapper;
+};
+/* =====================================
+   PAGE
 ===================================== */
 const renderOwnerContent = (page, owner) => {
     page.replaceChildren();
@@ -109,7 +244,7 @@ const renderOwnerContent = (page, owner) => {
         "← Takaisin asiakkaisiin";
     page.appendChild(back);
     /* =====================================
-       OWNER INFORMATION
+       OWNER
     ===================================== */
     const ownerSection = document.createElement("section");
     ownerSection.className =
@@ -119,7 +254,7 @@ const renderOwnerContent = (page, owner) => {
     editButton.type =
         "button";
     editButton.className =
-        "admin-button admin-button-secondary";
+        "admin-button admin-button-secondary owner-edit-button";
     editButton.textContent =
         "Muokkaa tietoja";
     editButton.addEventListener("click", () => {
@@ -161,30 +296,35 @@ const renderOwnerContent = (page, owner) => {
     owner.pets.forEach((pet) => {
         pets.appendChild(createPetCard(pet));
     });
-    if (owner.pets.length === 0) {
-        const empty = document.createElement("div");
-        empty.className =
-            "owner-empty-pets";
-        empty.textContent =
-            "Omistajalle ei ole vielä lisätty lemmikkejä.";
-        pets.appendChild(empty);
-    }
     petsSection.appendChild(pets);
-    /* DEVELOPMENT WARNING */
-    const warning = document.createElement("div");
-    warning.className =
-        "admin-demo-warning";
-    const warningHeading = document.createElement("strong");
-    warningHeading.textContent =
-        "Testidata";
-    const warningText = document.createElement("p");
-    warningText.textContent =
-        "Omistajan tai lemmikin muutokset säilyvät vain nykyisen sivuistunnon ajan. Tietokantatallennus lisätään backend-vaiheessa.";
-    warning.append(warningHeading, warningText);
-    page.append(ownerSection, petsSection, warning);
+    /* =====================================
+       VISIT HISTORY
+    ===================================== */
+    const visitSection = document.createElement("section");
+    visitSection.className =
+        "admin-section";
+    const visitHeader = createSectionHeader("Historia", "Käyntihistoria");
+    visitSection.append(visitHeader.element, createVisitHistory(owner.id));
+    /* =====================================
+       BILLING
+    ===================================== */
+    const billingSection = document.createElement("section");
+    billingSection.className =
+        "admin-section";
+    const billingHeader = createSectionHeader("Laskutus", "Maksut ja laskutus");
+    billingSection.appendChild(billingHeader.element);
+    const latestPayment = getLatestOwnerPayment(owner.id);
+    const billingSummary = document.createElement("div");
+    billingSummary.className =
+        "billing-summary";
+    billingSummary.append(createInfoCard("Avoin saldo", formatEuro(getOwnerOpenBalance(owner.id))), createInfoCard("Erääntynyt", formatEuro(getOwnerOverdueBalance(owner.id))), createInfoCard("Viimeisin maksu", latestPayment
+        ? `${formatEuro(latestPayment.amount)} · ${latestPayment.paidAt}`
+        : "-"));
+    billingSection.append(billingSummary, createInvoiceTable(owner.id));
+    page.append(ownerSection, petsSection, visitSection, billingSection);
 };
 /* =====================================
-   RENDER PAGE
+   RENDER
 ===================================== */
 export const renderOwner = () => {
     const page = document.getElementById("ownerPage");
@@ -193,24 +333,6 @@ export const renderOwner = () => {
     }
     const owner = getCurrentOwner();
     if (!owner) {
-        const notFound = document.createElement("div");
-        notFound.className =
-            "owner-not-found";
-        const heading = document.createElement("h2");
-        heading.textContent =
-            "Omistajaa ei löytynyt";
-        const text = document.createElement("p");
-        text.textContent =
-            "Tarkista omistaja-ID tai palaa potilaskortistoon.";
-        const back = document.createElement("a");
-        back.href =
-            "customers.html";
-        back.className =
-            "admin-button admin-button-primary";
-        back.textContent =
-            "Takaisin potilaskortistoon";
-        notFound.append(heading, text, back);
-        page.appendChild(notFound);
         return;
     }
     renderOwnerContent(page, owner);

@@ -4,6 +4,10 @@
     Koordinoi uuden käyntikertomuksen
     omistajahakua, potilasvalintaa,
     lomaketta ja tulostetta.
+
+    Jos sivulle tullaan potilaskortilta
+    patientId-parametrilla, omistaja ja
+    potilas valitaan automaattisesti.
 */
 
 
@@ -40,6 +44,103 @@ import type {
 import {
     createVisitPrintPreview
 } from "./visitPrint.js";
+
+
+/* =====================================
+   URL PATIENT
+===================================== */
+
+interface PatientSelection {
+    owner: Customer;
+    pet: PetSummary;
+}
+
+
+const getPatientIdFromUrl =
+    (): number | null => {
+
+        const parameters =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const value =
+            parameters.get(
+                "patientId"
+            );
+
+
+        if (
+            value === null
+        ) {
+            return null;
+        }
+
+
+        const patientId =
+            Number(
+                value
+            );
+
+
+        if (
+            Number.isNaN(
+                patientId
+            )
+        ) {
+            return null;
+        }
+
+
+        return patientId;
+    };
+
+
+const getPatientSelectionFromUrl =
+    (): PatientSelection | null => {
+
+        const patientId =
+            getPatientIdFromUrl();
+
+
+        if (
+            patientId === null
+        ) {
+            return null;
+        }
+
+
+        for (
+            const owner
+            of customers
+        ) {
+
+            const pet =
+                owner.pets.find(
+                    (currentPet) =>
+                        currentPet.id
+                        === patientId
+                );
+
+
+            if (
+                pet
+            ) {
+
+                return {
+                    owner:
+                        owner,
+
+                    pet:
+                        pet
+                };
+            }
+        }
+
+
+        return null;
+    };
 
 
 /* =====================================
@@ -147,7 +248,9 @@ export const renderVisit = (): void => {
         null;
 
 
-    /* PAGE HEADING */
+    /* =====================================
+       PAGE HEADING
+    ===================================== */
 
     const pageHeading =
         document.createElement(
@@ -170,7 +273,7 @@ export const renderVisit = (): void => {
 
 
     eyebrow.textContent =
-        "Vaihe 1";
+        "Käyntikertomus";
 
 
     const heading =
@@ -180,7 +283,7 @@ export const renderVisit = (): void => {
 
 
     heading.textContent =
-        "Valitse potilas";
+        "Uusi käyntikertomus";
 
 
     const description =
@@ -190,7 +293,7 @@ export const renderVisit = (): void => {
 
 
     description.textContent =
-        "Hae omistaja ja valitse sen jälkeen oikea lemmikki.";
+        "Valitse potilas ja kirjaa käynnin tiedot.";
 
 
     pageHeading.append(
@@ -200,7 +303,9 @@ export const renderVisit = (): void => {
     );
 
 
-    /* OWNER PANEL */
+    /* =====================================
+       OWNER PANEL
+    ===================================== */
 
     const ownerPanel =
         document.createElement(
@@ -294,7 +399,9 @@ export const renderVisit = (): void => {
     );
 
 
-    /* PET PANEL */
+    /* =====================================
+       PET PANEL
+    ===================================== */
 
     const petPanel =
         document.createElement(
@@ -330,13 +437,17 @@ export const renderVisit = (): void => {
     );
 
 
-    /* PRINT */
+    /* =====================================
+       PRINT
+    ===================================== */
 
     const printPreview =
         createVisitPrintPreview();
 
 
-    /* FORM CONTROLLER */
+    /* =====================================
+       FORM CONTROLLER
+    ===================================== */
 
     let formController:
         VisitFormController;
@@ -351,7 +462,6 @@ export const renderVisit = (): void => {
                         printPreview.show(
                             draft
                         );
-
                     },
 
                 onPrint:
@@ -360,28 +470,23 @@ export const renderVisit = (): void => {
                         printPreview.print(
                             draft
                         );
-
                     },
 
                 onSubmit:
                     () => {
 
-                        /*
-                            Oikea tallennus tehdään
-                            myöhemmin backendin kautta.
-                        */
-
                         formController.setStatus(
                             "Käyntikertomus on valmis käyttöliittymässä. Tietokantatallennus lisätään backend-vaiheessa.",
                             "success"
                         );
-
                     }
             }
         );
 
 
-    /* FORM PANEL */
+    /* =====================================
+       FORM PANEL
+    ===================================== */
 
     const formPanel =
         document.createElement(
@@ -407,7 +512,9 @@ export const renderVisit = (): void => {
     );
 
 
-    /* OWNER SELECTION */
+    /* =====================================
+       OWNER SELECTION
+    ===================================== */
 
     const selectOwner = (
         owner: Customer
@@ -456,7 +563,9 @@ export const renderVisit = (): void => {
     };
 
 
-    /* PET SELECTION */
+    /* =====================================
+       PET SELECTION
+    ===================================== */
 
     const selectPet = (
         pet: PetSummary
@@ -490,21 +599,12 @@ export const renderVisit = (): void => {
         formPanel.classList.remove(
             "visit-hidden"
         );
-
-
-        formPanel.scrollIntoView(
-            {
-                behavior:
-                    "smooth",
-
-                block:
-                    "start"
-            }
-        );
     };
 
 
-    /* SEARCH */
+    /* =====================================
+       SEARCH
+    ===================================== */
 
     searchInput.addEventListener(
         "input",
@@ -568,52 +668,87 @@ export const renderVisit = (): void => {
     );
 
 
-    /* DEVELOPMENT WARNING */
-
-    const warning =
-        document.createElement(
-            "div"
-        );
-
-
-    warning.className =
-        "admin-demo-warning";
-
-
-    const warningTitle =
-        document.createElement(
-            "strong"
-        );
-
-
-    warningTitle.textContent =
-        "Kehitysversio";
-
-
-    const warningText =
-        document.createElement(
-            "p"
-        );
-
-
-    warningText.textContent =
-        "Käyntikertomusta ei vielä tallenneta tietokantaan. Sivulla käytetään vain kuvitteellista testidataa.";
-
-
-    warning.append(
-        warningTitle,
-        warningText
-    );
-
-
-    /* PAGE */
+    /* =====================================
+       PAGE
+    ===================================== */
 
     page.append(
         pageHeading,
         ownerPanel,
         petPanel,
         formPanel,
-        warning,
         printPreview.element
     );
+
+
+    /* =====================================
+       AUTOMATIC PATIENT SELECTION
+    ===================================== */
+
+    const automaticSelection =
+        getPatientSelectionFromUrl();
+
+
+    if (
+        automaticSelection
+    ) {
+
+        selectedOwner =
+            automaticSelection.owner;
+
+
+        selectedPet =
+            automaticSelection.pet;
+
+
+        searchInput.value =
+            selectedOwner.name;
+
+
+        renderSelectedOwner(
+            ownerResults,
+            selectedOwner
+        );
+
+
+        renderPetSelection(
+            petList,
+            selectedOwner.pets,
+            selectedPet.id,
+            selectPet
+        );
+
+
+        formController.fillSelection(
+            selectedOwner,
+            selectedPet
+        );
+
+
+        petPanel.classList.remove(
+            "visit-hidden"
+        );
+
+
+        formPanel.classList.remove(
+            "visit-hidden"
+        );
+
+
+        /*
+            Potilaskortilta tullessa
+            käyttäjä viedään suoraan
+            käyntikertomuksen lomakkeeseen.
+        */
+
+        formPanel.scrollIntoView(
+            {
+                behavior:
+                    "smooth",
+
+                block:
+                    "start"
+            }
+        );
+    }
 };

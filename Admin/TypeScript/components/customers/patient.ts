@@ -687,28 +687,9 @@ export const renderPatient =
         } = context;
 
 
-        const back =
-            document.createElement(
-                "a"
-            );
-
-
-        back.href =
-            `owner.html?ownerId=${owner.id}`;
-
-
-        back.className =
-            "admin-text-link patient-back-link";
-
-
-        back.textContent =
-            `← Takaisin omistajaan: ${owner.name}`;
-
-
-        page.appendChild(
-            back
-        );
-
+        /* =====================================
+           BASIC INFORMATION
+        ===================================== */
 
         const basicSection =
             document.createElement(
@@ -717,7 +698,7 @@ export const renderPatient =
 
 
         basicSection.className =
-            "admin-section";
+            "admin-section patient-first-section";
 
 
         const basicHeader =
@@ -780,6 +761,10 @@ export const renderPatient =
             basicGrid
         );
 
+
+        /* =====================================
+           OWNER
+        ===================================== */
 
         const ownerSection =
             document.createElement(
@@ -859,6 +844,10 @@ export const renderPatient =
         );
 
 
+        /* =====================================
+           VISIT HISTORY
+        ===================================== */
+
         const historySection =
             document.createElement(
                 "section"
@@ -876,29 +865,6 @@ export const renderPatient =
             );
 
 
-        const newVisit =
-            document.createElement(
-                "a"
-            );
-
-
-        newVisit.href =
-            `../Visit/visit.html?patientId=${patient.id}`;
-
-
-        newVisit.className =
-            "admin-button admin-button-primary";
-
-
-        newVisit.textContent =
-            "+ Uusi käyntikertomus";
-
-
-        historyHeader.actions.appendChild(
-            newVisit
-        );
-
-
         historySection.append(
             historyHeader.element,
             createVisitHistory(
@@ -907,46 +873,9 @@ export const renderPatient =
         );
 
 
-        const warning =
-            document.createElement(
-                "div"
-            );
-
-
-        warning.className =
-            "admin-demo-warning";
-
-
-        const warningHeading =
-            document.createElement(
-                "strong"
-            );
-
-
-        warningHeading.textContent =
-            "Testidata";
-
-
-        const warningText =
-            document.createElement(
-                "p"
-            );
-
-
-        warningText.textContent =
-            "Tämän sivun tiedot ovat vain käyttöliittymän kehittämistä varten eivätkä tallennu tietokantaan.";
-
-
-        warning.append(
-            warningHeading,
-            warningText
-        );
-
-
         page.append(
             basicSection,
             ownerSection,
-            historySection,
-            warning
+            historySection
         );
     };

@@ -4,11 +4,44 @@
     Koordinoi uuden käyntikertomuksen
     omistajahakua, potilasvalintaa,
     lomaketta ja tulostetta.
+
+    Jos sivulle tullaan potilaskortilta
+    patientId-parametrilla, omistaja ja
+    potilas valitaan automaattisesti.
 */
 import { customers } from "../customers/customersData.js";
 import { filterVisitOwners, renderOwnerResults, renderOwnerStartState, renderPetSelection, renderSelectedOwner } from "./visitSearch.js";
 import { createVisitForm } from "./visitForm.js";
 import { createVisitPrintPreview } from "./visitPrint.js";
+const getPatientIdFromUrl = () => {
+    const parameters = new URLSearchParams(window.location.search);
+    const value = parameters.get("patientId");
+    if (value === null) {
+        return null;
+    }
+    const patientId = Number(value);
+    if (Number.isNaN(patientId)) {
+        return null;
+    }
+    return patientId;
+};
+const getPatientSelectionFromUrl = () => {
+    const patientId = getPatientIdFromUrl();
+    if (patientId === null) {
+        return null;
+    }
+    for (const owner of customers) {
+        const pet = owner.pets.find((currentPet) => currentPet.id
+            === patientId);
+        if (pet) {
+            return {
+                owner: owner,
+                pet: pet
+            };
+        }
+    }
+    return null;
+};
 /* =====================================
    PANEL HELPERS
 ===================================== */
@@ -42,7 +75,9 @@ export const renderVisit = () => {
     }
     let selectedOwner = null;
     let selectedPet = null;
-    /* PAGE HEADING */
+    /* =====================================
+       PAGE HEADING
+    ===================================== */
     const pageHeading = document.createElement("section");
     pageHeading.className =
         "visit-page-heading";
@@ -50,15 +85,17 @@ export const renderVisit = () => {
     eyebrow.className =
         "admin-eyebrow";
     eyebrow.textContent =
-        "Vaihe 1";
+        "Käyntikertomus";
     const heading = document.createElement("h2");
     heading.textContent =
-        "Valitse potilas";
+        "Uusi käyntikertomus";
     const description = document.createElement("p");
     description.textContent =
-        "Hae omistaja ja valitse sen jälkeen oikea lemmikki.";
+        "Valitse potilas ja kirjaa käynnin tiedot.";
     pageHeading.append(eyebrow, heading, description);
-    /* OWNER PANEL */
+    /* =====================================
+       OWNER PANEL
+    ===================================== */
     const ownerPanel = document.createElement("section");
     ownerPanel.className =
         "visit-panel";
@@ -86,7 +123,9 @@ export const renderVisit = () => {
         "owner-search-results";
     renderOwnerStartState(ownerResults);
     ownerPanel.append(searchWrapper, ownerResults);
-    /* PET PANEL */
+    /* =====================================
+       PET PANEL
+    ===================================== */
     const petPanel = document.createElement("section");
     petPanel.className =
         "visit-panel visit-hidden";
@@ -95,9 +134,13 @@ export const renderVisit = () => {
     petList.className =
         "pet-selection-grid";
     petPanel.appendChild(petList);
-    /* PRINT */
+    /* =====================================
+       PRINT
+    ===================================== */
     const printPreview = createVisitPrintPreview();
-    /* FORM CONTROLLER */
+    /* =====================================
+       FORM CONTROLLER
+    ===================================== */
     let formController;
     formController =
         createVisitForm({
@@ -108,20 +151,20 @@ export const renderVisit = () => {
                 printPreview.print(draft);
             },
             onSubmit: () => {
-                /*
-                    Oikea tallennus tehdään
-                    myöhemmin backendin kautta.
-                */
                 formController.setStatus("Käyntikertomus on valmis käyttöliittymässä. Tietokantatallennus lisätään backend-vaiheessa.", "success");
             }
         });
-    /* FORM PANEL */
+    /* =====================================
+       FORM PANEL
+    ===================================== */
     const formPanel = document.createElement("section");
     formPanel.className =
         "visit-panel visit-hidden";
     formPanel.appendChild(createPanelHeader("3", "Käyntikertomus", "Omistajan ja potilaan tiedot täyttyvät automaattisesti."));
     formPanel.appendChild(formController.element);
-    /* OWNER SELECTION */
+    /* =====================================
+       OWNER SELECTION
+    ===================================== */
     const selectOwner = (owner) => {
         selectedOwner =
             owner;
@@ -136,7 +179,9 @@ export const renderVisit = () => {
         printPreview.hide();
         formController.reset();
     };
-    /* PET SELECTION */
+    /* =====================================
+       PET SELECTION
+    ===================================== */
     const selectPet = (pet) => {
         if (!selectedOwner) {
             return;
@@ -146,12 +191,10 @@ export const renderVisit = () => {
         renderPetSelection(petList, selectedOwner.pets, selectedPet.id, selectPet);
         formController.fillSelection(selectedOwner, selectedPet);
         formPanel.classList.remove("visit-hidden");
-        formPanel.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
     };
-    /* SEARCH */
+    /* =====================================
+       SEARCH
+    ===================================== */
     searchInput.addEventListener("input", () => {
         const searchTerm = searchInput.value
             .trim();
@@ -170,17 +213,34 @@ export const renderVisit = () => {
         const matches = filterVisitOwners(customers, searchTerm);
         renderOwnerResults(ownerResults, matches, selectOwner);
     });
-    /* DEVELOPMENT WARNING */
-    const warning = document.createElement("div");
-    warning.className =
-        "admin-demo-warning";
-    const warningTitle = document.createElement("strong");
-    warningTitle.textContent =
-        "Kehitysversio";
-    const warningText = document.createElement("p");
-    warningText.textContent =
-        "Käyntikertomusta ei vielä tallenneta tietokantaan. Sivulla käytetään vain kuvitteellista testidataa.";
-    warning.append(warningTitle, warningText);
-    /* PAGE */
-    page.append(pageHeading, ownerPanel, petPanel, formPanel, warning, printPreview.element);
+    /* =====================================
+       PAGE
+    ===================================== */
+    page.append(pageHeading, ownerPanel, petPanel, formPanel, printPreview.element);
+    /* =====================================
+       AUTOMATIC PATIENT SELECTION
+    ===================================== */
+    const automaticSelection = getPatientSelectionFromUrl();
+    if (automaticSelection) {
+        selectedOwner =
+            automaticSelection.owner;
+        selectedPet =
+            automaticSelection.pet;
+        searchInput.value =
+            selectedOwner.name;
+        renderSelectedOwner(ownerResults, selectedOwner);
+        renderPetSelection(petList, selectedOwner.pets, selectedPet.id, selectPet);
+        formController.fillSelection(selectedOwner, selectedPet);
+        petPanel.classList.remove("visit-hidden");
+        formPanel.classList.remove("visit-hidden");
+        /*
+            Potilaskortilta tullessa
+            käyttäjä viedään suoraan
+            käyntikertomuksen lomakkeeseen.
+        */
+        formPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 };

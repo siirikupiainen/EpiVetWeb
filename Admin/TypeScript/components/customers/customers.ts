@@ -1,8 +1,7 @@
 /*
     CUSTOMERS PAGE
 
-    Potilaskortiston asiakaslista,
-    haku ja uuden asiakkaan lisääminen.
+    Potilaskortiston asiakaslista ja haku.
 
     Asiakkaan klikkaaminen avaa suoraan
     omistajan oman korttinäkymän.
@@ -23,11 +22,6 @@ import {
     filterCustomers,
     renderCustomerList
 } from "./customersList.js";
-
-
-import {
-    openNewCustomerModal
-} from "./customersModal.js";
 
 
 /* =====================================
@@ -194,12 +188,12 @@ export const renderCustomers =
 
         const addButton =
             document.createElement(
-                "button"
+                "a"
             );
 
 
-        addButton.type =
-            "button";
+        addButton.href =
+            "new-customer.html";
 
 
         addButton.className =
@@ -256,7 +250,7 @@ export const renderCustomers =
 
 
         /* =====================================
-           CUSTOMER LIST
+           LIST
         ===================================== */
 
         const list =
@@ -268,10 +262,6 @@ export const renderCustomers =
         list.className =
             "customers-list";
 
-
-        /* =====================================
-           EMPTY STATE
-        ===================================== */
 
         const empty =
             document.createElement(
@@ -309,62 +299,17 @@ export const renderCustomers =
         );
 
 
-        /* =====================================
-           DEVELOPMENT WARNING
-        ===================================== */
-
-        const warning =
-            document.createElement(
-                "div"
-            );
-
-
-        warning.className =
-            "admin-demo-warning";
-
-
-        const warningHeading =
-            document.createElement(
-                "strong"
-            );
-
-
-        warningHeading.textContent =
-            "Kehitysversio";
-
-
-        const warningText =
-            document.createElement(
-                "p"
-            );
-
-
-        warningText.textContent =
-            "Sivulla käytetään tällä hetkellä vain testitietoja. Tiedot eivät vielä tallennu tietokantaan.";
-
-
-        warning.append(
-            warningHeading,
-            warningText
-        );
-
-
-        /* =====================================
-           PAGE
-        ===================================== */
-
         page.append(
             heading,
             toolbar,
             listHead,
             list,
-            empty,
-            warning
+            empty
         );
 
 
         /* =====================================
-           REFRESH LIST
+           REFRESH
         ===================================== */
 
         const refresh =
@@ -386,34 +331,11 @@ export const renderCustomers =
             };
 
 
-        /* =====================================
-           SEARCH
-        ===================================== */
-
         searchInput.addEventListener(
             "input",
             refresh
         );
 
-
-        /* =====================================
-           ADD CUSTOMER
-        ===================================== */
-
-        addButton.addEventListener(
-            "click",
-            () => {
-
-                openNewCustomerModal(
-                    refresh
-                );
-            }
-        );
-
-
-        /* =====================================
-           INITIAL RENDER
-        ===================================== */
 
         refresh();
     };

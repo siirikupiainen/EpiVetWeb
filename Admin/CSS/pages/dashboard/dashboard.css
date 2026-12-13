@@ -5,7 +5,9 @@
 */
 
 
-/* MAIN ACTION */
+/* =====================================
+   MAIN ACTION
+===================================== */
 
 .visit-action {
     margin-bottom: 30px;
@@ -67,7 +69,9 @@
 }
 
 
-/* STATS */
+/* =====================================
+   STAT / NAVIGATION CARDS
+===================================== */
 
 .admin-stats {
     margin-bottom: 30px;
@@ -75,16 +79,25 @@
     display: grid;
 
     grid-template-columns:
-        repeat(4, minmax(0, 1fr));
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
 
     gap: 18px;
 }
 
 
 .stat-card {
-    min-height: 165px;
+    position: relative;
+
+    min-height: 175px;
 
     padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
 
     border:
         1px solid var(--border);
@@ -95,18 +108,46 @@
     background:
         var(--surface);
 
+    color:
+        var(--off-white);
+
+    text-decoration: none;
+
     transition:
         transform 0.2s ease,
-        border-color 0.2s ease;
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 
 .stat-card:hover {
     transform:
-        translateY(-3px);
+        translateY(-4px);
 
     border-color:
         var(--border-strong);
+
+    background:
+        var(--surface-light);
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            0,
+            0,
+            0,
+            0.16
+        );
+}
+
+
+.stat-card:focus-visible {
+    outline:
+        2px solid var(--sage);
+
+    outline-offset:
+        3px;
 }
 
 
@@ -116,6 +157,7 @@
     margin-bottom: 28px;
 
     font-size: 0.7rem;
+
     font-weight: 800;
 
     text-transform: uppercase;
@@ -139,25 +181,31 @@
 
 
 .stat-card p {
+    margin: 0;
+
     color:
         var(--sage-light);
 }
 
 
-/* DASHBOARD GRID */
+/* =====================================
+   DASHBOARD GRID
+===================================== */
 
 .dashboard-grid {
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1.5fr)
-        minmax(300px, 0.5fr);
+        minmax(0, 1.35fr)
+        minmax(360px, 0.65fr);
 
     gap: 20px;
 }
 
 
-/* PANELS */
+/* =====================================
+   PANELS
+===================================== */
 
 .admin-panel {
     padding: 28px;
@@ -180,7 +228,7 @@
 
     justify-content: space-between;
 
-    align-items: flex-end;
+    align-items: center;
 
     gap: 20px;
 }
@@ -194,7 +242,39 @@
 }
 
 
-/* EMPTY STATE */
+.admin-panel-header
+.admin-text-link {
+    flex-shrink: 0;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   PRESCRIPTION PANEL
+===================================== */
+
+.dashboard-prescriptions-panel
+.admin-panel-header h2 {
+    white-space: nowrap;
+}
+
+
+.dashboard-prescriptions-panel
+.admin-panel-header > div {
+    min-width: 0;
+}
+
+
+.dashboard-prescriptions-panel
+.admin-panel-header {
+    gap: 14px;
+}
+
+
+/* =====================================
+   EMPTY STATE
+===================================== */
 
 .empty-state {
     min-height: 190px;
@@ -217,7 +297,12 @@
         var(--radius-small);
 
     background:
-        rgba(16, 18, 14, 0.45);
+        rgba(
+            16,
+            18,
+            14,
+            0.45
+        );
 }
 
 
@@ -238,137 +323,15 @@
 }
 
 
-/* QUICK ACTIONS */
+/* =====================================
+   RESPONSIVE
+===================================== */
 
-.dashboard-actions-panel {
-    grid-column:
-        1 / -1;
+@media (max-width: 1150px) {
 
-    padding:
-        24px 28px 28px;
-}
-
-
-.dashboard-actions-panel
-.admin-panel-header {
-    margin-bottom: 18px;
-}
-
-
-.quick-actions {
-    display: grid;
-
-    grid-template-columns:
-        repeat(5, minmax(0, 1fr));
-
-    gap: 14px;
-}
-
-
-.admin-action-card {
-    min-height: 148px;
-
-    padding:
-        18px 16px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius-small);
-
-    text-align: center;
-
-    background:
-        var(--bg);
-
-    transition:
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        background 0.2s ease;
-}
-
-
-.admin-action-card:hover {
-    transform:
-        translateY(-3px);
-
-    border-color:
-        var(--border-strong);
-
-    background:
-        var(--bg-soft);
-}
-
-
-.admin-action-card:focus-visible {
-    outline:
-        2px solid var(--sage);
-
-    outline-offset:
-        3px;
-}
-
-
-.action-symbol {
-    width: 36px;
-    height: 36px;
-
-    margin-bottom: 4px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: 1.15rem;
-    font-weight: 700;
-
-    color:
-        var(--camel);
-}
-
-
-.admin-action-card strong {
-    min-height: 22px;
-
-    margin-bottom: 6px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: 0.95rem;
-}
-
-
-.admin-action-card p {
-    min-height: 36px;
-
-    font-size: 0.78rem;
-
-    line-height: 1.35;
-
-    color:
-        var(--sage);
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 1200px) {
-
-    .quick-actions {
+    .dashboard-grid {
         grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+            1fr;
     }
 
 }
@@ -378,19 +341,10 @@
 
     .admin-stats {
         grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-
-    .dashboard-grid {
-        grid-template-columns:
-            1fr;
-    }
-
-
-    .dashboard-actions-panel {
-        grid-column:
-            auto;
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
     }
 
 }
@@ -420,14 +374,16 @@
     }
 
 
-    .dashboard-actions-panel {
-        padding: 22px;
+    .admin-panel-header {
+        align-items: flex-start;
+
+        flex-direction: column;
     }
 
 
-    .quick-actions {
-        grid-template-columns:
-            1fr;
+    .dashboard-prescriptions-panel
+    .admin-panel-header h2 {
+        white-space: normal;
     }
 
 }

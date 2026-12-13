@@ -205,17 +205,12 @@ export const renderPatient = () => {
         return;
     }
     const { owner, patient } = context;
-    const back = document.createElement("a");
-    back.href =
-        `owner.html?ownerId=${owner.id}`;
-    back.className =
-        "admin-text-link patient-back-link";
-    back.textContent =
-        `← Takaisin omistajaan: ${owner.name}`;
-    page.appendChild(back);
+    /* =====================================
+       BASIC INFORMATION
+    ===================================== */
     const basicSection = document.createElement("section");
     basicSection.className =
-        "admin-section";
+        "admin-section patient-first-section";
     const basicHeader = createSectionHeader("Perustiedot", patient.name);
     basicSection.appendChild(basicHeader.element);
     const basicGrid = document.createElement("div");
@@ -224,6 +219,9 @@ export const renderPatient = () => {
     basicGrid.append(createInfoCard("Laji", patient.species), createInfoCard("Rotu", patient.breed), createInfoCard("Syntymäaika", patient.birthDate), createInfoCard("Sukupuoli", patient.sex), createInfoCard("Paino", patient.weight), createInfoCard("Vakuutus", patient.insurance
         || "-"));
     basicSection.appendChild(basicGrid);
+    /* =====================================
+       OWNER
+    ===================================== */
     const ownerSection = document.createElement("section");
     ownerSection.className =
         "admin-section";
@@ -242,28 +240,13 @@ export const renderPatient = () => {
         "admin-info-grid";
     ownerGrid.append(createInfoCard("Puhelin", owner.phone), createInfoCard("Sähköposti", owner.email), createInfoCard("Osoite", owner.address));
     ownerSection.appendChild(ownerGrid);
+    /* =====================================
+       VISIT HISTORY
+    ===================================== */
     const historySection = document.createElement("section");
     historySection.className =
         "admin-section";
     const historyHeader = createSectionHeader("Historia", "Käyntikertomukset");
-    const newVisit = document.createElement("a");
-    newVisit.href =
-        `../Visit/visit.html?patientId=${patient.id}`;
-    newVisit.className =
-        "admin-button admin-button-primary";
-    newVisit.textContent =
-        "+ Uusi käyntikertomus";
-    historyHeader.actions.appendChild(newVisit);
     historySection.append(historyHeader.element, createVisitHistory(patient.id));
-    const warning = document.createElement("div");
-    warning.className =
-        "admin-demo-warning";
-    const warningHeading = document.createElement("strong");
-    warningHeading.textContent =
-        "Testidata";
-    const warningText = document.createElement("p");
-    warningText.textContent =
-        "Tämän sivun tiedot ovat vain käyttöliittymän kehittämistä varten eivätkä tallennu tietokantaan.";
-    warning.append(warningHeading, warningText);
-    page.append(basicSection, ownerSection, historySection, warning);
+    page.append(basicSection, ownerSection, historySection);
 };

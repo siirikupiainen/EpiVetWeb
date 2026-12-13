@@ -9,6 +9,7 @@ import { renderTopbar } from "./components/topbar.js";
 import { renderDashboard } from "./components/dashboard/dashboard.js";
 import { renderAppointments } from "./components/appointments/appointments.js";
 import { renderCustomers } from "./components/customers/customers.js";
+import { renderNewCustomer } from "./components/customers/newCustomer.js";
 import { renderOwner } from "./components/customers/owner.js";
 import { getCurrentOwner } from "./components/customers/ownerData.js";
 import { renderPatient } from "./components/customers/patient.js";
@@ -29,8 +30,8 @@ const renderAdminLayout = () => {
    DASHBOARD
 ===================================== */
 const renderDashboardPage = () => {
-    const dashboard = document.getElementById("dashboardPage");
-    if (!dashboard) {
+    const page = document.getElementById("dashboardPage");
+    if (!page) {
         return;
     }
     renderTopbar("Hallintapaneeli", "EpiVet Admin", {
@@ -66,6 +67,17 @@ const renderCustomersPage = () => {
     renderCustomers();
 };
 /* =====================================
+   NEW CUSTOMER
+===================================== */
+const renderNewCustomerPage = () => {
+    const page = document.getElementById("newCustomerPage");
+    if (!page) {
+        return;
+    }
+    renderTopbar("Uusi asiakas", "Potilaskortisto");
+    renderNewCustomer();
+};
+/* =====================================
    OWNER
 ===================================== */
 const renderOwnerPage = () => {
@@ -74,12 +86,9 @@ const renderOwnerPage = () => {
         return;
     }
     const owner = getCurrentOwner();
-    if (owner) {
-        renderTopbar(owner.name, "Potilaskortisto");
-    }
-    else {
-        renderTopbar("Omistajaa ei löytynyt", "Potilaskortisto");
-    }
+    renderTopbar(owner
+        ? owner.name
+        : "Omistajaa ei löytynyt", "Potilaskortisto");
     renderOwner();
 };
 /* =====================================
@@ -98,8 +107,8 @@ const renderPatientPage = () => {
                 label: "+ Uusi käyntikertomus"
             }
         });
-        const button = document.getElementById("newPatientVisitButton");
-        button
+        document
+            .getElementById("newPatientVisitButton")
             ?.addEventListener("click", () => {
             window.location.href =
                 `../Visit/visit.html?patientId=${context.patient.id}`;
@@ -141,6 +150,7 @@ const initializeAdmin = () => {
     renderDashboardPage();
     renderAppointmentsPage();
     renderCustomersPage();
+    renderNewCustomerPage();
     renderOwnerPage();
     renderPatientPage();
     renderVisitPage();

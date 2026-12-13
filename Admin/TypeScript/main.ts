@@ -36,6 +36,11 @@ import {
 
 
 import {
+    renderNewCustomer
+} from "./components/customers/newCustomer.js";
+
+
+import {
     renderOwner
 } from "./components/customers/owner.js";
 
@@ -96,14 +101,14 @@ const renderAdminLayout =
 const renderDashboardPage =
     (): void => {
 
-        const dashboard =
+        const page =
             document.getElementById(
                 "dashboardPage"
             );
 
 
         if (
-            !dashboard
+            !page
         ) {
             return;
         }
@@ -192,6 +197,36 @@ const renderCustomersPage =
 
 
 /* =====================================
+   NEW CUSTOMER
+===================================== */
+
+const renderNewCustomerPage =
+    (): void => {
+
+        const page =
+            document.getElementById(
+                "newCustomerPage"
+            );
+
+
+        if (
+            !page
+        ) {
+            return;
+        }
+
+
+        renderTopbar(
+            "Uusi asiakas",
+            "Potilaskortisto"
+        );
+
+
+        renderNewCustomer();
+    };
+
+
+/* =====================================
    OWNER
 ===================================== */
 
@@ -215,22 +250,12 @@ const renderOwnerPage =
             getCurrentOwner();
 
 
-        if (
+        renderTopbar(
             owner
-        ) {
-
-            renderTopbar(
-                owner.name,
-                "Potilaskortisto"
-            );
-
-        } else {
-
-            renderTopbar(
-                "Omistajaa ei löytynyt",
-                "Potilaskortisto"
-            );
-        }
+                ? owner.name
+                : "Omistajaa ei löytynyt",
+            "Potilaskortisto"
+        );
 
 
         renderOwner();
@@ -280,13 +305,10 @@ const renderPatientPage =
             );
 
 
-            const button =
-                document.getElementById(
+            document
+                .getElementById(
                     "newPatientVisitButton"
-                );
-
-
-            button
+                )
                 ?.addEventListener(
                     "click",
                     () => {
@@ -385,6 +407,8 @@ const initializeAdmin =
         renderAppointmentsPage();
 
         renderCustomersPage();
+
+        renderNewCustomerPage();
 
         renderOwnerPage();
 
