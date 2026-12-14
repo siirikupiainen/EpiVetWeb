@@ -1,0 +1,1191 @@
+/*
+    ADMIN APPOINTMENT FORM
+
+    Uuden ajanvarauksen lomake
+    sekä olemassa olevan ajanvarauksen
+    katselunäkymä.
+*/
+
+
+/* =====================================
+   BACKDROP
+===================================== */
+
+.appointment-modal-backdrop {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    padding: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(
+            5,
+            6,
+            4,
+            0.78
+        );
+}
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+.appointment-modal {
+    width:
+        min(
+            720px,
+            100%
+        );
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 24px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    background:
+        var(--surface);
+
+    box-shadow:
+        0 25px 60px
+        rgba(
+            0,
+            0,
+            0,
+            0.42
+        );
+}
+
+
+.appointment-modal-header {
+    margin-bottom: 18px;
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+.appointment-modal-close {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--off-white);
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   EXISTING APPOINTMENT
+===================================== */
+
+.appointment-view-modal {
+    width:
+        min(
+            700px,
+            100%
+        );
+}
+
+
+.appointment-view-header {
+    padding-bottom: 18px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.appointment-view-header h2 {
+    margin-top: 3px;
+
+    font-size: 1.65rem;
+
+    line-height: 1.15;
+
+    letter-spacing:
+        -0.8px;
+}
+
+
+.appointment-view-subtitle {
+    margin-top: 6px;
+
+    font-size: 0.78rem;
+
+    color:
+        var(--sage);
+}
+
+
+.appointment-modal-content {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap: 10px;
+}
+
+
+.appointment-view-info {
+    margin-bottom: 22px;
+}
+
+
+.appointment-detail {
+    min-height: 82px;
+
+    padding:
+        14px 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+}
+
+
+.appointment-detail-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 0.65rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing:
+        0.8px;
+
+    color:
+        var(--sage);
+}
+
+
+.appointment-detail-value {
+    display: block;
+
+    font-size: 0.93rem;
+
+    line-height: 1.35;
+
+    color:
+        var(--off-white);
+}
+
+
+.appointment-view-section {
+    margin-top: 18px;
+}
+
+
+.appointment-view-section-label {
+    margin-bottom: 8px;
+
+    font-size: 0.67rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing:
+        0.8px;
+
+    color:
+        var(--camel);
+}
+
+
+.appointment-view-services {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.appointment-view-service {
+    padding:
+        13px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+}
+
+
+.appointment-view-service-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.appointment-view-service-info strong {
+    font-size: 0.88rem;
+
+    color:
+        var(--off-white);
+}
+
+
+.appointment-view-service-info span {
+    font-size: 0.72rem;
+
+    color:
+        var(--sage);
+}
+
+
+.appointment-view-reason {
+    min-height: 72px;
+
+    padding:
+        14px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+
+    font-size: 0.85rem;
+
+    line-height: 1.55;
+
+    color:
+        var(--sage-light);
+
+    white-space:
+        pre-wrap;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.appointment-edit-form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(
+                0,
+                1fr
+            )
+        );
+
+    gap: 10px;
+}
+
+
+.appointment-edit-field {
+    position: relative;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--bg);
+}
+
+
+.appointment-edit-field-full {
+    grid-column:
+        1 / -1;
+}
+
+
+.appointment-edit-field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 0.67rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing:
+        0.7px;
+
+    color:
+        var(--sage);
+}
+
+
+.appointment-edit-field input,
+.appointment-edit-field textarea {
+    width: 100%;
+
+    min-height: 42px;
+
+    padding:
+        9px 12px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--off-white);
+
+    font: inherit;
+}
+
+
+.appointment-edit-field textarea {
+    min-height: 96px;
+
+    resize: vertical;
+}
+
+
+.appointment-edit-field input:focus,
+.appointment-edit-field textarea:focus {
+    border-color:
+        var(--olive);
+}
+
+
+/* =====================================
+   SUGGESTIONS
+===================================== */
+
+.appointment-suggestions {
+    position: absolute;
+
+    top:
+        calc(
+            100% + 5px
+        );
+
+    left: 0;
+    right: 0;
+
+    z-index: 40;
+
+    max-height: 260px;
+
+    overflow-y: auto;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    background:
+        var(--surface-light);
+
+    box-shadow:
+        0 14px 32px
+        rgba(
+            0,
+            0,
+            0,
+            0.40
+        );
+}
+
+
+.appointment-suggestions:empty {
+    display: none;
+}
+
+
+.appointment-suggestion {
+    width: 100%;
+
+    padding:
+        9px 13px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+    border: 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    background:
+        transparent;
+
+    color:
+        var(--off-white);
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+
+.appointment-suggestion:hover {
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.22
+        );
+}
+
+
+.appointment-suggestion strong {
+    font-size: 0.82rem;
+}
+
+
+.appointment-suggestion span {
+    font-size: 0.68rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* =====================================
+   CUSTOMER FOUND
+===================================== */
+
+.appointment-customer-status {
+    display: block;
+
+    min-height: 16px;
+
+    margin-top: 6px;
+
+    font-size: 0.68rem;
+
+    font-weight: 700;
+}
+
+
+.appointment-customer-found {
+    color:
+        #aab991;
+}
+
+
+/* =====================================
+   PET SEARCH
+===================================== */
+
+.appointment-pet-search {
+    position: relative;
+}
+
+
+.appointment-pet-search-hidden {
+    display: none;
+}
+
+
+.appointment-control-hidden {
+    display: none;
+}
+
+
+/* =====================================
+   SELECTED PETS
+===================================== */
+
+.appointment-selected-pets {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.appointment-selected-pets:empty {
+    display: none;
+}
+
+
+.appointment-selected-pet-card {
+    min-height: 46px;
+
+    padding:
+        9px 11px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    background:
+        var(--surface);
+}
+
+
+.appointment-selected-pet-content {
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.appointment-selected-pet-name {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.appointment-selected-pet-name strong {
+    font-size: 0.8rem;
+
+    color:
+        var(--off-white);
+}
+
+
+.appointment-pet-check {
+    color:
+        #99b783;
+
+    font-size: 0.83rem;
+
+    font-weight: 900;
+}
+
+
+.appointment-pet-remove {
+    padding: 0;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        #db6259;
+
+    cursor: pointer;
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+.appointment-pet-remove:hover {
+    color:
+        #ff746a;
+
+    transform:
+        scale(1.15);
+}
+
+
+/* =====================================
+   ADD PET
+===================================== */
+
+.appointment-add-pet {
+    margin-top: 8px;
+
+    padding:
+        5px 0 1px;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--camel);
+
+    font: inherit;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.appointment-add-pet:hover {
+    color:
+        var(--off-white);
+}
+
+
+/* =====================================
+   SELECT ALL PETS
+===================================== */
+
+.appointment-select-all-pets {
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.12
+        );
+}
+
+
+.appointment-select-all-pets strong {
+    color:
+        var(--camel);
+}
+
+
+/* =====================================
+   SERVICE SEARCH
+===================================== */
+
+.appointment-service-search {
+    position: relative;
+}
+
+
+.appointment-selected-services:not(:empty)
++ .appointment-service-search {
+    margin-top: 7px;
+}
+
+
+.appointment-service-search-hidden {
+    display: none;
+}
+
+
+/* =====================================
+   SERVICE GROUPS
+===================================== */
+
+.appointment-service-group {
+    padding-bottom: 5px;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.appointment-service-group:last-child {
+    border-bottom: 0;
+}
+
+
+.appointment-service-group-title {
+    padding:
+        10px 13px 7px;
+
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.16
+        );
+
+    font-size: 0.7rem;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing:
+        0.9px;
+
+    color:
+        var(--camel);
+}
+
+
+.appointment-service-group
+.appointment-suggestion {
+    padding-left: 22px;
+}
+
+
+/* =====================================
+   SELECTED SERVICES
+===================================== */
+
+.appointment-selected-services {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.appointment-selected-service-card {
+    min-height: 52px;
+
+    padding:
+        9px 11px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    background:
+        var(--surface);
+}
+
+
+.appointment-selected-service-content {
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+}
+
+
+.appointment-selected-service-content strong {
+    font-size: 0.8rem;
+
+    color:
+        var(--off-white);
+}
+
+
+.appointment-service-pets {
+    font-size: 0.67rem;
+
+    color:
+        var(--sage);
+}
+
+
+/* =====================================
+   SERVICE ACTIONS
+===================================== */
+
+.appointment-selected-service-actions {
+    margin-left: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.appointment-change-service {
+    padding: 2px;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--camel);
+
+    font: inherit;
+
+    font-size: 0.7rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.appointment-change-service:hover {
+    color:
+        var(--off-white);
+}
+
+
+.appointment-service-remove {
+    padding: 0;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        #db6259;
+
+    cursor: pointer;
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+.appointment-service-remove:hover {
+    color:
+        #ff746a;
+
+    transform:
+        scale(1.15);
+}
+
+
+/* =====================================
+   SERVICE TARGET
+===================================== */
+
+.appointment-service-target {
+    margin-top: 7px;
+
+    padding: 12px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 7px;
+
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.08
+        );
+}
+
+
+.appointment-service-target-hidden {
+    display: none;
+}
+
+
+.appointment-service-target > strong {
+    display: block;
+
+    margin-bottom: 9px;
+
+    font-size: 0.76rem;
+
+    color:
+        var(--off-white);
+}
+
+
+.appointment-service-target-options {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+
+.appointment-service-target-button {
+    padding:
+        6px 9px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 6px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--sage-light);
+
+    cursor: pointer;
+
+    font: inherit;
+
+    font-size: 0.7rem;
+}
+
+
+.appointment-service-target-button:hover {
+    border-color:
+        var(--olive);
+
+    color:
+        var(--white);
+}
+
+
+.appointment-service-target-all {
+    border-color:
+        rgba(
+            163,
+            172,
+            133,
+            0.35
+        );
+
+    color:
+        var(--camel);
+}
+
+
+/* =====================================
+   ADD SERVICE
+===================================== */
+
+.appointment-add-service {
+    margin-top: 8px;
+
+    padding:
+        5px 0 1px;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--camel);
+
+    font: inherit;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.appointment-add-service:hover {
+    color:
+        var(--off-white);
+}
+
+
+/* =====================================
+   SERVICE ERROR
+===================================== */
+
+.appointment-service-error {
+    margin:
+        10px 0 0;
+
+    padding: 0;
+
+    min-height: 0;
+
+    font-size: 0.76rem;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color:
+        #ff5c5c;
+}
+
+
+.appointment-service-error:empty {
+    display: none;
+}
+
+
+/* =====================================
+   GENERAL ERROR
+===================================== */
+
+.appointment-form-error {
+    min-height: 16px;
+
+    margin: 0;
+
+    font-size: 0.76rem;
+
+    color:
+        #ff5c5c;
+}
+
+
+/* =====================================
+   FORM ACTIONS
+===================================== */
+
+.appointment-modal-actions {
+    margin-top: 0;
+
+    padding:
+        2px 0 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 9px;
+}
+
+
+.appointment-modal-actions
+.admin-button {
+    min-width: 0;
+
+    min-height: 40px;
+
+    padding:
+        0 17px;
+
+    font-size: 0.8rem;
+}
+
+
+.appointment-cancel-button:hover {
+    border-color:
+        var(--brown-light);
+
+    background:
+        var(--brown);
+
+    color:
+        var(--white);
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+    .appointment-edit-form,
+    .appointment-modal-content {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .appointment-edit-field-full {
+        grid-column:
+            auto;
+    }
+
+
+    .appointment-selected-service-card,
+    .appointment-selected-pet-card {
+        align-items:
+            flex-start;
+    }
+
+
+    .appointment-selected-service-actions {
+        gap: 11px;
+    }
+
+
+    .appointment-modal-actions {
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+    }
+
+
+    .appointment-modal-actions
+    .admin-button {
+        width: 100%;
+    }
+
+}

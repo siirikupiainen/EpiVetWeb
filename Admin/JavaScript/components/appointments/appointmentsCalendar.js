@@ -7,12 +7,55 @@
     Päivä- ja viikkonäkymässä käytetään
     30 minuutin kalenteririvejä.
 
-    Ajanvarauksen todellinen kellonaika
-    voi silti olla esimerkiksi 09:15.
+    Tyhjää aikaikkunaa klikkaamalla voidaan
+    avata uuden ajanvarauksen lomake kyseiselle
+    päivälle ja kellonajalle.
+
+    Suomen pyhäpäivät käsitellään
+    kokonaan suljettuina päivinä.
 */
 import { appointments } from "./appointmentsData.js";
 import { createTimeSlots, dateToISO, formatLongDate, formatMonthName, formatWeekdayShort, getISOWeekNumber, getMonday, isCalendarSlotClosed, isClinicClosedDay, isTimeInSlot, isToday } from "./appointmentsUtils.js";
+import { getFinnishHolidayName, isFinnishHoliday } from "./appointmentsHolidays.js";
 const CALENDAR_SLOT_MINUTES = 30;
+/* =====================================
+   CLINIC CLOSED
+
+   Normaali viikkorytmi
+   TAI suomalainen pyhäpäivä.
+===================================== */
+const isClinicClosedDate = (date) => {
+    return (isFinnishHoliday(date)
+        ||
+            isClinicClosedDay(date));
+};
+/* =====================================
+   CALENDAR SLOT CLOSED
+
+   Pyhäpäivänä koko päivä on suljettu.
+===================================== */
+const isClosedCalendarSlot = (date, time) => {
+    if (isFinnishHoliday(date)) {
+        return true;
+    }
+    return isCalendarSlotClosed(date, time, CALENDAR_SLOT_MINUTES);
+};
+/* =====================================
+   OPENING STATUS TEXT
+===================================== */
+const getOpeningStatusText = (date) => {
+    const holidayName = getFinnishHolidayName(date);
+    if (holidayName) {
+        return `Suljettu · ${holidayName}`;
+    }
+    if (isClinicClosedDay(date)) {
+        return "Suljettu";
+    }
+    return "9.15–14.00";
+};
+/* =====================================
+   APPOINTMENT BUTTON
+===================================== */
 const createAppointmentButton = (appointment, onSelect) => {
     const button = document.createElement("button");
     button.type =
@@ -33,11 +76,15 @@ const createAppointmentButton = (appointment, onSelect) => {
     owner.textContent =
         appointment.owner;
     button.append(time, reason, owner);
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+        event.stopPropagation();
         onSelect(appointment);
     });
     return button;
 };
+/* =====================================
+   APPOINTMENT DATA
+===================================== */
 const getAppointmentsForDate = (date) => {
     const isoDate = dateToISO(date);
     return appointments
@@ -51,7 +98,7 @@ const getAppointmentsForSlot = (date, slotStart) => {
 /* =====================================
    DAY VIEW
 ===================================== */
-const renderDay = (container, date, onSelect) => {
+const renderDay = (container, date, onSelect, onEmptySlotSelect) => {
     const wrapper = document.createElement("div");
     wrapper.className =
         "calendar-day-view";
@@ -63,10 +110,14 @@ const renderDay = (container, date, onSelect) => {
     heading.textContent =
         formatLongDate(date);
     const info = document.createElement("span");
-    info.textContent =
-        `Viikko ${getISOWeekNumber(date)} · ${isClinicClosedDay(date)
+    const holidayName = getFinnishHolidayName(date);
+    const openingText = holidayName
+        ? `Klinikka suljettu · ${holidayName}`
+        : (isClinicClosedDay(date)
             ? "Klinikka suljettu"
-            : "Avoinna 9.15–14.00"} · ${dayAppointments.length} ajanvarausta`;
+            : "Avoinna 9.15–14.00");
+    info.textContent =
+        `Viikko ${getISOWeekNumber(date)} · ${openingText} · ${dayAppointments.length} ajanvarausta`;
     header.append(heading, info);
     wrapper.appendChild(header);
     const times = createTimeSlots("08:00", "18:00", CALENDAR_SLOT_MINUTES);
@@ -74,7 +125,7 @@ const renderDay = (container, date, onSelect) => {
         const row = document.createElement("div");
         row.className =
             "calendar-day-row";
-        const closed = isCalendarSlotClosed(date, time, CALENDAR_SLOT_MINUTES);
+        const closed = isClosedCalendarSlot(date, time);
         if (closed) {
             row.classList.add("calendar-closed-row");
         }
@@ -85,7 +136,23 @@ const renderDay = (container, date, onSelect) => {
             time;
         const slot = document.createElement("div");
         slot.className =
-            "calendar-day-slot";
+            "calendar-day-slot calendar-clickable-slot";
+        slot.tabIndex =
+            0;
+        slot.setAttribute("role", "button");
+        slot.setAttribute("aria-label", `Luo ajanvaraus ${formatLongDate(date)} klo ${time}`);
+        const openNewAppointment = () => {
+            onEmptySlotSelect(date, time);
+        };
+        slot.addEventListener("click", openNewAppointment);
+        slot.addEventListener("keydown", (event) => {
+            if (event.key === "Enter"
+                ||
+                    event.key === " ") {
+                event.preventDefault();
+                openNewAppointment();
+            }
+        });
         const slotAppointments = getAppointmentsForSlot(date, time);
         if (slotAppointments.length
             === 0) {
@@ -94,8 +161,10 @@ const renderDay = (container, date, onSelect) => {
                 "calendar-empty-slot";
             empty.textContent =
                 closed
-                    ? "Suljettu"
-                    : "Vapaa";
+                    ? (holidayName
+                        ? holidayName
+                        : "Suljettu")
+                    : "";
             slot.appendChild(empty);
         }
         else {
@@ -111,7 +180,7 @@ const renderDay = (container, date, onSelect) => {
 /* =====================================
    WEEK VIEW
 ===================================== */
-const renderWeek = (container, date, onSelect) => {
+const renderWeek = (container, date, onSelect, onEmptySlotSelect) => {
     const weekStart = getMonday(date);
     const days = [];
     for (let index = 0; index < 7; index++) {
@@ -139,7 +208,7 @@ const renderWeek = (container, date, onSelect) => {
         if (isToday(day)) {
             cell.classList.add("today");
         }
-        if (isClinicClosedDay(day)) {
+        if (isClinicClosedDate(day)) {
             cell.classList.add("closed-day");
         }
         const weekday = document.createElement("strong");
@@ -150,9 +219,7 @@ const renderWeek = (container, date, onSelect) => {
             `${day.getDate()}.${day.getMonth() + 1}.`;
         const opening = document.createElement("small");
         opening.textContent =
-            isClinicClosedDay(day)
-                ? "Suljettu"
-                : "9.15–14.00";
+            getOpeningStatusText(day);
         cell.append(weekday, dateLabel, opening);
         header.appendChild(cell);
     });
@@ -171,11 +238,26 @@ const renderWeek = (container, date, onSelect) => {
         days.forEach((day) => {
             const cell = document.createElement("div");
             cell.className =
-                "calendar-week-cell";
-            const closed = isCalendarSlotClosed(day, time, CALENDAR_SLOT_MINUTES);
+                "calendar-week-cell calendar-clickable-slot";
+            cell.tabIndex =
+                0;
+            cell.setAttribute("role", "button");
+            const closed = isClosedCalendarSlot(day, time);
             if (closed) {
                 cell.classList.add("closed-slot");
             }
+            const openNewAppointment = () => {
+                onEmptySlotSelect(day, time);
+            };
+            cell.addEventListener("click", openNewAppointment);
+            cell.addEventListener("keydown", (event) => {
+                if (event.key === "Enter"
+                    ||
+                        event.key === " ") {
+                    event.preventDefault();
+                    openNewAppointment();
+                }
+            });
             const matches = getAppointmentsForSlot(day, time);
             if (matches.length > 1) {
                 cell.classList.add("multiple-appointments");
@@ -192,7 +274,7 @@ const renderWeek = (container, date, onSelect) => {
 /* =====================================
    MONTH VIEW
 ===================================== */
-const renderMonth = (container, date, onSelect) => {
+const renderMonth = (container, date, onSelect, onEmptySlotSelect) => {
     const wrapper = document.createElement("div");
     wrapper.className =
         "calendar-month-view";
@@ -228,7 +310,7 @@ const renderMonth = (container, date, onSelect) => {
             !== date.getMonth()) {
             cell.classList.add("outside-month");
         }
-        if (isClinicClosedDay(day)) {
+        if (isClinicClosedDate(day)) {
             cell.classList.add("closed-day");
         }
         if (isToday(day)) {
@@ -238,6 +320,15 @@ const renderMonth = (container, date, onSelect) => {
         number.textContent =
             String(day.getDate());
         cell.appendChild(number);
+        const holidayName = getFinnishHolidayName(day);
+        if (holidayName) {
+            const holiday = document.createElement("span");
+            holiday.className =
+                "calendar-month-holiday";
+            holiday.textContent =
+                holidayName;
+            cell.appendChild(holiday);
+        }
         getAppointmentsForDate(day).forEach((appointment) => {
             const button = document.createElement("button");
             button.type =
@@ -246,10 +337,14 @@ const renderMonth = (container, date, onSelect) => {
                 `calendar-month-appointment service-${appointment.service}`;
             button.textContent =
                 `${appointment.time} ${appointment.pet}`;
-            button.addEventListener("click", () => {
+            button.addEventListener("click", (event) => {
+                event.stopPropagation();
                 onSelect(appointment);
             });
             cell.appendChild(button);
+        });
+        cell.addEventListener("click", () => {
+            onEmptySlotSelect(day, "09:15");
         });
         wrapper.appendChild(cell);
     }
@@ -258,18 +353,21 @@ const renderMonth = (container, date, onSelect) => {
 /* =====================================
    CALENDAR
 ===================================== */
-export const renderCalendar = (container, view, date, onSelect) => {
+export const renderCalendar = (container, view, date, onSelect, onEmptySlotSelect) => {
     container.replaceChildren();
     if (view === "day") {
-        renderDay(container, date, onSelect);
+        renderDay(container, date, onSelect, onEmptySlotSelect);
         return;
     }
     if (view === "week") {
-        renderWeek(container, date, onSelect);
+        renderWeek(container, date, onSelect, onEmptySlotSelect);
         return;
     }
-    renderMonth(container, date, onSelect);
+    renderMonth(container, date, onSelect, onEmptySlotSelect);
 };
+/* =====================================
+   PERIOD TITLE
+===================================== */
 export const getCalendarPeriodTitle = (view, date) => {
     if (view === "day") {
         return formatLongDate(date);

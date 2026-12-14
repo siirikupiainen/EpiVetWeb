@@ -1,15 +1,12 @@
 /*
     APPOINTMENTS MODAL
 
-    Ajanvarauksen tarkastelu
-    ja uuden ajanvarauksen lisääminen.
+    Näyttää olemassa olevan ajanvarauksen
+    tiedot selkeässä katselunäkymässä.
+
+    Uuden ajanvarauksen lomake sijaitsee
+    appointmentsForm.ts-tiedostossa.
 */
-
-
-import {
-    appointments,
-    getNextAppointmentId
-} from "./appointmentsData.js";
 
 
 import type {
@@ -19,97 +16,192 @@ import type {
 
 
 import {
-    getServiceLabel,
-    getStatusLabel,
-    getTodayISODate,
-    isClinicClosedAt,
-    isoToDate
-} from "./appointmentsUtils.js";
+    getServiceOption
+} from "./appointmentsServices.js";
 
 
-type UpdateHandler = () => void;
+interface ServiceAssignment {
+    serviceId: string;
+    petNames: string[];
+}
 
 
-const serviceOptions: AppointmentService[] = [
-    "surgery",
-    "reception",
-    "dental",
-    "vaccination",
-    "laboratory",
-    "control",
-    "other"
-];
+interface AppointmentWithDetails
+    extends Appointment {
+
+    endTime?: string;
+
+    pets?: string[];
+
+    serviceDetail?: string;
+
+    serviceDetails?: string[];
+
+    serviceAssignments?: ServiceAssignment[];
+}
 
 
 /* =====================================
-   MODAL BASE
+   DATE
 ===================================== */
 
-const createModalBackdrop = (): HTMLDivElement => {
-    const backdrop =
-        document.createElement("div");
+const formatAppointmentDate = (
+    value: string
+): string => {
 
-    backdrop.className =
-        "appointment-modal-backdrop";
+    const parts =
+        value.split("-");
 
-    return backdrop;
+
+    if (
+        parts.length !== 3
+    ) {
+        return value;
+    }
+
+
+    const [
+        year,
+        month,
+        day
+    ] = parts;
+
+
+    return `${day}.${month}.${year}`;
 };
 
 
-const createCloseButton = (
-    onClose: () => void
-): HTMLButtonElement => {
-    const button =
-        document.createElement("button");
+/* =====================================
+   SERVICE CATEGORY LABEL
+===================================== */
 
-    button.type = "button";
+const getServiceCategoryLabel = (
+    service:
+        AppointmentService
+): string => {
+
+    const labels:
+        Record<
+            AppointmentService,
+            string
+        > = {
+
+        surgery:
+            "Leikkaus",
+
+        reception:
+            "Vastaanotto",
+
+        dental:
+            "Hammashoito",
+
+        vaccination:
+            "Rokotus",
+
+        laboratory:
+            "Laboratorio",
+
+        control:
+            "Kontrolli",
+
+        other:
+            "Muu"
+    };
+
+
+    return labels[
+        service
+    ];
+};
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+const createCloseButton = (
+    close: () => void
+): HTMLButtonElement => {
+
+    const button =
+        document.createElement(
+            "button"
+        );
+
+
+    button.type =
+        "button";
+
 
     button.className =
         "appointment-modal-close";
+
+
+    button.textContent =
+        "×";
+
 
     button.setAttribute(
         "aria-label",
         "Sulje"
     );
 
-    button.textContent = "×";
 
     button.addEventListener(
         "click",
-        onClose
+        close
     );
+
 
     return button;
 };
 
 
 /* =====================================
-   APPOINTMENT DETAILS
+   DETAIL CARD
 ===================================== */
 
 const createDetail = (
     labelText: string,
     valueText: string
 ): HTMLDivElement => {
+
     const detail =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     detail.className =
         "appointment-detail";
 
 
     const label =
-        document.createElement("span");
+        document.createElement(
+            "span"
+        );
+
+
+    label.className =
+        "appointment-detail-label";
+
 
     label.textContent =
         labelText;
 
 
     const value =
-        document.createElement("strong");
+        document.createElement(
+            "strong"
+        );
+
+
+    value.className =
+        "appointment-detail-value";
+
 
     value.textContent =
-        valueText;
+        valueText || "-";
 
 
     detail.append(
@@ -117,710 +209,529 @@ const createDetail = (
         value
     );
 
+
     return detail;
 };
 
 
-export const openAppointmentDetails = (
+/* =====================================
+   SERVICE CARD
+===================================== */
+
+const createServiceDetail = (
+    serviceId: string,
+    petNames: string[]
+): HTMLDivElement => {
+
+    const service =
+        getServiceOption(
+            serviceId
+        );
+
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "appointment-view-service";
+
+
+    const information =
+        document.createElement(
+            "div"
+        );
+
+
+    information.className =
+        "appointment-view-service-info";
+
+
+    const name =
+        document.createElement(
+            "strong"
+        );
+
+
+    name.textContent =
+        service
+            ? `${service.label} · ${service.defaultDurationMinutes} min`
+            : serviceId;
+
+
+    const pets =
+        document.createElement(
+            "span"
+        );
+
+
+    pets.textContent =
+        petNames.length > 0
+            ? petNames.join(", ")
+            : "-";
+
+
+    information.append(
+        name,
+        pets
+    );
+
+
+    card.appendChild(
+        information
+    );
+
+
+    return card;
+};
+
+
+/* =====================================
+   FALLBACK SERVICES
+===================================== */
+
+const createFallbackServices = (
+    appointment:
+        AppointmentWithDetails
+): HTMLDivElement[] => {
+
+    const serviceIds =
+        appointment.serviceDetails
+        ??
+        (
+            appointment.serviceDetail
+                ? [
+                    appointment.serviceDetail
+                ]
+                : []
+        );
+
+
+    /*
+        Uudemmissa ajanvarauksissa käytetään
+        tarkkaa palvelua serviceDetail /
+        serviceDetails -kentistä.
+    */
+
+    if (
+        serviceIds.length > 0
+    ) {
+
+        const pets =
+            appointment.pets
+            ??
+            [
+                appointment.pet
+            ];
+
+
+        return serviceIds.map(
+            (serviceId) =>
+                createServiceDetail(
+                    serviceId,
+                    pets
+                )
+        );
+    }
+
+
+    /*
+        Vanhoissa/testiajanvarauksissa saattaa
+        olla tallennettuna vain palveluryhmän
+        sisäinen koodi, esim. "reception".
+
+        Käyttöliittymässä näytetään aina
+        suomenkielinen nimi.
+    */
+
+    const card =
+        document.createElement(
+            "div"
+        );
+
+
+    card.className =
+        "appointment-view-service";
+
+
+    const information =
+        document.createElement(
+            "div"
+        );
+
+
+    information.className =
+        "appointment-view-service-info";
+
+
+    const name =
+        document.createElement(
+            "strong"
+        );
+
+
+    name.textContent =
+        getServiceCategoryLabel(
+            appointment.service
+        );
+
+
+    const pets =
+        document.createElement(
+            "span"
+        );
+
+
+    const petNames =
+        appointment.pets
+        ??
+        [
+            appointment.pet
+        ];
+
+
+    pets.textContent =
+        petNames.join(
+            ", "
+        );
+
+
+    information.append(
+        name,
+        pets
+    );
+
+
+    card.appendChild(
+        information
+    );
+
+
+    return [
+        card
+    ];
+};
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+export const openAppointmentModal = (
     appointment: Appointment
 ): void => {
+
+    const detailed:
+        AppointmentWithDetails =
+        appointment;
+
+
     const backdrop =
-        createModalBackdrop();
+        document.createElement(
+            "div"
+        );
+
+
+    backdrop.className =
+        "appointment-modal-backdrop";
 
 
     const modal =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     modal.className =
-        "appointment-modal";
+        "appointment-modal appointment-view-modal";
+
 
     modal.setAttribute(
         "role",
         "dialog"
     );
 
+
     modal.setAttribute(
         "aria-modal",
         "true"
     );
 
-    modal.setAttribute(
-        "aria-labelledby",
-        "appointmentDetailsTitle"
-    );
+
+    const close =
+        (): void => {
+
+            backdrop.remove();
+        };
 
 
-    const close = (): void => {
-        backdrop.remove();
-    };
-
+    /* =====================================
+       HEADER
+    ===================================== */
 
     const header =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     header.className =
-        "appointment-modal-header";
+        "appointment-modal-header appointment-view-header";
 
 
-    const headingWrapper =
-        document.createElement("div");
+    const heading =
+        document.createElement(
+            "div"
+        );
 
 
     const eyebrow =
-        document.createElement("p");
+        document.createElement(
+            "p"
+        );
+
 
     eyebrow.className =
         "admin-eyebrow";
+
 
     eyebrow.textContent =
         "Ajanvaraus";
 
 
-    const heading =
-        document.createElement("h2");
+    const title =
+        document.createElement(
+            "h2"
+        );
 
-    heading.id =
-        "appointmentDetailsTitle";
 
-    heading.textContent =
+    const petNames =
+        detailed.pets?.length
+            ? detailed.pets
+            : [
+                appointment.pet
+            ];
+
+
+    title.textContent =
+        petNames.join(
+            ", "
+        );
+
+
+    const subtitle =
+        document.createElement(
+            "p"
+        );
+
+
+    subtitle.className =
+        "appointment-view-subtitle";
+
+
+    subtitle.textContent =
         "Ajanvarauksen tiedot";
 
 
-    headingWrapper.append(
+    heading.append(
         eyebrow,
-        heading
+        title,
+        subtitle
     );
 
 
     header.append(
-        headingWrapper,
-        createCloseButton(close)
+        heading,
+        createCloseButton(
+            close
+        )
     );
 
 
-    const content =
-        document.createElement("div");
+    /* =====================================
+       BASIC INFORMATION
+    ===================================== */
 
-    content.className =
-        "appointment-modal-content";
+    const information =
+        document.createElement(
+            "div"
+        );
 
 
-    content.append(
+    information.className =
+        "appointment-modal-content appointment-view-info";
+
+
+    const timeText =
+        detailed.endTime
+            ? `${appointment.time}–${detailed.endTime}`
+            : appointment.time;
+
+
+    information.append(
         createDetail(
             "Päivämäärä",
-            appointment.date
+            formatAppointmentDate(
+                appointment.date
+            )
         ),
+
         createDetail(
-            "Aika",
-            appointment.time
+            "Kellonaika",
+            timeText
         ),
-        createDetail(
-            "Lemmikki",
-            appointment.pet
-        ),
+
         createDetail(
             "Omistaja",
             appointment.owner
         ),
+
         createDetail(
-            "Palvelu",
-            getServiceLabel(
-                appointment.service
-            )
-        ),
-        createDetail(
-            "Käynnin syy",
-            appointment.reason
-        ),
-        createDetail(
-            "Tila",
-            getStatusLabel(
-                appointment.status
+            "Lemmikit",
+            petNames.join(
+                ", "
             )
         )
     );
+
+
+    /* =====================================
+       SERVICES
+    ===================================== */
+
+    const servicesSection =
+        document.createElement(
+            "section"
+        );
+
+
+    servicesSection.className =
+        "appointment-view-section";
+
+
+    const servicesLabel =
+        document.createElement(
+            "p"
+        );
+
+
+    servicesLabel.className =
+        "appointment-view-section-label";
+
+
+    servicesLabel.textContent =
+        "Palvelut";
+
+
+    const services =
+        document.createElement(
+            "div"
+        );
+
+
+    services.className =
+        "appointment-view-services";
 
 
     if (
-        isClinicClosedAt(
-            isoToDate(
-                appointment.date
-            ),
-            appointment.time
-        )
+        detailed.serviceAssignments
+        &&
+        detailed.serviceAssignments.length > 0
     ) {
-        const warning =
-            createDetail(
-                "Huomio",
-                "Ajanvaraus on klinikan normaalien aukioloaikojen ulkopuolella."
-            );
 
-        warning.classList.add(
-            "appointment-detail-warning"
+        detailed.serviceAssignments.forEach(
+            (assignment) => {
+
+                services.appendChild(
+                    createServiceDetail(
+                        assignment.serviceId,
+                        assignment.petNames
+                    )
+                );
+            }
         );
 
-        content.appendChild(
-            warning
+    } else {
+
+        createFallbackServices(
+            detailed
+        ).forEach(
+            (service) => {
+
+                services.appendChild(
+                    service
+                );
+            }
         );
     }
 
 
-    modal.append(
-        header,
-        content
+    servicesSection.append(
+        servicesLabel,
+        services
     );
 
 
-    backdrop.appendChild(
-        modal
-    );
+    /* =====================================
+       REASON
+    ===================================== */
+
+    const reasonSection =
+        document.createElement(
+            "section"
+        );
 
 
-    backdrop.addEventListener(
-        "click",
-        (event) => {
-            if (
-                event.target
-                === backdrop
-            ) {
-                close();
-            }
-        }
-    );
+    reasonSection.className =
+        "appointment-view-section";
 
 
-    document.body.appendChild(
-        backdrop
-    );
-};
+    const reasonLabel =
+        document.createElement(
+            "p"
+        );
 
 
-/* =====================================
-   FORM HELPERS
-===================================== */
-
-const createInputField = (
-    labelText: string,
-    type: string,
-    id: string
-): {
-    wrapper: HTMLDivElement;
-    input: HTMLInputElement;
-} => {
-    const wrapper =
-        document.createElement("div");
-
-    wrapper.className =
-        "appointment-edit-field";
+    reasonLabel.className =
+        "appointment-view-section-label";
 
 
-    const label =
-        document.createElement("label");
-
-    label.htmlFor = id;
-
-    label.textContent =
-        labelText;
-
-
-    const input =
-        document.createElement("input");
-
-    input.type = type;
-
-    input.id = id;
-
-    input.name = id;
-
-    input.required = true;
-
-
-    wrapper.append(
-        label,
-        input
-    );
-
-
-    return {
-        wrapper,
-        input
-    };
-};
-
-
-const createServiceField = (): {
-    wrapper: HTMLDivElement;
-    select: HTMLSelectElement;
-} => {
-    const wrapper =
-        document.createElement("div");
-
-    wrapper.className =
-        "appointment-edit-field";
-
-
-    const label =
-        document.createElement("label");
-
-    label.htmlFor =
-        "newAppointmentService";
-
-    label.textContent =
-        "Palvelu";
-
-
-    const select =
-        document.createElement("select");
-
-    select.id =
-        "newAppointmentService";
-
-    select.name =
-        "newAppointmentService";
-
-    select.required = true;
-
-
-    serviceOptions.forEach(
-        (service) => {
-            const option =
-                document.createElement("option");
-
-            option.value =
-                service;
-
-            option.textContent =
-                getServiceLabel(service);
-
-            select.appendChild(
-                option
-            );
-        }
-    );
-
-
-    wrapper.append(
-        label,
-        select
-    );
-
-
-    return {
-        wrapper,
-        select
-    };
-};
-
-
-const createReasonField = (): {
-    wrapper: HTMLDivElement;
-    textarea: HTMLTextAreaElement;
-} => {
-    const wrapper =
-        document.createElement("div");
-
-    wrapper.className =
-        "appointment-edit-field appointment-edit-field-full";
-
-
-    const label =
-        document.createElement("label");
-
-    label.htmlFor =
-        "newAppointmentReason";
-
-    label.textContent =
+    reasonLabel.textContent =
         "Käynnin syy";
 
 
-    const textarea =
-        document.createElement("textarea");
-
-    textarea.id =
-        "newAppointmentReason";
-
-    textarea.name =
-        "newAppointmentReason";
-
-    textarea.required = true;
-
-
-    wrapper.append(
-        label,
-        textarea
-    );
-
-
-    return {
-        wrapper,
-        textarea
-    };
-};
-
-
-const createOpeningHoursWarning =
-    (): HTMLDivElement => {
-        const warning =
-            document.createElement("div");
-
-        warning.className =
-            "appointment-edit-warning appointment-hidden";
-
-
-        const heading =
-            document.createElement("strong");
-
-        heading.textContent =
-            "Aukioloaikojen ulkopuolinen ajanvaraus";
-
-
-        const description =
-            document.createElement("p");
-
-        description.textContent =
-            "Valittu aika on klinikan normaalien aukioloaikojen ulkopuolella. Admin-käyttäjä voi silti tallentaa ajanvarauksen.";
-
-
-        warning.append(
-            heading,
-            description
+    const reason =
+        document.createElement(
+            "div"
         );
 
 
-        return warning;
-    };
+    reason.className =
+        "appointment-view-reason";
 
 
-const getSelectedService = (
-    value: string
-): AppointmentService => {
-    const service =
-        serviceOptions.find(
-            (option) =>
-                option === value
-        );
+    reason.textContent =
+        appointment.reason
+        || "-";
 
 
-    if (!service) {
-        return "other";
-    }
-
-
-    return service;
-};
-
-
-/* =====================================
-   NEW APPOINTMENT
-===================================== */
-
-export const openNewAppointmentModal = (
-    onUpdate: UpdateHandler
-): void => {
-    const backdrop =
-        createModalBackdrop();
-
-
-    const modal =
-        document.createElement("div");
-
-    modal.className =
-        "appointment-modal";
-
-    modal.setAttribute(
-        "role",
-        "dialog"
-    );
-
-    modal.setAttribute(
-        "aria-modal",
-        "true"
-    );
-
-    modal.setAttribute(
-        "aria-labelledby",
-        "newAppointmentTitle"
+    reasonSection.append(
+        reasonLabel,
+        reason
     );
 
 
-    const close = (): void => {
-        backdrop.remove();
-    };
-
-
-    /* HEADER */
-
-    const header =
-        document.createElement("div");
-
-    header.className =
-        "appointment-modal-header";
-
-
-    const headingWrapper =
-        document.createElement("div");
-
-
-    const eyebrow =
-        document.createElement("p");
-
-    eyebrow.className =
-        "admin-eyebrow";
-
-    eyebrow.textContent =
-        "Ajanvaraus";
-
-
-    const heading =
-        document.createElement("h2");
-
-    heading.id =
-        "newAppointmentTitle";
-
-    heading.textContent =
-        "Uusi ajanvaraus";
-
-
-    headingWrapper.append(
-        eyebrow,
-        heading
-    );
-
-
-    header.append(
-        headingWrapper,
-        createCloseButton(close)
-    );
-
-
-    /* FORM */
-
-    const form =
-        document.createElement("form");
-
-    form.className =
-        "appointment-edit-form";
-
-
-    const dateField =
-        createInputField(
-            "Päivämäärä",
-            "date",
-            "newAppointmentDate"
-        );
-
-    dateField.input.value =
-        getTodayISODate();
-
-
-    const timeField =
-        createInputField(
-            "Kellonaika",
-            "time",
-            "newAppointmentTime"
-        );
-
-    timeField.input.value =
-        "09:15";
-
-    timeField.input.step =
-        "900";
-
-
-    const ownerField =
-        createInputField(
-            "Omistaja",
-            "text",
-            "newAppointmentOwner"
-        );
-
-
-    const petField =
-        createInputField(
-            "Lemmikki",
-            "text",
-            "newAppointmentPet"
-        );
-
-
-    const serviceField =
-        createServiceField();
-
-
-    const reasonField =
-        createReasonField();
-
-
-    const warning =
-        createOpeningHoursWarning();
-
-
-    /* OPENING HOURS CHECK */
-
-    const updateWarning = (): void => {
-        if (
-            !dateField.input.value
-            ||
-            !timeField.input.value
-        ) {
-            return;
-        }
-
-
-        const closed =
-            isClinicClosedAt(
-                isoToDate(
-                    dateField.input.value
-                ),
-                timeField.input.value
-            );
-
-
-        warning.classList.toggle(
-            "appointment-hidden",
-            !closed
-        );
-    };
-
-
-    dateField.input.addEventListener(
-        "change",
-        updateWarning
-    );
-
-
-    timeField.input.addEventListener(
-        "change",
-        updateWarning
-    );
-
-
-    /* ACTION BUTTONS */
-
-    const actions =
-        document.createElement("div");
-
-    actions.className =
-        "appointment-modal-actions appointment-edit-field-full";
-
-
-    const cancel =
-        document.createElement("button");
-
-    cancel.type =
-        "button";
-
-    cancel.className =
-        "admin-button admin-button-secondary";
-
-    cancel.textContent =
-        "Peruuta";
-
-    cancel.addEventListener(
-        "click",
-        close
-    );
-
-
-    const save =
-        document.createElement("button");
-
-    save.type =
-        "submit";
-
-    save.className =
-        "admin-button admin-button-primary";
-
-    save.textContent =
-        "Tallenna ajanvaraus";
-
-
-    actions.append(
-        cancel,
-        save
-    );
-
-
-    form.append(
-        dateField.wrapper,
-        timeField.wrapper,
-        ownerField.wrapper,
-        petField.wrapper,
-        serviceField.wrapper,
-        reasonField.wrapper,
-        warning,
-        actions
-    );
-
-
-    /* SUBMIT */
-
-    form.addEventListener(
-        "submit",
-        (event) => {
-            event.preventDefault();
-
-
-            if (
-                !form.checkValidity()
-            ) {
-                form.reportValidity();
-
-                return;
-            }
-
-
-            const selectedService =
-                getSelectedService(
-                    serviceField.select.value
-                );
-
-
-            const appointment: Appointment = {
-                id:
-                    getNextAppointmentId(),
-
-                date:
-                    dateField.input.value,
-
-                time:
-                    timeField.input.value,
-
-                owner:
-                    ownerField.input.value
-                        .trim(),
-
-                pet:
-                    petField.input.value
-                        .trim(),
-
-                reason:
-                    reasonField.textarea.value
-                        .trim(),
-
-                service:
-                    selectedService,
-
-                status:
-                    "confirmed"
-            };
-
-
-            appointments.push(
-                appointment
-            );
-
-
-            close();
-
-            onUpdate();
-        }
-    );
-
+    /* =====================================
+       RENDER
+    ===================================== */
 
     modal.append(
         header,
-        form
+        information,
+        servicesSection,
+        reasonSection
     );
 
 
@@ -832,10 +743,12 @@ export const openNewAppointmentModal = (
     backdrop.addEventListener(
         "click",
         (event) => {
+
             if (
                 event.target
                 === backdrop
             ) {
+
                 close();
             }
         }
@@ -845,7 +758,4 @@ export const openNewAppointmentModal = (
     document.body.appendChild(
         backdrop
     );
-
-
-    updateWarning();
 };

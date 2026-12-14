@@ -3,6 +3,9 @@
 
     Ajanvarauskalenterin
     sivukohtaiset tyylit.
+
+    Uuden ajanvarauksen lomaketyylit
+    ovat appointments-form.css:ssä.
 */
 
 
@@ -11,7 +14,9 @@
 }
 
 
-/* TOOLBAR */
+/* =====================================
+   TOOLBAR
+===================================== */
 
 .calendar-toolbar {
     margin-bottom: 22px;
@@ -154,7 +159,9 @@
 }
 
 
-/* CALENDAR */
+/* =====================================
+   CALENDAR
+===================================== */
 
 .calendar-main {
     overflow-x: auto;
@@ -177,7 +184,51 @@
 }
 
 
-/* DAY */
+/* =====================================
+   CLICKABLE SLOTS
+===================================== */
+
+.calendar-clickable-slot {
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.calendar-clickable-slot:hover {
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.10
+        );
+
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(
+            163,
+            172,
+            133,
+            0.16
+        );
+}
+
+
+.calendar-clickable-slot:focus-visible {
+    outline:
+        2px solid var(--olive);
+
+    outline-offset:
+        -3px;
+}
+
+
+/* =====================================
+   DAY
+===================================== */
 
 .calendar-day-view {
     min-width: 760px;
@@ -256,7 +307,10 @@
     grid-auto-flow: column;
 
     grid-auto-columns:
-        minmax(120px, 1fr);
+        minmax(
+            120px,
+            1fr
+        );
 
     gap: 5px;
 
@@ -277,31 +331,50 @@
     font-size: 0.72rem;
 
     color:
-        rgba(194, 197, 170, 0.45);
+        rgba(
+            194,
+            197,
+            170,
+            0.45
+        );
 }
 
 
-/* CLOSED */
+/* =====================================
+   CLOSED
+===================================== */
 
 .calendar-closed-row,
 .calendar-week-cell.closed-slot,
 .calendar-month-day.closed-day {
     background:
-        rgba(135, 47, 47, 0.17);
+        rgba(
+            135,
+            47,
+            47,
+            0.17
+        );
 }
 
 
 .calendar-closed-row
 .calendar-time-label {
     background:
-        rgba(135, 47, 47, 0.08);
+        rgba(
+            135,
+            47,
+            47,
+            0.08
+        );
 
     color:
         #d09892;
 }
 
 
-/* APPOINTMENTS */
+/* =====================================
+   APPOINTMENTS
+===================================== */
 
 .calendar-appointment,
 .calendar-month-appointment {
@@ -317,6 +390,10 @@
 
 
 .calendar-appointment {
+    position: relative;
+
+    z-index: 2;
+
     width: 100%;
 
     min-width: 0;
@@ -373,7 +450,9 @@
 }
 
 
-/* SERVICE COLORS */
+/* =====================================
+   SERVICE COLORS
+===================================== */
 
 .service-surgery {
     background:
@@ -417,7 +496,9 @@
 }
 
 
-/* WEEK */
+/* =====================================
+   WEEK
+===================================== */
 
 .calendar-week-view {
     min-width: 1050px;
@@ -432,7 +513,10 @@
         70px
         repeat(
             7,
-            minmax(130px, 1fr)
+            minmax(
+                130px,
+                1fr
+            )
         );
 }
 
@@ -464,6 +548,35 @@
 }
 
 
+.calendar-week-header-cell strong,
+.calendar-week-header-cell span,
+.calendar-week-header-cell small {
+    display: block;
+}
+
+
+.calendar-week-header-cell span,
+.calendar-week-header-cell small {
+    margin-top: 3px;
+
+    font-size: 0.7rem;
+
+    color:
+        var(--sage);
+}
+
+
+.calendar-week-header-cell.today {
+    background:
+        rgba(
+            103,
+            108,
+            75,
+            0.12
+        );
+}
+
+
 .calendar-week-time,
 .calendar-week-cell {
     height:
@@ -478,30 +591,6 @@
         1px solid var(--border);
 
     overflow: hidden;
-}
-
-
-.calendar-week-header-cell strong,
-.calendar-week-header-cell span,
-.calendar-week-header-cell small {
-    display: block;
-}
-
-
-.calendar-week-header-cell span,
-.calendar-week-header-cell small {
-    margin-top: 3px;
-
-    color:
-        var(--sage);
-
-    font-size: 0.7rem;
-}
-
-
-.calendar-week-header-cell.today {
-    background:
-        rgba(103, 108, 75, 0.12);
 }
 
 
@@ -521,46 +610,18 @@
     grid-auto-flow: column;
 
     grid-auto-columns:
-        minmax(0, 1fr);
+        minmax(
+            0,
+            1fr
+        );
 
     gap: 4px;
 }
 
 
-.calendar-week-cell
-.calendar-appointment {
-    width: 100%;
-
-    min-width: 0;
-}
-
-
-/* Multiple appointments */
-
-.calendar-week-cell.multiple-appointments
-.calendar-appointment {
-    padding:
-        4px 5px;
-}
-
-
-.calendar-week-cell.multiple-appointments
-.calendar-appointment strong {
-    font-size:
-        0.66rem;
-}
-
-
-.calendar-week-cell.multiple-appointments
-.appointment-reason,
-.calendar-week-cell.multiple-appointments
-.appointment-owner {
-    font-size:
-        0.56rem;
-}
-
-
-/* MONTH */
+/* =====================================
+   MONTH
+===================================== */
 
 .calendar-month-view {
     min-width: 900px;
@@ -568,7 +629,10 @@
     display: grid;
 
     grid-template-columns:
-        repeat(7, 1fr);
+        repeat(
+            7,
+            1fr
+        );
 }
 
 
@@ -579,7 +643,10 @@
     display: grid;
 
     grid-template-columns:
-        repeat(7, 1fr);
+        repeat(
+            7,
+            1fr
+        );
 
     background:
         var(--surface-light);
@@ -613,6 +680,8 @@
 
     border-bottom:
         1px solid var(--border);
+
+    cursor: pointer;
 }
 
 
@@ -657,7 +726,9 @@
 }
 
 
-/* LEGEND */
+/* =====================================
+   LEGEND
+===================================== */
 
 .calendar-legend {
     margin-top: 18px;
@@ -705,7 +776,9 @@
 }
 
 
-/* OPENING INFO */
+/* =====================================
+   OPENING HOURS
+===================================== */
 
 .calendar-opening-info {
     margin-top: 24px;
@@ -743,298 +816,9 @@
 }
 
 
-/* MODAL */
-
-.appointment-modal-backdrop {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 1000;
-
-    padding: 25px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    background:
-        rgba(5, 6, 4, 0.78);
-}
-
-
-.appointment-modal {
-    width:
-        min(
-            680px,
-            100%
-        );
-
-    max-height: 90vh;
-
-    overflow-y: auto;
-
-    padding: 28px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius:
-        var(--radius);
-
-    background:
-        var(--surface);
-}
-
-
-.appointment-modal-header {
-    margin-bottom: 24px;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-
-.appointment-modal-close {
-    width: 38px;
-    height: 38px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-
-    color:
-        var(--white);
-
-    cursor: pointer;
-
-    font-size: 1.4rem;
-}
-
-
-.appointment-modal-content {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(0, 1fr)
-        );
-
-    gap: 12px;
-}
-
-
-.appointment-detail {
-    padding: 16px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-}
-
-
-.appointment-detail span {
-    display: block;
-
-    margin-bottom: 6px;
-
-    font-size: 0.67rem;
-
-    font-weight: 800;
-
-    text-transform: uppercase;
-
-    color:
-        var(--sage);
-}
-
-
-.appointment-detail-warning {
-    grid-column:
-        1 / -1;
-
-    border-color:
-        rgba(190, 100, 100, 0.30);
-
-    background:
-        rgba(135, 47, 47, 0.15);
-}
-
-
-.appointment-modal-actions {
-    margin-top: 22px;
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    gap: 10px;
-}
-
-
-/* EDIT FORM */
-
-.appointment-edit-form {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(0, 1fr)
-        );
-
-    gap: 12px;
-}
-
-
-.appointment-edit-field {
-    min-width: 0;
-
-    padding: 16px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 8px;
-
-    background:
-        var(--bg);
-}
-
-
-.appointment-edit-field-full {
-    grid-column:
-        1 / -1;
-}
-
-
-.appointment-edit-field label {
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 0.67rem;
-
-    font-weight: 800;
-
-    text-transform: uppercase;
-
-    color:
-        var(--sage);
-}
-
-
-.appointment-edit-field input,
-.appointment-edit-field select,
-.appointment-edit-field textarea {
-    width: 100%;
-
-    min-height: 42px;
-
-    padding:
-        10px 11px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 7px;
-
-    outline: none;
-
-    background:
-        var(--surface);
-
-    color:
-        var(--off-white);
-}
-
-
-.appointment-edit-field textarea {
-    min-height: 95px;
-
-    resize: vertical;
-}
-
-
-.appointment-edit-field input:focus,
-.appointment-edit-field select:focus,
-.appointment-edit-field textarea:focus {
-    border-color:
-        var(--olive);
-}
-
-
-.appointment-edit-warning {
-    grid-column:
-        1 / -1;
-
-    padding:
-        14px 16px;
-
-    border:
-        1px solid
-        rgba(190, 100, 100, 0.30);
-
-    border-radius: 8px;
-
-    background:
-        rgba(135, 47, 47, 0.15);
-}
-
-
-.appointment-edit-warning strong {
-    display: block;
-
-    margin-bottom: 4px;
-
-    color:
-        #e1aaa5;
-}
-
-
-.appointment-edit-warning p {
-    font-size: 0.78rem;
-
-    line-height: 1.5;
-
-    color:
-        var(--sage-light);
-}
-
-
-.appointment-hidden {
-    display: none;
-}
-
-
-/* SECONDARY BUTTON */
-
-.admin-button-secondary {
-    border:
-        1px solid var(--border);
-
-    background:
-        var(--surface-light);
-
-    color:
-        var(--off-white);
-}
-
-
-/* RESPONSIVE */
+/* =====================================
+   RESPONSIVE
+===================================== */
 
 @media (max-width: 900px) {
 
@@ -1055,37 +839,6 @@
     .calendar-view-switcher {
         justify-self:
             start;
-    }
-
-}
-
-
-@media (max-width: 650px) {
-
-    .appointment-modal-content,
-    .appointment-edit-form {
-        grid-template-columns:
-            1fr;
-    }
-
-
-    .appointment-detail-warning,
-    .appointment-edit-field-full,
-    .appointment-edit-warning {
-        grid-column:
-            auto;
-    }
-
-
-    .appointment-modal-actions {
-        flex-direction:
-            column;
-    }
-
-
-    .appointment-modal-actions
-    .admin-button {
-        width: 100%;
     }
 
 }

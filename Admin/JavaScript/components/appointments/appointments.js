@@ -1,34 +1,31 @@
 /*
     APPOINTMENTS PAGE
 
-    Koordinoi ajanvaraussivun
-    käyttöliittymää ja kalenterin tilaa.
+    Koordinoi ajanvarauskalenteria,
+    näkymän vaihtoa, navigointia
+    ja ajanvarausten avaamista.
 */
-import { getCalendarPeriodTitle, renderCalendar } from "./appointmentsCalendar.js";
-import { openAppointmentDetails, openNewAppointmentModal } from "./appointmentsModal.js";
-let currentView = "week";
-let currentDate = new Date();
-const moveCalendar = (direction) => {
-    const updated = new Date(currentDate);
-    if (currentView === "day") {
-        updated.setDate(updated.getDate()
-            + direction);
+import { renderCalendar, getCalendarPeriodTitle } from "./appointmentsCalendar.js";
+import { openAppointmentModal } from "./appointmentsModal.js";
+import { openNewAppointmentForm } from "./appointmentsForm.js";
+import { addDaysToISO, dateToISO, isoToDate } from "./appointmentsUtils.js";
+/* =====================================
+   PAGE
+===================================== */
+export const renderAppointments = () => {
+    const page = document.getElementById("appointmentsPage");
+    if (!page) {
+        return;
     }
-    else if (currentView === "week") {
-        updated.setDate(updated.getDate()
-            + direction * 7);
-    }
-    else {
-        updated.setMonth(updated.getMonth()
-            + direction);
-    }
-    currentDate =
-        updated;
-};
-const createToolbar = (onRender) => {
+    let currentDate = new Date();
+    let currentView = "week";
+    /* =====================================
+       TOOLBAR
+    ===================================== */
     const toolbar = document.createElement("section");
     toolbar.className =
         "calendar-toolbar";
+    /* NAVIGATION */
     const navigation = document.createElement("div");
     navigation.className =
         "calendar-navigation";
@@ -39,7 +36,6 @@ const createToolbar = (onRender) => {
         "calendar-nav-button";
     previous.textContent =
         "←";
-    previous.setAttribute("aria-label", "Edellinen");
     const today = document.createElement("button");
     today.type =
         "button";
@@ -54,160 +50,211 @@ const createToolbar = (onRender) => {
         "calendar-nav-button";
     next.textContent =
         "→";
-    next.setAttribute("aria-label", "Seuraava");
-    previous.addEventListener("click", () => {
-        moveCalendar(-1);
-        onRender();
-    });
-    today.addEventListener("click", () => {
-        currentDate =
-            new Date();
-        onRender();
-    });
-    next.addEventListener("click", () => {
-        moveCalendar(1);
-        onRender();
-    });
     navigation.append(previous, today, next);
+    /* TITLE */
     const period = document.createElement("div");
     period.className =
         "calendar-current-period";
     const periodTitle = document.createElement("h2");
-    periodTitle.id =
-        "calendarPeriodTitle";
     period.appendChild(periodTitle);
-    const switcher = document.createElement("div");
-    switcher.className =
+    /* VIEW SWITCHER */
+    const viewSwitcher = document.createElement("div");
+    viewSwitcher.className =
         "calendar-view-switcher";
-    switcher.setAttribute("role", "group");
-    switcher.setAttribute("aria-label", "Kalenterinäkymä");
     const views = [
         {
-            view: "day",
+            value: "day",
             label: "Päivä"
         },
         {
-            view: "week",
+            value: "week",
             label: "Viikko"
         },
         {
-            view: "month",
+            value: "month",
             label: "Kuukausi"
         }
     ];
-    views.forEach((item) => {
+    const viewButtons = [];
+    views.forEach((view) => {
         const button = document.createElement("button");
         button.type =
             "button";
         button.className =
             "calendar-view-button";
-        button.dataset.view =
-            item.view;
         button.textContent =
-            item.label;
-        if (item.view
+            view.label;
+        if (view.value
             === currentView) {
             button.classList.add("active");
         }
         button.addEventListener("click", () => {
             currentView =
-                item.view;
-            switcher
-                .querySelectorAll(".calendar-view-button")
-                .forEach((element) => {
-                element.classList.remove("active");
+                view.value;
+            viewButtons.forEach((currentButton) => {
+                currentButton.classList.remove("active");
             });
             button.classList.add("active");
-            onRender();
+            refresh();
         });
-        switcher.appendChild(button);
+        viewButtons.push(button);
+        viewSwitcher.appendChild(button);
     });
-    toolbar.append(navigation, period, switcher);
-    return toolbar;
-};
-const createLegend = () => {
-    const section = document.createElement("section");
-    section.className =
+    toolbar.append(navigation, period, viewSwitcher);
+    /* =====================================
+       CALENDAR
+    ===================================== */
+    const calendarMain = document.createElement("section");
+    calendarMain.className =
+        "calendar-main";
+    const calendar = document.createElement("div");
+    calendar.className =
+        "calendar-container";
+    calendarMain.appendChild(calendar);
+    /* =====================================
+       LEGEND
+    ===================================== */
+    const legend = document.createElement("div");
+    legend.className =
         "calendar-legend";
-    const items = [
-        ["surgery", "Leikkaus"],
-        ["reception", "Vastaanotto"],
-        ["dental", "Hammashoito"],
-        ["vaccination", "Rokotus"],
-        ["laboratory", "Laboratorio"],
-        ["control", "Kontrolli"],
-        ["other", "Muu"]
-    ];
-    const title = document.createElement("span");
-    title.className =
+    const legendTitle = document.createElement("span");
+    legendTitle.className =
         "calendar-legend-title";
-    title.textContent =
+    legendTitle.textContent =
         "Palvelut:";
-    section.appendChild(title);
-    items.forEach(([service, label]) => {
+    legend.appendChild(legendTitle);
+    const legendItems = [
+        [
+            "service-surgery",
+            "Leikkaus"
+        ],
+        [
+            "service-reception",
+            "Vastaanotto"
+        ],
+        [
+            "service-dental",
+            "Hammashoito"
+        ],
+        [
+            "service-vaccination",
+            "Rokotus"
+        ],
+        [
+            "service-laboratory",
+            "Laboratorio"
+        ],
+        [
+            "service-control",
+            "Kontrolli"
+        ],
+        [
+            "service-other",
+            "Muu"
+        ]
+    ];
+    legendItems.forEach(([className, labelText]) => {
         const item = document.createElement("span");
         item.className =
             "calendar-legend-item";
         const color = document.createElement("span");
         color.className =
-            `service-legend service-${service}`;
-        item.append(color, document.createTextNode(label));
-        section.appendChild(item);
+            `service-legend ${className}`;
+        const label = document.createElement("span");
+        label.textContent =
+            labelText;
+        item.append(color, label);
+        legend.appendChild(item);
     });
-    return section;
-};
-const createOpeningInfo = () => {
-    const section = document.createElement("section");
-    section.className =
+    /* =====================================
+       OPENING HOURS
+    ===================================== */
+    const openingInfo = document.createElement("section");
+    openingInfo.className =
         "calendar-opening-info";
-    const heading = document.createElement("strong");
-    heading.textContent =
+    const openingHeading = document.createElement("strong");
+    openingHeading.textContent =
         "Klinikan normaalit aukioloajat";
-    const first = document.createElement("p");
-    first.textContent =
+    const openingText = document.createElement("p");
+    openingText.textContent =
         "Parittomat viikot: ma, ke ja pe klo 9.15–14.00. Parilliset viikot: ma–to klo 9.15–14.00.";
-    const second = document.createElement("p");
-    second.textContent =
+    const openingNotice = document.createElement("p");
+    openingNotice.textContent =
         "Aukioloaikojen ulkopuoliset ajat näkyvät kalenterissa punertavalla. Admin-käyttäjä voi tehdä ajanvarauksen myös normaalien aukioloaikojen ulkopuolelle.";
-    section.append(heading, first, second);
-    return section;
-};
-export const renderAppointments = () => {
-    const page = document.getElementById("appointmentsPage");
-    if (!page) {
-        return;
+    openingInfo.append(openingHeading, openingText, openingNotice);
+    page.append(toolbar, calendarMain, legend, openingInfo);
+    /* =====================================
+       REFRESH
+    ===================================== */
+    function refresh() {
+        periodTitle.textContent =
+            getCalendarPeriodTitle(currentView, currentDate);
+        renderCalendar(calendar, currentView, currentDate, (appointment) => {
+            openAppointmentModal(appointment);
+        }, (slotDate, slotTime) => {
+            openNewAppointmentForm(refresh, {
+                date: slotDate,
+                time: slotTime
+            });
+        });
     }
-    const calendarContainer = document.createElement("div");
-    calendarContainer.className =
-        "calendar-container";
-    const calendarMain = document.createElement("section");
-    calendarMain.className =
-        "calendar-main";
-    calendarMain.appendChild(calendarContainer);
-    const render = () => {
-        const title = document.getElementById("calendarPeriodTitle");
-        if (title) {
-            title.textContent =
-                getCalendarPeriodTitle(currentView, currentDate);
+    /* =====================================
+       PREVIOUS
+    ===================================== */
+    previous.addEventListener("click", () => {
+        if (currentView
+            === "day") {
+            currentDate =
+                isoToDate(addDaysToISO(dateToISO(currentDate), -1));
         }
-        renderCalendar(calendarContainer, currentView, currentDate, openAppointmentDetails);
-    };
-    const toolbar = createToolbar(render);
-    const warning = document.createElement("div");
-    warning.className =
-        "admin-demo-warning";
-    warning.innerHTML = `
-        <strong>Kehitysversio</strong>
-        <p>
-            Kalenterin ajanvaraukset ovat tällä hetkellä testidataa.
-            Oikea tietokantatallennus liitetään myöhemmin.
-        </p>
-    `;
-    page.append(toolbar, calendarMain, createLegend(), createOpeningInfo(), warning);
-    const newAppointmentButton = document.getElementById("newAppointmentButton");
-    newAppointmentButton
-        ?.addEventListener("click", () => {
-        openNewAppointmentModal(render);
+        else if (currentView
+            === "week") {
+            currentDate =
+                isoToDate(addDaysToISO(dateToISO(currentDate), -7));
+        }
+        else {
+            currentDate =
+                new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+        }
+        refresh();
     });
-    render();
+    /* =====================================
+       NEXT
+    ===================================== */
+    next.addEventListener("click", () => {
+        if (currentView
+            === "day") {
+            currentDate =
+                isoToDate(addDaysToISO(dateToISO(currentDate), 1));
+        }
+        else if (currentView
+            === "week") {
+            currentDate =
+                isoToDate(addDaysToISO(dateToISO(currentDate), 7));
+        }
+        else {
+            currentDate =
+                new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+        }
+        refresh();
+    });
+    /* =====================================
+       TODAY
+    ===================================== */
+    today.addEventListener("click", () => {
+        currentDate =
+            new Date();
+        refresh();
+    });
+    /* =====================================
+       TOPBAR BUTTON
+    ===================================== */
+    document
+        .getElementById("newAppointmentButton")
+        ?.addEventListener("click", () => {
+        openNewAppointmentForm(refresh, {
+            date: currentDate
+        });
+    });
+    refresh();
 };
