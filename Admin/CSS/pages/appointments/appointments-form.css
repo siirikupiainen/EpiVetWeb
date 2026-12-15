@@ -13,15 +13,12 @@
 
 .appointment-modal-backdrop {
     position: fixed;
-
     inset: 0;
-
     z-index: 1000;
 
     padding: 22px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
@@ -76,7 +73,6 @@
     margin-bottom: 18px;
 
     display: flex;
-
     align-items: flex-start;
     justify-content: space-between;
 
@@ -215,12 +211,84 @@
 
     font-size: 0.93rem;
 
+    font-weight: 700;
+
     line-height: 1.35;
 
     color:
         var(--off-white);
 }
 
+
+/* =====================================
+   OWNER / PATIENT LINKS
+===================================== */
+
+.appointment-record-link {
+    width: fit-content;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.15s ease;
+}
+
+
+.appointment-record-link:hover {
+    color:
+        var(--camel);
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+}
+
+
+.appointment-record-link:focus-visible {
+    outline:
+        2px solid var(--camel);
+
+    outline-offset: 3px;
+
+    border-radius: 2px;
+}
+
+
+.appointment-patient-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 5px;
+}
+
+
+.appointment-patient-link {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.appointment-patient-check {
+    color:
+        #99b783;
+
+    font-size: 0.9rem;
+
+    font-weight: 900;
+}
+
+
+/* =====================================
+   VIEW SECTIONS
+===================================== */
 
 .appointment-view-section {
     margin-top: 18px;
@@ -1147,7 +1215,9 @@
    RESPONSIVE
 ===================================== */
 
-@media (max-width: 650px) {
+@media (
+    max-width: 650px
+) {
 
     .appointment-edit-form,
     .appointment-modal-content {

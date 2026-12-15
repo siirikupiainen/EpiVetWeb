@@ -4,6 +4,11 @@
     Näyttää olemassa olevan ajanvarauksen
     tiedot selkeässä katselunäkymässä.
 
+    Jos omistaja tai lemmikki löytyy
+    potilaskortistosta, nimi toimii linkkinä
+    oikealle kortille ja sen vieressä näkyy
+    vihreä ✓-merkki.
+
     Uuden ajanvarauksen lomake sijaitsee
     appointmentsForm.ts-tiedostossa.
 */
@@ -18,6 +23,11 @@ import type {
 import {
     getServiceOption
 } from "./appointmentsServices.js";
+
+
+import {
+    customers
+} from "../customers/customersData.js";
 
 
 interface ServiceAssignment {
@@ -41,6 +51,14 @@ interface AppointmentWithDetails
 }
 
 
+type RegisteredCustomer =
+    (typeof customers)[number];
+
+
+type RegisteredPatient =
+    RegisteredCustomer["pets"][number];
+
+
 /* =====================================
    DATE
 ===================================== */
@@ -56,6 +74,7 @@ const formatAppointmentDate = (
     if (
         parts.length !== 3
     ) {
+
         return value;
     }
 
@@ -64,10 +83,95 @@ const formatAppointmentDate = (
         year,
         month,
         day
-    ] = parts;
+    ] =
+        parts;
 
 
     return `${day}.${month}.${year}`;
+};
+
+
+/* =====================================
+   NORMALIZE
+===================================== */
+
+const normalizeText = (
+    value: string
+): string => {
+
+    return value
+        .trim()
+        .toLocaleLowerCase("fi");
+};
+
+
+/* =====================================
+   CUSTOMER LOOKUP
+===================================== */
+
+const findCustomer = (
+    ownerName: string
+): RegisteredCustomer | null => {
+
+    const normalizedOwnerName =
+        normalizeText(
+            ownerName
+        );
+
+
+    const owner =
+        customers.find(
+            (customer) =>
+                normalizeText(
+                    customer.name
+                )
+                === normalizedOwnerName
+        );
+
+
+    return owner
+        ?? null;
+};
+
+
+/* =====================================
+   PATIENT LOOKUP
+===================================== */
+
+const findPatient = (
+    owner:
+        RegisteredCustomer | null,
+
+    petName:
+        string
+): RegisteredPatient | null => {
+
+    if (
+        !owner
+    ) {
+
+        return null;
+    }
+
+
+    const normalizedPetName =
+        normalizeText(
+            petName
+        );
+
+
+    const patient =
+        owner.pets.find(
+            (pet) =>
+                normalizeText(
+                    pet.name
+                )
+                === normalizedPetName
+        );
+
+
+    return patient
+        ?? null;
 };
 
 
@@ -158,7 +262,7 @@ const createCloseButton = (
 
 
 /* =====================================
-   DETAIL CARD
+   BASIC DETAIL CARD
 ===================================== */
 
 const createDetail = (
@@ -207,6 +311,327 @@ const createDetail = (
     detail.append(
         label,
         value
+    );
+
+
+    return detail;
+};
+
+
+/* =====================================
+   OWNER DETAIL CARD
+===================================== */
+
+const createOwnerDetail = (
+    ownerName: string
+): HTMLDivElement => {
+
+    const detail =
+        document.createElement(
+            "div"
+        );
+
+
+    detail.className =
+        "appointment-detail";
+
+
+    const label =
+        document.createElement(
+            "span"
+        );
+
+
+    label.className =
+        "appointment-detail-label";
+
+
+    label.textContent =
+        "Omistaja";
+
+
+    const owner =
+        findCustomer(
+            ownerName
+        );
+
+
+    if (
+        owner
+    ) {
+
+        const link =
+            document.createElement(
+                "a"
+            );
+
+
+        link.className =
+            "appointment-detail-value appointment-record-link appointment-patient-link";
+
+
+        link.href =
+            `../Customers/owner.html?ownerId=${owner.id}`;
+
+
+        const name =
+            document.createElement(
+                "span"
+            );
+
+
+        name.textContent =
+            ownerName;
+
+
+        const check =
+            document.createElement(
+                "span"
+            );
+
+
+        check.className =
+            "appointment-patient-check";
+
+
+        check.textContent =
+            "✓";
+
+
+        check.setAttribute(
+            "aria-label",
+            "Omistaja löytyy potilaskortistosta"
+        );
+
+
+        link.append(
+            name,
+            check
+        );
+
+
+        link.addEventListener(
+            "click",
+            (event) => {
+
+                event.stopPropagation();
+            }
+        );
+
+
+        detail.append(
+            label,
+            link
+        );
+
+
+        return detail;
+    }
+
+
+    const value =
+        document.createElement(
+            "strong"
+        );
+
+
+    value.className =
+        "appointment-detail-value";
+
+
+    value.textContent =
+        ownerName || "-";
+
+
+    detail.append(
+        label,
+        value
+    );
+
+
+    return detail;
+};
+
+
+/* =====================================
+   PATIENT DETAIL CARD
+===================================== */
+
+const createPatientsDetail = (
+    ownerName: string,
+    petNames: string[]
+): HTMLDivElement => {
+
+    const detail =
+        document.createElement(
+            "div"
+        );
+
+
+    detail.className =
+        "appointment-detail";
+
+
+    const label =
+        document.createElement(
+            "span"
+        );
+
+
+    label.className =
+        "appointment-detail-label";
+
+
+    label.textContent =
+        "Lemmikit";
+
+
+    const list =
+        document.createElement(
+            "div"
+        );
+
+
+    list.className =
+        "appointment-patient-links";
+
+
+    const owner =
+        findCustomer(
+            ownerName
+        );
+
+
+    petNames.forEach(
+        (petName) => {
+
+            const patient =
+                findPatient(
+                    owner,
+                    petName
+                );
+
+
+            if (
+                patient
+            ) {
+
+                const link =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                link.className =
+                    "appointment-detail-value appointment-record-link appointment-patient-link";
+
+
+                link.href =
+                    `../Customers/patient.html?patientId=${patient.id}`;
+
+
+                const name =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                name.textContent =
+                    petName;
+
+
+                const check =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                check.className =
+                    "appointment-patient-check";
+
+
+                check.textContent =
+                    "✓";
+
+
+                check.setAttribute(
+                    "aria-label",
+                    "Potilas löytyy potilaskortistosta"
+                );
+
+
+                link.append(
+                    name,
+                    check
+                );
+
+
+                link.addEventListener(
+                    "click",
+                    (event) => {
+
+                        event.stopPropagation();
+                    }
+                );
+
+
+                list.appendChild(
+                    link
+                );
+
+
+                return;
+            }
+
+
+            const value =
+                document.createElement(
+                    "strong"
+                );
+
+
+            value.className =
+                "appointment-detail-value";
+
+
+            value.textContent =
+                petName;
+
+
+            list.appendChild(
+                value
+            );
+        }
+    );
+
+
+    if (
+        petNames.length === 0
+    ) {
+
+        const empty =
+            document.createElement(
+                "strong"
+            );
+
+
+        empty.className =
+            "appointment-detail-value";
+
+
+        empty.textContent =
+            "-";
+
+
+        list.appendChild(
+            empty
+        );
+    }
+
+
+    detail.append(
+        label,
+        list
     );
 
 
@@ -309,12 +734,6 @@ const createFallbackServices = (
         );
 
 
-    /*
-        Uudemmissa ajanvarauksissa käytetään
-        tarkkaa palvelua serviceDetail /
-        serviceDetails -kentistä.
-    */
-
     if (
         serviceIds.length > 0
     ) {
@@ -336,15 +755,6 @@ const createFallbackServices = (
         );
     }
 
-
-    /*
-        Vanhoissa/testiajanvarauksissa saattaa
-        olla tallennettuna vain palveluryhmän
-        sisäinen koodi, esim. "reception".
-
-        Käyttöliittymässä näytetään aina
-        suomenkielinen nimi.
-    */
 
     const card =
         document.createElement(
@@ -571,6 +981,7 @@ export const openAppointmentModal = (
 
 
     information.append(
+
         createDetail(
             "Päivämäärä",
             formatAppointmentDate(
@@ -583,17 +994,15 @@ export const openAppointmentModal = (
             timeText
         ),
 
-        createDetail(
-            "Omistaja",
+        createOwnerDetail(
             appointment.owner
         ),
 
-        createDetail(
-            "Lemmikit",
-            petNames.join(
-                ", "
-            )
+        createPatientsDetail(
+            appointment.owner,
+            petNames
         )
+
     );
 
 
